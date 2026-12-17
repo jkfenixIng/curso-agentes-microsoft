@@ -1,0 +1,9 @@
+id,solicitante,descripcion,importe,estado,fecha_creacion,fecha_decision,responsable,comentario,origen
+S-001,Ana Torres,Monitor de 27 pulgadas,189.00,Aprobada,2025-02-03,2025-02-04,Luis Pardo,Dentro de presupuesto,Correo
+S-002,Luis Pardo,Silla ergonomica,320.50,Pendiente,2025-02-05,,Marta Ruiz,,Teams
+S-003,Marta Ruiz,Licencias de software de diseno,1250.00,Pendiente,2025-02-05,,Comite de compras,Importe sobre 1000,Formulario
+S-004,Ana Torres,Teclado inalambrico,75.00,Rechazada,2025-02-06,2025-02-07,Luis Pardo,Ya hay stock en almacen,Correo
+S-005,Carlos Vega,Curso de seguridad,640.00,Aprobada,2025-02-07,2025-02-08,Marta Ruiz,,Teams
+S-006,Carlos Vega,Disco externo 2 TB,112.90,Error,2025-02-08,,Sistema,Fallo del proveedor de datos,Formulario
+S-007,Marta Ruiz,Renovacion de licencia de encuestas,299.00,Pendiente,2025-02-09,,Luis Pardo,,Correo
+S-008,Ana Torres,Soporte de impresora,95.00,Rechazada,2025-02-10,2025-02-11,Luis Pardo,Fuera de servicios contratados,Teams

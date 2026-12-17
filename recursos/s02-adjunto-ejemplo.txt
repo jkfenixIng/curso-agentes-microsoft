@@ -1,0 +1,9 @@
+Factura FA-2025-014
+Proveedor: Suministros Andinos S.A.
+Fecha: 2025-01-31
+Concepto: licencias de monitoreo (3 unidades)
+Importe: 1.248,00 EUR
+
+Archivo de ejemplo para probar el flujo: cuando llega un correo con un adjunto,
+guardarlo en una carpeta y avisar. Cualquier archivo sirve; este tiene el nombre y el
+contenido que se usan en los ejemplos de la sesión.
