@@ -562,10 +562,6 @@
   [data-route].is-on{display:block}
   li[data-route].is-on{display:list-item}
   .recurso a{color:#9BEEE0; text-decoration:underline; text-underline-offset:2px; word-break:break-word}
-  .reclist{list-style:none; padding:0; margin:.6rem 0 0; display:grid; gap:.28rem; font-size:.81rem; color:var(--muted)}
-  .reclist li{margin:0}
-  .reclist a{color:#9BEEE0; text-decoration:underline; text-underline-offset:2px}
-  .reclist b{color:var(--ink); font-weight:600}
 
   /* ================= v14 · botón de descarga de recursos ================= */
   .recurso{display:flex; gap:.9rem; align-items:center; justify-content:space-between; flex-wrap:wrap; padding:.65rem .85rem}
@@ -1086,23 +1082,7 @@
         </div>
         <div class="req">
           <h4>Recursos de práctica <span class="pill">Gratis</span></h4>
-          <p>Carpeta <code>recursos/</code> junto al HTML. Si publicas la página (Vercel, Netlify, GitHub Pages) se descargan desde estos enlaces; si no, se entregan como archivos. Las comprobaciones confirman los datos que leíste de los recursos; que tu flujo o agente funcionó lo demuestra el historial de tu ejecución.</p>
-          <ul class="reclist">
-            <li><a href="recursos/README.md" download>README.md</a> — índice y cómo importar los CSV</li>
-            <li><a href="recursos/s02-adjunto-ejemplo.txt" download>s02-adjunto-ejemplo.txt</a> — adjunto de ejemplo</li>
-            <li><a href="recursos/s02-destinatarios.csv" download>s02-destinatarios.csv</a> — destinatarios (uno sin destino)</li>
-            <li><a href="recursos/s03-solicitudes-ejemplo.csv" download>s03-solicitudes-ejemplo.csv</a> — 8 solicitudes</li>
-                        <li><a href="recursos/s06-esquema.sql" download>s06-esquema.sql</a> — esquema SQLite</li>
-            <li><a href="recursos/s07-checklist-12-controles.md" download>s07-checklist-12-controles.md</a> — 12 controles</li>
-            <li><a href="recursos/s08-plantilla-runbook.md" download>s08-plantilla-runbook.md</a> — plantilla de runbook</li>
-            <li><a href="recursos/s04-documentos.zip" download>s04-documentos.zip</a> — los seis documentos en un solo archivo</li>
-            <li><a href="recursos/s04-documentos/01-politica-vacaciones.md" download>01-politica-vacaciones.md</a></li>
-            <li><a href="recursos/s04-documentos/02-procedimiento-compras.md" download>02-procedimiento-compras.md</a></li>
-            <li><a href="recursos/s04-documentos/03-guia-proveedores.md" download>03-guia-proveedores.md</a></li>
-            <li><a href="recursos/s04-documentos/04-tarifas-2024-obsoleto.md" download>04-tarifas-2024-obsoleto.md</a></li>
-            <li><a href="recursos/s04-documentos/05-faq-ayuda-desk.md" download>05-faq-ayuda-desk.md</a></li>
-            <li><a href="recursos/s04-documentos/06-manual-aprobaciones.md" download>06-manual-aprobaciones.md</a></li>
-          </ul>
+          <p>Carpeta <code>recursos/</code> junto al HTML. Cada laboratorio o reto que necesita datos trae en su propia sesión el botón <b>Descargar</b>; el índice de la carpeta está en <a href="recursos/README.md" download>recursos/README.md</a>. Las comprobaciones confirman los datos que leíste; que tu flujo o agente funcionó lo demuestra el historial de tu ejecución.</p>
         </div>
         <div class="req">
           <h4>Navegador actualizado <span class="pill" data-need="browser">Suficiente</span></h4>
