@@ -1461,7 +1461,7 @@ return tareas.map(t => ({ json: t }));</pre>
                   <li><b>Switch</b> — la bifurcación: lee <code>{{ $json.tipo }}</code> y manda cada ítem a una salida. Las reglas comparan el valor tal cual (R, I, P en mayúscula) y <b>Fallback («Extra Output»)</b> recoge lo que no coincide con ninguna: en tu primera ejecución, los «?».</li>
                   <li><b>Edit Fields (Set)</b> — arma la respuesta de cada rama: crea el campo <code>mensaje</code> con el texto de ese tipo. En un caso real ese mensaje sería el aviso que se envía por correo, Teams o Slack.</li>
                 </ul>
-                <p>En el reto añades una sexta tarea y compruebas que las salidas siguen cuadrando: 2 R, 3 I y 1 P.</p>
+                <p>En el reto añades tres tareas más y un segundo control (un <b>IF</b>): el flujo tiene que seguir cuadrando sin que te demos los totales.</p>
               </div>
               <p><b>Si algo no funciona.</b> Si el flujo no aparece o el conector pide licencia premium, anótalo: es exactamente lo que la sección «Bifurcaciones» resuelve.</p>
             </div>
@@ -1494,32 +1494,70 @@ return tareas.map(t => ({ json: t }));</pre>
             </div>
 
             <div class="tabpanel" role="tabpanel" id="s1-p4" aria-labelledby="s1-t4" tabindex="0" hidden>
-              <p><b>Reto: amplía la tabla y cubre el caso que falta.</b> Tu laboratorio ya clasifica las cinco tareas. En esta misma sesión añade una sexta y comprueba que todo sigue cuadrando.</p>
-              <div class="route-note" data-route="ab"><b>Rutas A y B.</b>
-                <ol class="steps">
-                  <li>Añade una sexta fila al archivo <code>s01-tareas.csv</code>: <b>T-006</b> — «Resumir un contrato de 20 páginas y responder preguntas sobre sus cláusulas» — y escribe su tipo. Pista: hay que interpretar texto, no hay una regla fija.</li>
-                  <li>En tu flujo, añade al desencadenador «Manual» una entrada de texto llamada <code>tipo</code>.</li>
-                  <li>Añade una condición: si <code>tipo</code> es igual a <b>R</b>, envía el aviso; si es <b>I</b> o <b>P</b>, solo crea el elemento en la lista sin avisar.</li>
-                  <li>Ejecuta dos veces (una con R y otra con I) y comprueba en el historial que con I no se envió aviso.</li>
-                </ol>
-              </div>
-              <div class="route-note" data-route="c"><b>Ruta C.</b>
-                <ol class="steps">
-                  <li>Añade al nodo Code una sexta tarea: <code>{ id: "T-006", tarea: "Resumir un contrato de 20 páginas y responder preguntas sobre sus cláusulas", tipo: "I" }</code>.</li>
-                  <li>Ejecuta y comprueba que las salidas quedan: <b>2</b> en R, <b>3</b> en I y <b>1</b> en P.</li>
-                  <li>Deja una tarea con <code>tipo: "X"</code> a propósito y ejecuta: debe caer en Fallback con «Sin clasificar». Después corrígela y vuelve a ejecutar.</li>
-                </ol>
-              </div>
-              <p class="criteria"><b>Qué se espera:</b> las seis tareas quedan clasificadas y el flujo (o el historial) demuestra que cada tipo se atiende como se definió.</p>
+              <p><b>Reto: amplía el flujo con tres tareas y un control más.</b> Ya montaste un flujo que enruta cinco tareas por tipo. Ahora llévalo a <b>ocho tareas</b> y añádele un segundo control con lo que ya sabes. No te decimos cuántas caen en cada salida: ejecuta, cuéntalas tú y compruébalo abajo.</p>
+              <p><b>Qué tienes que conseguir:</b></p>
+              <ul>
+                <li>Añade estas tres tareas y clasifícalas (<b>R</b>, <b>I</b> o <b>P</b>):
+                  <ul>
+                    <li><b>T-006</b> — «Resumir un contrato de 20 páginas y responder preguntas sobre sus cláusulas».</li>
+                    <li><b>T-007</b> — «Cada noche a las 23:00 hacer copia de la carpeta de facturas».</li>
+                    <li><b>T-008</b> — «El gerente decide si aprueba un descuento del 20 % a un cliente».</li>
+                  </ul>
+                </li>
+                <li><b>Control nuevo, ruta C.</b> Dentro de la salida <b>R</b> del Switch, añade un nodo <b>IF</b> que separe las reglas <b>por hora</b> (cuando el texto de la tarea contiene <code>:00</code>) de las <b>por evento</b>. Cada rama del IF con su nodo Set y un mensaje propio.</li>
+                <li><b>Control nuevo, rutas A y B.</b> En tu flujo de validación añade al disparador manual una entrada de texto <code>tipo</code> y una condición: si <code>tipo</code> es <b>R</b>, avisa; si es <b>I</b> o <b>P</b>, solo crea el elemento sin avisar. Prueba con una R y una I.</li>
+              </ul>
               <details>
                 <summary>Pista</summary>
-                <p>T-006 es <b>I</b>: no hay regla fija que responda por un contrato; hay que leerlo y entenderlo. Y T-004 también es <b>I</b> aunque diga «80 correos»: el número no la vuelve regla; lo que decide es que hay que interpretar cada correo.</p>
+                <p>El IF va <b>después</b> de la salida R, no antes. Y el número no decide el tipo: T-004 habla de «80 correos» y es I; T-007 menciona «23:00» y es R. Fíjate en si la tarea se puede escribir como regla.</p>
               </details>
+              <p><b>Comprueba los resultados</b> (si algo no cuadra, abre la ejecución y revisa el tipo o el IF):</p>
+              <div class="verifica" data-verifica="s01-ret-r" data-group="s1r">
+                <span class="vq">Comprobación · ¿cuántas tareas caen ahora en la salida R? (responde solo el número)</span>
+                <div class="verifica-row">
+                  <label class="gate-label" for="v-s01-ret-r">¿cuántas tareas caen ahora en la salida R?</label>
+                  <input id="v-s01-ret-r" type="text" placeholder="Un número">
+                  <button type="button" data-verifica-btn>Comprobar</button>
+                </div>
+                <p class="verifica-out" role="status" aria-live="polite"></p>
+              </div>
+              <div class="verifica" data-verifica="s01-ret-i" data-group="s1r">
+                <span class="vq">Comprobación · ¿cuántas tareas caen en la salida I? (responde solo el número)</span>
+                <div class="verifica-row">
+                  <label class="gate-label" for="v-s01-ret-i">¿cuántas tareas caen en la salida I?</label>
+                  <input id="v-s01-ret-i" type="text" placeholder="Un número">
+                  <button type="button" data-verifica-btn>Comprobar</button>
+                </div>
+                <p class="verifica-out" role="status" aria-live="polite"></p>
+              </div>
+              <div class="verifica" data-verifica="s01-ret-p" data-group="s1r">
+                <span class="vq">Comprobación · ¿cuántas tareas caen en la salida P? (responde solo el número)</span>
+                <div class="verifica-row">
+                  <label class="gate-label" for="v-s01-ret-p">¿cuántas tareas caen en la salida P?</label>
+                  <input id="v-s01-ret-p" type="text" placeholder="Un número">
+                  <button type="button" data-verifica-btn>Comprobar</button>
+                </div>
+                <p class="verifica-out" role="status" aria-live="polite"></p>
+              </div>
+              <div class="verifica" data-verifica="s01-ret-if" data-group="s1r">
+                <span class="vq">Comprobación · de las tareas R, ¿cuántas salen por la rama Programada del IF (las que contienen «:00»)? (responde solo el número)</span>
+                <div class="verifica-row">
+                  <label class="gate-label" for="v-s01-ret-if">de las tareas R, ¿cuántas salen por la rama Programada del IF (las que contienen «:00»)?</label>
+                  <input id="v-s01-ret-if" type="text" placeholder="Un número">
+                  <button type="button" data-verifica-btn>Comprobar</button>
+                </div>
+                <p class="verifica-out" role="status" aria-live="polite"></p>
+              </div>
+              <div class="explica" data-explica="s1r" hidden>
+                <h4>Reto superado: qué acabas de demostrar</h4>
+                <p>Con las ocho tareas el reparto es <b>3 R · 3 I · 2 P</b>. Lo importante: el tipo no depende de lo larga que suene la tarea. T-007 dice «cada noche a las 23:00» y es <b>R</b> porque se escribe como regla; T-006 es <b>I</b> porque hay que leer el contrato; T-008 es <b>P</b> porque el descuento lo decide una persona.</p>
+                <p>El <b>IF</b> añade un segundo control <i>dentro</i> de una rama: no cambia el tipo, vuelve a partir la salida R en <b>Programada</b> (la que menciona una hora: T-001 y T-007) y <b>Por evento</b> (T-002). Es el mismo patrón «si pasa X, haz Y» dos veces: el Switch decide por tipo y el IF, por disparador.</p>
+              </div>
               <div class="entregable">
                 <small>Entregable</small>
-                El archivo <code>s01-tareas.csv</code> con las seis tareas clasificadas en la columna tipo y la captura de la ejecución o del historial donde se vean los tipos atendidos.
+                Tu flujo con las ocho tareas y el control nuevo: una captura de las salidas (y del IF en la ruta C) y las cuatro comprobaciones en verde.
               </div>
-              <p class="criteria"><b>Criterio de aceptación:</b> cada una de las seis tareas tiene su tipo y el flujo no deja ninguna en «Sin clasificar».</p>
+              <p class="criteria"><b>Criterio de aceptación:</b> las ocho tareas tienen tipo, las cuatro comprobaciones están en verde y el control nuevo separa las reglas por hora de las que van por evento.</p>
             </div>
 
             <div class="sesion-foot">
@@ -3765,6 +3803,26 @@ return filas.map(f => ({ json: f }));</pre>
       accept: ["1", "una"],
       ok: "Correcto: solo T-005 (un jefe decide tras negociar) es decisión de una persona.",
       ko: "Es una: la que no es regla ni interpretación de texto, sino el criterio de una persona."
+    },
+    "s01-ret-r": {
+      accept: ["3", "tres"],
+      ok: "Correcto: 3 tareas caen en R.",
+      ko: "Cuenta las que se resuelven con una regla fija, sin interpretar nada. Revisa las tres tareas nuevas."
+    },
+    "s01-ret-i": {
+      accept: ["3", "tres"],
+      ok: "Correcto: 3 tareas caen en I.",
+      ko: "Cuenta las que exigen leer o interpretar texto o documentos."
+    },
+    "s01-ret-p": {
+      accept: ["2", "dos"],
+      ok: "Correcto: 2 tareas caen en P.",
+      ko: "Cuenta las decisiones que no son regla ni interpretación: las toma una persona."
+    },
+    "s01-ret-if": {
+      accept: ["2", "dos"],
+      ok: "Correcto: 2 de las R salen por la rama Programada.",
+      ko: "Mira cuáles de las tareas R mencionan una hora en su texto (contienen «:00»); el resto sale por la rama de evento."
     },
     "s02-nombre": {
       test: function (v) {
