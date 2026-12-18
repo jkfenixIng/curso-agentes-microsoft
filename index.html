@@ -1754,81 +1754,61 @@ return tareas.map(t => ({ json: t }));</pre>
             </div>
 
             <div class="tabpanel" role="tabpanel" id="s2-p4" aria-labelledby="s2-t4" tabindex="0" hidden>
-              <p><b>Reto.</b> Tu flujo del laboratorio avisa a una sola persona. Ahora tiene que avisar a <b>varios destinatarios</b>. No hay archivo que descargar: la lista está aquí mismo, en pantalla.</p>
-              <table class="tbl">
-                <caption>Destinatarios del reto · 4 filas (una sin destino, a propósito)</caption>
-                <thead><tr><th>nombre</th><th>destino</th><th>área</th></tr></thead>
-                <tbody>
-                  <tr><td>Ana Torres</td><td>ana.torres@ejemplo.com</td><td>Operaciones</td></tr>
-                  <tr><td>Luis Pardo</td><td>luis.pardo@ejemplo.com</td><td>Tesorería</td></tr>
-                  <tr><td>Marta Ruiz</td><td>marta.ruiz@ejemplo.com</td><td>Compras</td></tr>
-                  <tr><td>Sin Destino</td><td class="vacio">(vacío)</td><td>Logística</td></tr>
-                </tbody>
-              </table>
-              <p class="criteria">Los <code>destino</code> son direcciones ficticias: sirven para saber qué fila tiene destino y cuál no. Para el envío real usa tu propio correo o un alias de prueba (ver más abajo).</p>
+              <p><b>Reto: dos destinatarios según el asunto.</b> Tu flujo del laboratorio avisa cuando el asunto contiene «factura». Ahora el mismo flujo tiene que atender también <b>recibos</b> y avisar a un <b>destinatario nuevo</b> que tú eliges. Sin tablas ni archivos: los correos son reales.</p>
               <p><b>Qué tienes que conseguir:</b></p>
               <ul>
-                <li><b>Leer la tabla de arriba</b>: columnas <code>nombre</code>, <code>destino</code> y <code>area</code>. Son cuatro filas y una no tiene destino <b>a propósito</b>.</li>
-                <li><b>Cargar la tabla y recorrerla</b>, armando un aviso por cada destinatario con destino:
+                <li><b>Un destinatario nuevo y real:</b> elige un correo que puedas leer — un alias tuyo (<code>tucuenta+recibos@gmail.com</code>), tu otra cuenta o la de un compañero. No inventes direcciones.</li>
+                <li><b>Decidir por el asunto</b>, reutilizando lo del laboratorio:
                   <ul>
-                    <li><b>Ruta C (n8n):</b> añade un nodo <b>Code</b> con estas filas y después un <b>Loop Over Items</b>:
-                      <pre class="snippet">const filas = [
-  { nombre: "Ana Torres", destino: "ana.torres@ejemplo.com", area: "Operaciones" },
-  { nombre: "Luis Pardo", destino: "luis.pardo@ejemplo.com", area: "Tesoreria" },
-  { nombre: "Marta Ruiz", destino: "marta.ruiz@ejemplo.com", area: "Compras" },
-  { nombre: "Sin Destino", destino: "", area: "Logistica" }
-];
-return filas.map(f => ({ json: f }));</pre>
-                    </li>
-                    <li><b>Rutas A y B:</b> crea una lista de SharePoint (o un Excel) con esas tres columnas y esas cuatro filas, y recórrela con <b>Aplicar a cada uno</b>.</li>
+                    <li><b>Ruta C (n8n):</b> cambia el nodo <b>IF</b> por un <b>Switch</b> sobre <code>{{ $json.subject.toLowerCase() }}</code> con dos reglas (<i>contains</i>): <code>factura</code> → aviso al destino del laboratorio; <code>recibo</code> → aviso al destinatario nuevo. Deja la salida <b>Fallback</b> sin aviso.</li>
+                    <li><b>Rutas A y B:</b> añade una segunda condición: si el asunto contiene <code>factura</code> → aviso al destino del laboratorio; si no, si contiene <code>recibo</code> → aviso al destinatario nuevo; si no, termina sin avisar. (En Power Automate el Switch compara valores exactos; por eso se encadenan condiciones.)</li>
                   </ul>
                 </li>
-                <li><b>La fila sin destino no debe tumbar el flujo</b>: con una condición (si el destino no está vacío) se registra como error o se salta, y se sigue con las demás.</li>
-                <li><b>El envío: resuélvelo con lo que tengas</b>:
-                  <ul>
-                    <li><b>¿Puedes enviar correo?</b> Usa la <b>misma cuenta y la misma contraseña de aplicación</b> que ya usaste para leer en el laboratorio: solo cambia el servidor de lectura por el de envío (en Gmail: <code>smtp.gmail.com</code>, puerto 465 con SSL o 587 con TLS). Como destinatario pon tu propio correo o un alias de prueba (<code>tucuenta+prueba@gmail.com</code>), no las direcciones ficticias de la tabla.</li>
-                    <li><b>¿No tienes credencial de envío?</b> El reto se completa igual: no conectes el nodo de envío; cada vuelta del bucle ya produce su campo <code>mensaje</code> y los cuentas en la ejecución (en Power Automate, mira la salida de cada iteración o anota «Aviso preparado» en una columna de la lista).</li>
-                  </ul>
-                </li>
-                <li><b>Y el fallo controlado:</b> cambia a propósito el nombre de la columna <code>destino</code> por <code>destino2</code> y ejecuta. Debe fallar. Busca en el historial (o en la ejecución) el paso exacto y el mensaje, anótalo y corrige el nombre. Comprueba que vuelve a funcionar.</li>
+                <li><b>Probar los tres casos</b> con correos reales: asunto «Factura de prueba» (va al destino del laboratorio), «Recibo de prueba» (va al destinatario nuevo) y «Hola» (no avisa). Anota en qué salida cae cada uno.</li>
+                <li><b>El envío:</b> si usas correo, la <b>misma cuenta y contraseña de aplicación</b> del laboratorio sirve para los dos destinatarios (en Gmail: <code>smtp.gmail.com</code>, puerto 465 con SSL o 587 con TLS). Si no tienes credencial de envío, no conectes el nodo de envío: cada salida del Switch muestra a dónde iría el aviso y lo compruebas en la ejecución.</li>
               </ul>
               <details>
-                <summary>Pista para el fallo controlado</summary>
-                <p>El error aparece en la acción que usa el campo: en Power Automate se lee «No se encontró la propiedad 'destino'» (o el campo queda vacío); en n8n el nodo muestra el campo vacío y el error de expresión. Se arregla cambiando una sola cosa: el nombre de la columna en la acción.</p>
+                <summary>Pista</summary>
+                <p>No toques lo que ya funciona: el camino de «factura» se queda igual y añades el de «recibo». Si un correo no cae donde esperas, baja el asunto a minúsculas antes de comparar: <code>{{ $json.subject.toLowerCase() }}</code>.</p>
               </details>
-              <p class="criteria"><b>Qué se espera:</b> un aviso por cada destinatario que sí tiene destino, la fila incompleta registrada sin romper el flujo y un historial con el error provocado y su arreglo. Los números salen de tu ejecución: compruébalos abajo.</p>
-              <div class="entregable">
-                <small>Entregable</small>
-                El flujo funcionando, más el historial de una ejecución correcta y una fallida, y una frase por paso que explique qué recibe y qué entrega.
-              </div>
-              <p class="criteria"><b>Criterio de aceptación:</b> otra persona puede leer tu historial y entender qué hizo cada paso sin preguntarte.</p><div class="verifica" data-verifica="s02-avisos" data-group="s02r">
-                <span class="vq">Comprobación · ¿cuántos avisos se armaron (o se enviaron) al recorrer el archivo de destinatarios? (responde solo el número)</span>
+              <p><b>Comprueba los resultados</b>:</p>
+              <div class="verifica" data-verifica="s02-ret-dest" data-group="s02r">
+                <span class="vq">Comprobación · ¿cuántos destinatarios distintos reciben aviso al terminar el reto? (responde solo el número)</span>
                 <div class="verifica-row">
-                  <label class="gate-label" for="v-s02-avisos">¿cuántos avisos se armaron (o se enviaron) al recorrer el archivo de destinatarios?</label>
-                  <input id="v-s02-avisos" type="text" placeholder="Un número">
+                  <label class="gate-label" for="v-s02-ret-dest">¿cuántos destinatarios distintos reciben aviso al terminar el reto?</label>
+                  <input id="v-s02-ret-dest" type="text" placeholder="Un número">
                   <button type="button" data-verifica-btn>Comprobar</button>
                 </div>
                 <p class="verifica-out" role="status" aria-live="polite"></p>
               </div>
-              <div class="verifica" data-verifica="s02-area" data-group="s02r">
-                <span class="vq">Comprobación · ¿qué área quedó sin aviso (la fila sin destino)?</span>
+              <div class="verifica" data-verifica="s02-ret-asunto" data-group="s02r">
+                <span class="vq">Comprobación · ¿qué palabra debe traer el asunto para ir al destinatario nuevo?</span>
                 <div class="verifica-row">
-                  <label class="gate-label" for="v-s02-area">¿qué área quedó sin aviso (la fila sin destino)?</label>
-                  <input id="v-s02-area" type="text" placeholder="Nombre del área">
+                  <label class="gate-label" for="v-s02-ret-asunto">¿qué palabra debe traer el asunto para ir al destinatario nuevo?</label>
+                  <input id="v-s02-ret-asunto" type="text" placeholder="una palabra">
+                  <button type="button" data-verifica-btn>Comprobar</button>
+                </div>
+                <p class="verifica-out" role="status" aria-live="polite"></p>
+              </div>
+              <div class="verifica" data-verifica="s02-ret-nada" data-group="s02r">
+                <span class="vq">Comprobación · ¿qué pasa con un correo cuyo asunto no trae ni factura ni recibo?</span>
+                <div class="verifica-row">
+                  <label class="gate-label" for="v-s02-ret-nada">¿qué pasa con un correo cuyo asunto no trae ni factura ni recibo?</label>
+                  <input id="v-s02-ret-nada" type="text" placeholder="Tu respuesta">
                   <button type="button" data-verifica-btn>Comprobar</button>
                 </div>
                 <p class="verifica-out" role="status" aria-live="polite"></p>
               </div>
               <div class="explica" data-explica="s02r" hidden>
                 <h4>Reto superado: qué acabas de demostrar</h4>
-                <p>Pasaste de una decisión (una condición) a <b>repetir</b> un proceso por cada fila de una tabla. Es el paso de «un aviso» a «una campaña»: el <b>apply to each</b> (o el bucle de n8n) recorre los destinatarios y las acciones se ejecutan una vez por cada uno.</p>
-                <p>Y dos lecciones que se caen solas en cuanto lo pruebas:</p>
-                <ul>
-                  <li><b>La fila incompleta no debe tumbar el flujo</b>: un destino vacío se detecta con una condición (o un filtro) y se registra como error, sin detener a los demás.</li>
-                  <li><b>El fallo controlado enseña dónde se diagnostica</b>: cambiar el nombre de la columna rompe el paso que la usa; el historial señala ese paso y el mensaje dice «no se encontró la propiedad». Corregir el nombre de la columna es un solo ajuste.</li>
-                </ul>
+                <p>Tu flujo ya atiende <b>dos destinatarios distintos</b> según una regla sobre el asunto: <b>factura</b> va al destino del laboratorio y <b>recibo</b> va al destinatario nuevo que elegiste (un correo real). Un asunto que no trae ninguna de las dos palabras no genera aviso.</p>
+                <p>Lo aprendido es que <b>el destinatario también puede ser una decisión</b>: la condición (o el Switch) no cambia el flujo, cambia a dónde va. Y el caso «cualquier otro asunto» es tan importante como los otros: no avisar cuando no toca es parte del contrato.</p>
               </div>
-              
+              <div class="entregable">
+                <small>Entregable</small>
+                El flujo con las dos rutas funcionando: captura de las ejecuciones de «Factura de prueba», «Recibo de prueba» y «Hola» (o su historial), con el destinatario al que fue cada una.
+              </div>
+              <p class="criteria"><b>Criterio de aceptación:</b> «Factura» y «Recibo» llegan a destinatarios distintos y un asunto distinto no genera aviso.</p>
             </div>
 
             <div class="sesion-foot">
@@ -4246,15 +4226,20 @@ return filas.map(f => ({ json: f }));</pre>
       ok: "Correcto. El nombre cumple Factura-AAAAMMDD.pdf o .txt con una fecha válida (la de la ejecución en UTC, por ejemplo Factura-20250131.txt).",
       ko: "No coincide. Se espera Factura-AAAAMMDD con la extensión real del adjunto (.txt para el de ejemplo) y una fecha real: mes 01–12 y día 01–31."
     },
-    "s02-avisos": {
-      accept: ["3", "tres"],
-      ok: "Correcto: el archivo tiene cuatro filas y tres con destino, así que se envían 3 avisos.",
-      ko: "Mira la tabla del reto: son cuatro filas y una no tiene destino."
+    "s02-ret-dest": {
+      accept: ["2", "dos"],
+      ok: "Correcto: dos, el destino del laboratorio (facturas) y el nuevo (recibos).",
+      ko: "Cuenta los correos o chats distintos que reciben aviso: uno ya existía y el otro lo añades tú."
     },
-    "s02-area": {
-      any: ["logistica"],
-      ok: "Correcto: la fila sin destino pertenece al área de Logística.",
-      ko: "Mira la fila con el destino vacío en la tabla del reto."
+    "s02-ret-asunto": {
+      accept: ["recibo"],
+      ok: "Correcto: recibo.",
+      ko: "Mira qué asunto pide el reto para el destinatario nuevo."
+    },
+    "s02-ret-nada": {
+      any: ["no se envia", "no envia", "no avisa", "no manda", "no hace nada", "nada", "sin aviso", "ningun aviso", "no"],
+      ok: "Correcto: no genera aviso; la salida de los demás asuntos queda sin acciones.",
+      ko: "La tercera rama no tiene acciones: un asunto distinto no avisa."
     },
     "s03-pendientes": {
       accept: ["3", "tres"],
