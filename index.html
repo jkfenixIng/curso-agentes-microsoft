@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agentes y automatización en Microsoft · Plan de estudio</title>
+<title>Agentes y automatización · Plan de estudio</title>
 <style>
   :root{
     color-scheme: dark;
@@ -627,7 +627,7 @@
           <path d="M4 7h5l3 5 3-5h5"/><path d="M7 17h10"/><circle cx="12" cy="17" r="2.4" fill="#04101f" stroke="none"/>
         </svg>
       </span>
-      <span>Agentes y automatización · Microsoft</span>
+      <span>Agentes y automatización</span>
     </div>
     <button class="navtoggle" id="navtoggle" type="button" aria-expanded="false" aria-controls="nav">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -644,7 +644,7 @@
       <a href="#sesiones">Sesiones</a>
       <a href="#despues">Después</a>
     </nav>
-    <a class="route-badge" id="route-badge" href="#rutas" title="Ver las bifurcaciones">Ruta <b id="route-badge-letter">A</b></a>
+    <a class="route-badge" id="route-badge" href="#rutas" title="Ver las bifurcaciones">Ruta <b id="route-badge-letter">C</b></a>
     <div class="progress-chip" title="Tu avance, guardado en este navegador">
       <svg class="ring" viewBox="0 0 36 36" aria-hidden="true">
         <circle class="bg" cx="18" cy="18" r="15.5" pathLength="100"></circle>
@@ -666,12 +666,14 @@
   <div class="wrap hero-grid">
     <div>
       <span class="eyebrow"><span class="dot"></span> Plan de estudio · nivelación + 8 sesiones · 17,5 horas</span>
-      <h1>De procesos manuales a <em>agentes que trabajan</em> en Microsoft</h1>
+      <h1>De procesos manuales a <em>agentes que trabajan</em></h1>
       <p class="lead">
         Un curso práctico para quien ya conversa con agentes pero nunca ha construido uno.
         Empieza por lo básico —qué es automatizar y qué es un agente— y cada sesión de 2 horas
-        termina con algo funcionando. Tres rutas según las licencias que tengas: nada se queda
-        bloqueado por falta de presupuesto.
+        termina con algo funcionando. Los conceptos valen con cualquier herramienta: se practica
+        con herramientas abiertas y gratuitas (n8n, SQLite, un harness) y Microsoft se estudia
+        como guía con su equivalente abierto. Tres rutas según lo que tengas: nada se queda
+        bloqueado por falta de licencias.
       </p>
       <div class="stats">
         <div class="stat"><b data-count="9">9</b><span>nivelación + 8 sesiones</span></div>
@@ -816,14 +818,14 @@
         <div>
           <span class="kicker">03 · Bifurcaciones</span>
           <h2 id="rutas-h">El mismo curso en tres rutas según lo que tengas</h2>
-          <p>Ninguna ruta es de segunda categoría: cambia la herramienta, no el concepto ni la rúbrica. Elige la que se parezca a tu realidad y mira exactamente qué cambia en cada sesión.</p>
+          <p>Microsoft es la guía (es lo que encontrarás en muchas empresas), pero los conceptos se practican con cualquier herramienta. La <b>ruta C</b> usa solo herramientas abiertas y gratuitas y viene puesta por defecto; A y B usan Microsoft. Ninguna es de segunda: cambia la herramienta, no el concepto ni la rúbrica.</p>
         </div>
       </div>
 
       <div class="route-seg" role="tablist" aria-label="Rutas según licencias">
-        <button class="route-btn" role="tab" id="rt-a" aria-controls="rp-a" aria-selected="true"><small>Ruta A</small> Licencias completas</button>
-        <button class="route-btn" role="tab" id="rt-b" aria-controls="rp-b" aria-selected="false" tabindex="-1"><small>Ruta B</small> M365 base + tu harness</button>
-        <button class="route-btn" role="tab" id="rt-c" aria-controls="rp-c" aria-selected="false" tabindex="-1"><small>Ruta C</small> Sin nada de Microsoft</button>
+        <button class="route-btn" role="tab" id="rt-c" aria-controls="rp-c" aria-selected="true"><small>Ruta C · por defecto</small> Todo abierto y gratuito</button>
+        <button class="route-btn" role="tab" id="rt-b" aria-controls="rp-b" aria-selected="false" tabindex="-1"><small>Ruta B</small> Microsoft 365 base + tu harness</button>
+        <button class="route-btn" role="tab" id="rt-a" aria-controls="rp-a" aria-selected="false" tabindex="-1"><small>Ruta A</small> Licencias Microsoft completas</button>
       </div>
 
       <!-- RUTA A -->
@@ -1028,8 +1030,8 @@
       <div class="sec-head">
         <div>
           <span class="kicker">05 · El mapa</span>
-          <h2 id="mapa-h">Qué pieza de Microsoft resuelve qué</h2>
-          <p>Toca cada pieza para ver su papel y cuándo conviene usarla.</p>
+          <h2 id="mapa-h">Qué resuelve cada pieza (y su equivalente abierto)</h2>
+          <p>Microsoft va como guía: es lo que verás en muchas empresas. Al lado de cada pieza hay una alternativa abierta (la tabla de equivalencias está en 03 · Bifurcaciones). Toca cada pieza para ver su papel y cuándo conviene usarla.</p>
         </div>
       </div>
       <div class="stack-grid" id="stack-grid"></div>
@@ -1317,7 +1319,7 @@
           <h3 class="sesion-head">
             <button class="sesion-toggle" aria-expanded="false" aria-controls="s1-body" id="s1-btn">
               <span class="num">01</span>
-              <span class="titulo">Del proceso al agente: el mapa de Microsoft</span>
+              <span class="titulo">Del proceso al agente: el mapa de herramientas</span>
               <span class="chip t-automate">Fundamentos</span>
               <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
             </button>
@@ -1365,7 +1367,8 @@
                 <figcaption>Figura · La escalera de complejidad. Sube un escalón solo cuando el anterior te quede chico.</figcaption>
               </figure>
 
-              <h4>El mapa de Microsoft</h4>
+              <h4>El mapa de herramientas (con Microsoft como guía)</h4>
+              <p>Microsoft es la guía; al lado de cada pieza hay una alternativa abierta (la tabla de equivalencias está en 03 · Bifurcaciones).</p>
               <ul>
                 <li><b>Power Automate</b> — los brazos. Ejecuta el trabajo determinista: mover archivos, registrar filas, pedir aprobaciones, avisar.</li>
                 <li><b>Copilot Studio</b> — la cara. Construye el agente: instrucciones, conocimiento, temas, acciones y publicación en Teams o en la web.</li>
@@ -1590,7 +1593,7 @@ return tareas.map(t => ({ json: t }));</pre>
 
             <div class="tabpanel" role="tabpanel" id="s2-p1" aria-labelledby="s2-t1" tabindex="0">
               <h4>Qué es un flujo de nube</h4>
-              <p>No es un programa que corre en tu computador. Se ejecuta en los servidores de Microsoft, se enciende con un evento y corre con las credenciales de la conexión que tú configuras. Por eso no necesitas tener el computador encendido; por eso también un flujo puede fallar cuando se caen las credenciales y no cuando te vas de vacaciones.</p>
+              <p>No es un programa que corre en tu computador. Se ejecuta en un servicio en la nube (Power Automate en Microsoft, n8n en abierto), se enciende con un evento y corre con las credenciales de la conexión que tú configuras. Por eso no necesitas tener el computador encendido; por eso también un flujo puede fallar cuando se caen las credenciales y no cuando te vas de vacaciones.</p>
 
               <div class="route-note" data-route="c"><b>En n8n (ruta C) los mismos conceptos se llaman:</b> disparador → nodo Trigger («Email Trigger (IMAP)», «Local File Trigger», «Schedule Trigger»); acción → nodo (Set, IF, SQLite, Read/Write Files from Disk); contenido dinámico → <code>{{ $json.campo }}</code>; expresión → <code>{{ }}</code> con JavaScript; condición → nodo «IF»; historial → la pestaña «Executions» de cada flujo.</div>
 
@@ -3051,7 +3054,7 @@ return filas.map(f => ({ json: f }));</pre>
 
 <footer>
   <div class="wrap foot-in">
-    <span>Plan de estudio · Agentes y automatización en Microsoft · nivelación + 8 sesiones · 17,5 horas</span>
+    <span>Plan de estudio · Agentes y automatización · nivelación + 8 sesiones · 17,5 horas</span>
     <span>Avance guardado solo en este navegador</span>
   </div>
 </footer>
@@ -3065,7 +3068,7 @@ return filas.map(f => ({ json: f }));</pre>
         <span class="modal-num" id="modal-num"></span>
         <h2 class="modal-title" id="modal-title"></h2>
         <span class="chip" id="modal-chip"></span>
-        <button type="button" class="route-badge" id="modal-route-badge" title="Ver las bifurcaciones (ruta activa)">Ruta <b id="modal-route-letter">A</b></button>
+        <button type="button" class="route-badge" id="modal-route-badge" title="Ver las bifurcaciones (ruta activa)">Ruta <b id="modal-route-letter">C</b></button>
       </div>
       <button class="modal-close" type="button" id="modal-close" aria-label="Cerrar la sesión" data-close>
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -3151,7 +3154,7 @@ return filas.map(f => ({ json: f }));</pre>
   var rutaList = document.getElementById("ruta-list");
   var shortNames = {
     s0: "Nivelación",
-    s1: "Mapa de Microsoft",
+    s1: "Mapa de herramientas",
     s2: "Primer flujo",
     s3: "Aprobaciones y errores",
     s4: "El agente",
@@ -3666,7 +3669,7 @@ return filas.map(f => ({ json: f }));</pre>
 
   /* ---------- rutas (bifurcaciones) persistentes ---------- */
   var ROUTE_KEY = "curso-agentes-microsoft:route:v1";
-  var route = "a";
+  var route = "c";
   try {
     var storedRoute = localStorage.getItem(ROUTE_KEY);
     if (storedRoute === "a" || storedRoute === "b" || storedRoute === "c") route = storedRoute;

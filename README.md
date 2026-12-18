@@ -1,17 +1,17 @@
-# Curso interactivo: agentes y automatización en Microsoft
+# Curso interactivo: agentes y automatización
 
-Sitio estático de una sola página para dictar un curso práctico de **8 sesiones de 2 horas + una nivelación de 90 minutos** sobre agentes de IA y automatización en el entorno Microsoft, con tres rutas según las licencias disponibles y un canal de avisos configurable.
+Sitio estático de una sola página para dictar un curso práctico de **8 sesiones de 2 horas + una nivelación de 90 minutos** sobre agentes de IA y automatización **independiente de la herramienta**: se practica con herramientas abiertas y gratuitas (n8n, SQLite, un harness) y Microsoft se estudia como guía con su equivalente abierto. Tres rutas según lo que tengas y un canal de avisos configurable; la **ruta C viene seleccionada por defecto**.
 
 No tiene backend, ni base de datos, ni dependencias: es un `index.html` con su CSS y JavaScript dentro, más la carpeta `recursos/` con los datos de práctica.
 
 ## Qué incluye
 
 - **Nivelación y 8 sesiones** en tarjetas que se abren en un modal con cuatro pestañas: Concepto, Laboratorio, Repaso y Reto y entregable. Cada sesión cierra con un entregable y su criterio de aceptación.
-- **Tres rutas de licencias** (se elige en la página y se guarda en el navegador):
-  - **A** · licencias completas: Power Automate Premium + Copilot Studio.
+- **Tres rutas de herramientas** (se elige en la página y se guarda en el navegador; C es la predeterminada):
+  - **C** (por defecto) · todo abierto y gratuito: n8n, SQLite y un harness.
   - **B** · Microsoft 365 base + harness de agentes (sin Premium ni Copilot Studio).
-  - **C** · sin nada de Microsoft: n8n, SQLite y un harness gratuito.
-  Cada ruta cambia títulos, pasos de laboratorio, repaso, puesta a punto y requisitos.
+  - **A** · licencias Microsoft completas: Power Automate Premium + Copilot Studio.
+  Cada ruta cambia títulos, pasos de laboratorio, repaso, puesta a punto y requisitos; los conceptos son los mismos.
 - **Canal de avisos** configurable: Teams, correo o registro en tabla/archivo, con la sustitución exacta en los laboratorios que avisan.
 - **Sesiones bloqueadas por código** para que el estudiante no se adelante; cada sesión queda disponible para repasar una vez desbloqueada (se guarda en `localStorage`).
 - **Comprobaciones** con respuesta validada contra los datos de `recursos/` (16 bloques, aceptan redacción natural como «3 avisos» o «cuarenta y dos»).
