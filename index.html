@@ -1656,33 +1656,39 @@ return tareas.map(t => ({ json: t }));</pre>
             </div>
 
             <div class="tabpanel" role="tabpanel" id="s2-p2" aria-labelledby="s2-t2" tabindex="0" hidden>
-              <p><b>Laboratorio (40 minutos).</b> El resultado esperado es un flujo que guarda los adjuntos que te interesan, avisa en Teams y queda documentado con evidencia.</p>
-              <div class="channel-note" data-channel="correo"><b>Sin Teams.</b> El paso «Avisar en Teams» pasa a «Enviar un correo electrónico» con los mismos datos: nombre del archivo, remitente y fecha.</div>
-              <div class="channel-note" data-channel="registro"><b>Sin Teams ni correo.</b> Cambia el aviso por una columna <b>AvisoEnviado</b> en la lista (o una línea en un archivo de registro) y marca Sí cuando el flujo pase por ahí.</div>
-                            <ol class="steps" data-route="ab">
-                <li><b>Verifica el entorno (10′).</b> Confirma que puedes entrar a Outlook y a un sitio de SharePoint de pruebas, y que tu canal de aviso está listo (Teams, correo o registro).</li>
-                <li><b>Disparador.</b> Crea el flujo con «Cuando llega un nuevo correo electrónico», escuchando una carpeta concreta del buzón (créala antes en tu correo si no existe) y no todo el buzón.</li>
-                <li><b>Condición.</b> Añade una condición sobre el asunto con la palabra «factura». La rama «No» se deja vacía a propósito.</li>
-                <li><b>Acción 1 (con el adjunto).</b> En la rama «Sí» añade «Aplicar a cada uno» sobre <b>Datos adjuntos</b> del disparador; dentro, «Obtener los datos adjuntos (V2)» (Outlook; también aparece como «Get attachment») y después «Crear archivo» (SharePoint) con el sitio y la carpeta de destino (créala antes), «Nombre de archivo» = <code>concat('Factura-', formatDateTime(utcNow(), 'yyyyMMdd'), '.txt')</code> y «Contenido del archivo» = la salida de la acción anterior. Usa la extensión real del adjunto: el de ejemplo es .txt; si tu adjunto fuera un PDF de verdad pondrías '.pdf'. Ojo: utcNow() es UTC (puede cambiar el día según tu zona) y si repites la prueba el mismo día añade la hora al nombre para no chocar.</li>
-                <li><b>Acción 2.</b> Añade «Publicar en un chat o canal» (Teams) —o «Enviar un correo» si tu canal es correo— y usa los campos dinámicos: nombre del archivo guardado, remitente y fecha.</li>
-                <li><b>Prueba con dos correos:</b> uno con asunto que contenga «Factura» y el adjunto <code>recursos/s02-adjunto-ejemplo.txt</code>, y otro sin la palabra. Abre el historial de las dos ejecuciones y anota qué pasó en cada una.</li>
-                <li><b>Fuerza un fallo:</b> cambia el nombre de la carpeta de SharePoint por uno que no exista, envía el correo y lee el error en el historial. Después corrige el flujo.</li>
+              <p><b>Laboratorio (40 minutos).</b> Sigues los pasos en orden: preparas un correo de prueba, montas el flujo que reconoce las facturas, guarda el adjunto y avisa. Al final respondes una comprobación y ves la explicación.</p>
+              <div class="channel-note" data-channel="correo"><b>Sin Teams.</b> En el paso del aviso usa «Enviar un correo electrónico (V2)» a ti mismo con el mismo texto. En la ruta C, el nodo «Send Email».</div>
+              <div class="channel-note" data-channel="registro"><b>Sin Teams ni correo.</b> Cambia el aviso por crear un elemento en una lista «Registro» (rutas A y B) o, en la ruta C, por un nodo Set cuyo mensaje se lee en la ejecución.</div>
+              <ol class="steps" data-route="ab">
+                <li><b>Prepara la prueba (5′).</b> Descarga el adjunto de ejemplo (botón al final del laboratorio) y envíate un correo a ti mismo con asunto <b>«Factura de prueba»</b> y ese archivo adjunto. En el sitio de SharePoint de pruebas crea la carpeta <b>Facturas</b> dentro de <i>Documentos compartidos</i>.</li>
+                <li><b>Crea el flujo.</b> Entra a make.powerautomate.com → <b>Crear</b> → <b>Flujo de nube automatizado</b>. Ponle nombre (<i>Facturas por correo</i>), elige el desencadenador <b>«Cuando llega un nuevo correo electrónico (V3)»</b> (Office 365 Outlook) y pulsa <b>Crear</b>.</li>
+                <li><b>Configura el disparador.</b> En el nodo del correo, en <b>Carpeta</b> elige <i>Bandeja de entrada</i>. Deja el resto como está.</li>
+                <li><b>Añade la condición.</b> Pulsa <b>+</b> → <b>Añadir una acción</b> → busca <b>«Condición»</b>. En <b>Elegir un valor</b> selecciona <b>Asunto</b> (del correo), el operador <b>contiene</b>, y escribe <code>factura</code>. Deja la rama <b>No</b> vacía a propósito.</li>
+                <li><b>Guarda el adjunto (rama Sí).</b> Pulsa <b>+</b> en la rama <b>Sí</b> → <b>Añadir una acción</b> → <b>Aplicar a cada uno</b> → en <b>Seleccionar una salida</b> elige <b>Archivos adjuntos</b> del disparador. Dentro del bucle:
+                  <ol class="steps">
+                    <li><b>Obtener los datos adjuntos (V2)</b> (Office 365 Outlook): <b>Id. del mensaje</b> = <i>Id. de Internet del mensaje</i> del disparador; <b>Id. del archivo adjunto</b> = <i>Id.</i> del elemento del bucle.</li>
+                    <li><b>Crear archivo</b> (SharePoint): <b>Dirección del sitio</b> = tu sitio de pruebas; <b>Ruta de la carpeta</b> = <code>/Documentos compartidos/Facturas</code>; <b>Nombre de archivo</b> = expresión <code>concat('Factura-', formatDateTime(utcNow(), 'yyyyMMdd'), '.txt')</code>; <b>Contenido del archivo</b> = <i>Contenido del archivo</i> de la acción anterior.</li>
+                  </ol>
+                </li>
+                <li><b>Avisa (fuera del bucle).</b> Debajo del bucle añade <b>Publicar en un chat o canal</b> (Teams) —o <b>Enviar un correo electrónico (V2)</b> a ti mismo— con un texto que incluya el <b>remitente</b> del correo (contenido dinámico) y el nombre construido.</li>
+                <li><b>Prueba los dos caminos.</b> Envía el correo «Factura de prueba» con el adjunto: debe crear el archivo en la carpeta Facturas y avisar. Después envía otro correo con asunto <b>«Hola»</b> (sin la palabra): el flujo se ejecuta y termina sin crear nada. Abre el <b>historial de ejecución</b> de los dos y anota qué pasó en cada paso.</li>
+                <li><b>Fuerza un fallo y léelo.</b> Cambia la ruta de la carpeta de SharePoint por <code>/Documentos compartidos/NoExiste</code>, envía otro correo con «Factura» y abre el historial: mira el paso en rojo y su mensaje exacto. Corrige la ruta y vuelve a ejecutar.</li>
               </ol>
               <ol class="steps" data-route="c">
-                <li><b>Verifica el entorno (10′).</b> n8n responde en http://localhost:5678, tienes una carpeta local de entrada y otra de salida, y el harness está abierto.</li>
-                <li><b>Disparador.</b> Nodo «Email Trigger (IMAP)» escuchando una carpeta del buzón (si usas Gmail: activa IMAP y crea una contraseña de aplicación; en el nodo activa «Download Attachments») o, sin credenciales, «Local File Trigger» sobre <code>/work/entrada/</code> seguido de «Read Files from Disk».</li>
-                <li><b>Condición.</b> Nodo «IF» sobre el asunto del correo o el nombre del archivo, con la palabra «factura»; la rama falsa termina ahí.</li>
-                <li><b>Acción 1.</b> Nodo «Edit Fields (Set)» con el campo <code>nombre</code> = <code>{{ 'Factura-' + $now.format('yyyyMMdd') + '.txt' }}</code>, y nodo «Read/Write Files from Disk» con la ruta <code>/work/salida/{{ $json.nombre }}</code> y «Input Binary Field» = <code>attachment_0</code> (correo) o <code>data</code> (si leíste un archivo local).</li>
-                <li><b>Acción 2.</b> Nodo de aviso por tu canal: SMTP, Slack/Telegram o una fila en la tabla de registro.</li>
-                <li><b>Prueba con dos correos (o dos archivos):</b> uno con asunto (o nombre de archivo) que contenga «Factura» y el adjunto <code>recursos/s02-adjunto-ejemplo.txt</code> —si disparas por archivo local, renómbralo a <code>Factura-adjunto.txt</code>— y otro sin la palabra; abre la ejecución en n8n y anota qué pasó en cada nodo.</li>
-                <li><b>Fuerza un fallo:</b> apunta la salida a una carpeta que no exista, ejecuta, lee el error en la ejecución y corrige el flujo.</li>
+                <li><b>Prepara la prueba (5′).</b> Descarga el adjunto de ejemplo (botón al final del laboratorio) y envíate un correo a ti mismo con asunto <b>«Factura de prueba»</b> y ese archivo adjunto. No lo borres: el flujo leerá tu bandeja de entrada.</li>
+                <li><b>Conecta tu correo.</b> En n8n: <b>New workflow</b> → añade el nodo <b>Email Trigger (IMAP)</b>. En <b>Credential</b> crea una nueva: <b>Host</b> <code>imap.gmail.com</code>, <b>User</b> tu correo y <b>Password</b> una contraseña de aplicación (en Gmail: Cuenta → Seguridad → Verificación en dos pasos → Contraseñas de aplicaciones). Deja <b>Mailbox</b> en <code>INBOX</code> y en <b>Options</b> activa <b>Download Attachments</b>. Pulsa <b>Test workflow</b>: debe aparecer el correo con un binario llamado <code>attachment_0</code>.</li>
+                <li><b>Filtra por asunto.</b> Añade un nodo <b>IF</b> conectado al trigger. En <b>Value 1</b> escribe la expresión <code>{{ $json.subject.toLowerCase() }}</code>; <b>Operator</b> = <b>contains</b>; <b>Value 2</b> = <code>factura</code>. La salida <b>false</b> se deja sin conectar.</li>
+                <li><b>Arma el nombre del archivo.</b> En la salida <b>true</b> del IF añade <b>Edit Fields (Set)</b> → <b>Add Field</b> → nombre <code>nombre</code>, tipo <b>String</b>, y en <b>Value</b> la expresión <code>{{ 'Factura-' + $now.format('yyyyMMdd') + '.txt' }}</code>. Ese es el nombre que tendría el archivo guardado; el <code>.txt</code> es la extensión real del adjunto de ejemplo (si adjuntas un PDF, pon <code>.pdf</code>).</li>
+                <li><b>Avisa por tu canal.</b> Conectado al Set añade el nodo del aviso: <b>Send Email</b> con asunto <code>{{ $json.nombre }}</code> y un texto con el remitente; o Slack/Telegram. Si no tienes credencial de envío, añade otro <b>Edit Fields (Set)</b> y lee el campo en la ejecución.</li>
+                <li><b>Prueba los dos caminos.</b> Pulsa <b>Execute workflow</b> con el correo «Factura de prueba»: debe salir por <b>true</b> y mostrarte el campo <code>nombre</code>. Después envíate un correo con asunto <b>«Hola»</b> y ejecuta: sale por <b>false</b> sin aviso. Anota el valor de <code>nombre</code>.</li>
+                <li><b>Fuerza un fallo y léelo.</b> Cambia en el IF <code>$json.subject</code> por <code>$json.subjet</code> (una letra de menos) y ejecuta: el nodo queda en rojo. Abre la ejecución, lee el mensaje exacto y corrige la expresión.</li>
               </ol>
-              <div class="recurso"><div class="recurso-txt"><b>Recurso</b> <code>recursos/s02-adjunto-ejemplo.txt</code> <span>adjunto de ejemplo si no tienes uno a mano para el correo de prueba. Si disparas por carpeta local en la ruta C, renómbralo a <code>Factura-adjunto.txt</code>.</span></div><a class="recurso-btn" href="recursos/s02-adjunto-ejemplo.txt" download>Descargar<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg></a></div>
+              <div class="recurso"><div class="recurso-txt"><b>Recurso</b> <code>recursos/s02-adjunto-ejemplo.txt</code> <span>adjunto de ejemplo para el correo de prueba.</span></div><a class="recurso-btn" href="recursos/s02-adjunto-ejemplo.txt" download>Descargar<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg></a></div>
               <div class="verifica" data-verifica="s02-nombre" data-group="s02">
                 <span class="vq">Comprobación · ¿con qué nombre quedó guardado el archivo?</span>
                 <div class="verifica-row">
                   <label class="gate-label" for="v-s02-nombre">¿con qué nombre quedó guardado el archivo?</label>
-                  <input id="v-s02-nombre" type="text" placeholder="Ej. Factura-20250131.pdf">
+                  <input id="v-s02-nombre" type="text" placeholder="Ej. Factura-20250131.txt">
                   <button type="button" data-verifica-btn>Comprobar</button>
                 </div>
                 <p class="verifica-out" role="status" aria-live="polite"></p>
@@ -1690,16 +1696,17 @@ return tareas.map(t => ({ json: t }));</pre>
               <div class="explica" data-explica="s02" hidden>
                 <h4>¿Qué acabas de hacer y por qué?</h4>
                 <p>Montaste un flujo que <b>mira el asunto</b> de cada correo, decide con una condición y, solo cuando aplica, guarda el adjunto y avisa. Es el patrón «si pasa X, haz Y» completo: <b>disparador → condición → acciones</b>.</p>
-                <p><b>Por qué:</b> la condición es la regla escrita de la sesión 00. El flujo no interpreta el correo ni lee el PDF: solo compara el texto del asunto con «factura» y obedece. Y el nombre del archivo lo arma una <b>expresión</b> (concat + formatDateTime), no una persona: por eso sale igual todos los días.</p>
+                <p><b>Por qué:</b> la condición es la regla escrita de la sesión 00. El flujo no interpreta el correo ni lee el PDF: solo compara el texto del asunto con «factura» y obedece. Y el nombre del archivo lo arma una <b>expresión</b> (concat + formatDateTime en Power Automate; $now.format en n8n), no una persona: por eso sale igual todos los días.</p>
                 <ul>
                   <li><b>Disparador</b> («Cuando llega un nuevo correo»): cuándo empieza. La carpeta que escucha es la que decide qué correos ve.</li>
-                  <li><b>Condición</b>: bifurca sí/no. La rama «No» vacía significa «no hacer nada», y es correcta.</li>
-                  <li><b>Aplicar a cada uno + Obtener el adjunto</b>: el correo trae una lista de adjuntos; el bucle los recorre y trae el contenido real del archivo.</li>
+                  <li><b>Condición / IF</b>: bifurca sí/no. La rama «No» vacía significa «no hacer nada», y es correcta.</li>
+                  <li><b>Aplicar a cada uno + Obtener los datos adjuntos</b>: el correo trae una lista de adjuntos; el bucle los recorre y trae el contenido real del archivo.</li>
                   <li><b>Crear archivo</b> y <b>el aviso</b>: las acciones que dejan el trabajo hecho. El aviso usa contenido dinámico del paso anterior.</li>
                   <li><b>Historial de ejecución</b>: ahí se diagnostica. Cada paso muestra su entrada y su salida; un fallo siempre está en un paso concreto.</li>
                 </ul>
               </div>
               <p><b>Qué observar.</b> En el historial vas a ver, paso a paso, la entrada y la salida de cada acción. Ahí es donde se aprende: el flujo no falla «en general», falla en un paso concreto y con un mensaje concreto.</p>
+
             </div>
 
             <div class="tabpanel" role="tabpanel" id="s2-p3" aria-labelledby="s2-t3" tabindex="0" hidden>
