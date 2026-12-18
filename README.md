@@ -6,7 +6,7 @@ No tiene backend, ni base de datos, ni dependencias: es un `index.html` con su C
 
 ## Qué incluye
 
-- **Nivelación y 8 sesiones** en tarjetas que se abren en un modal con cuatro pestañas: Concepto, Laboratorio, Repaso y Reto y entregable. Cada sesión termina con lo que hay que preparar para la siguiente y un entregable con criterio de aceptación.
+- **Nivelación y 8 sesiones** en tarjetas que se abren en un modal con cuatro pestañas: Concepto, Laboratorio, Repaso y Reto y entregable. Cada sesión cierra con un entregable y su criterio de aceptación.
 - **Tres rutas de licencias** (se elige en la página y se guarda en el navegador):
   - **A** · licencias completas: Power Automate Premium + Copilot Studio.
   - **B** · Microsoft 365 base + harness de agentes (sin Premium ni Copilot Studio).

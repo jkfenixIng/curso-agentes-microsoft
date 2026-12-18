@@ -536,8 +536,6 @@
 
   /* ================= v9 · tabs fijas, preparación previa ================= */
   .modal-content .tabs{position:sticky; top:0; z-index:6; background:#0d1524; margin:0 -1.4rem .9rem; padding:.85rem 1.4rem .1rem; border-bottom:1px solid var(--line)}
-  .prep{display:flex; gap:.6rem; align-items:flex-start; border:1px dashed var(--line2); border-radius:11px; padding:.7rem .85rem; margin:.9rem 0 .1rem; font-size:.84rem; color:var(--muted); background:rgba(255,255,255,.02)}
-  .prep b{display:block; color:var(--ink); font-weight:600; font-size:.76rem; letter-spacing:.07em; text-transform:uppercase; margin-bottom:.15rem}
 
   /* ================= v10 · canal de avisos ================= */
   .channel-note{display:none; border-left:2px solid var(--amber); background:rgba(245,184,75,.09); border-radius:0 10px 10px 0; padding:.7rem .9rem; margin:.9rem 0; font-size:.88rem; color:var(--muted)}
@@ -1319,7 +1317,6 @@
               <p class="criteria"><b>Criterio de aceptación:</b> otra persona puede ejecutar el proceso con lo escrito, sin que tú tengas que explicar nada.</p>
             </div>
 
-            <div class="prep"><div><b>Antes de la sesión 1</b>Abre tu ruta en 03 · Bifurcaciones y completa su puesta a punto: la sesión 1 ya la usa. Ruta A: comprueba que entras a make.powerautomate.com y a copilotstudio.microsoft.com. Ruta B: instala y abre tu harness (comando de arranque anotado). Ruta C: n8n levantado en http://localhost:5678 y harness abierto. Trae tu proceso en las nueve casillas del reto de la sesión 00.</div></div>
             <div class="sesion-foot">
               <label class="check"><input type="checkbox" data-session="s0"> Marcar sesión 00 como completada</label>
               <span class="timehint">90′ · 15′ apertura · 25′ concepto · 35′ taller · 15′ cierre</span>
@@ -1465,7 +1462,6 @@
               <p class="criteria"><b>Criterio de aceptación:</b> el proceso lo entiende alguien que no conoce tu trabajo, y aparece al menos una decisión marcada como R y una como I.</p>
             </div>
 
-            <div class="prep"><div><b>Antes de la sesión 2</b>Ruta A: activa la prueba de Power Automate Premium o comprueba que tu plan ya la incluye. Rutas B y C: si aún no lo hiciste, termina la puesta a punto (harness y, en C, n8n levantado). Prepara un correo con un adjunto (sirve <code>recursos/s02-adjunto-ejemplo.txt</code>) y una carpeta de destino: son los datos del laboratorio.</div></div>
             <div class="sesion-foot">
               <label class="check"><input type="checkbox" data-session="s1"> Marcar sesión 01 como completada</label>
               <span class="timehint">120′ · 10′ apertura · 25′ concepto · 40′ laboratorio · 30′ reto · 15′ cierre</span>
@@ -1648,7 +1644,6 @@
               
             </div>
 
-            <div class="prep"><div><b>Antes de la sesión 3</b>Ruta A: entra a Power Automate → Mis flujos → Crear y comprueba que el conector «Aprobaciones» está disponible. Rutas B y C: añade a tu lista o tabla la columna <b>Estado</b> con las opciones Pendiente, Aprobada, Rechazada, Escalada y Error; en B deja un flujo con «cuando se crea o se modifica un elemento», en C la tabla en SQLite. Ten al menos cinco filas de prueba.</div></div>
             <div class="sesion-foot">
               <label class="check"><input type="checkbox" data-session="s2"> Marcar sesión 02 como completada</label>
               <span class="timehint">120′ · 10′ apertura · 25′ concepto · 40′ laboratorio · 30′ reto · 15′ cierre</span>
@@ -1846,7 +1841,6 @@
               
             </div>
 
-            <div class="prep"><div><b>Antes de la sesión 4</b>Reúne de 10 a 20 documentos reales no sensibles de un dominio que conozcas (o usa los seis de recursos/s04-documentos/) y déjalos en una carpeta o sitio que el agente pueda leer. Ruta A: entra a Copilot Studio y comprueba que puedes crear un agente. Rutas B y C: abre tu harness y verifica que lee esa carpeta.</div></div>
             <div class="sesion-foot">
               <label class="check"><input type="checkbox" data-session="s3"> Marcar sesión 03 como completada</label>
               <span class="timehint">120′ · 10′ apertura · 25′ concepto · 40′ laboratorio · 30′ reto · 15′ cierre</span>
@@ -2013,7 +2007,6 @@
               <p class="criteria"><b>Criterio de aceptación:</b> al menos una de las diez preguntas de prueba se rechaza correctamente y cada respuesta con dato viene acompañada de su fuente.</p>
             </div>
 
-            <div class="prep"><div><b>Antes de la sesión 5</b>Prepara una tabla o lista con 3 a 5 registros de solicitud, cada uno con un identificador (por ejemplo S-001, S-002…), para probar dos casos: uno que exista y otro que no. Decide qué acción de escritura pedirá confirmación (por ejemplo, crear una solicitud).</div></div>
             <div class="sesion-foot">
               <label class="check"><input type="checkbox" data-session="s4"> Marcar sesión 04 como completada</label>
               <span class="timehint">120′ · 10′ apertura · 20′ concepto · 45′ laboratorio · 30′ reto · 15′ cierre</span>
@@ -2180,7 +2173,6 @@
               <p class="criteria"><b>Criterio de aceptación:</b> ninguna acción de escritura se ejecuta sin una confirmación explícita y el caso «no encontrado» se responde con un texto, no con un error técnico.</p>
             </div>
 
-            <div class="prep"><div><b>Antes de la sesión 6</b>Escribe en una hoja las columnas de tu tabla de solicitudes (identificador, solicitante, descripción, importe, estado, fechas, responsable, comentario, origen) y las de la bitácora (acción, quién, cuándo, resultado). Ruta A: se crea en Dataverse. Rutas B y C: lista de SharePoint; en C, tabla en SQLite.</div></div>
             <div class="sesion-foot">
               <label class="check"><input type="checkbox" data-session="s5"> Marcar sesión 05 como completada</label>
               <span class="timehint">120′ · 10′ apertura · 20′ concepto · 45′ laboratorio · 30′ reto · 15′ cierre</span>
@@ -2354,7 +2346,6 @@
               <p class="criteria"><b>Criterio de aceptación:</b> la justificación incluye el costo de la decisión, no solo la preferencia técnica.</p>
             </div>
 
-            <div class="prep"><div><b>Antes de la sesión 7</b>Revisa quién tiene acceso a tu sitio, lista o base de datos y anota con qué conexión corren tus flujos (o qué variable de entorno usa el script). Ten a mano la lista de doce controles de la pestaña Laboratorio de la sesión 7.</div></div>
             <div class="sesion-foot">
               <label class="check"><input type="checkbox" data-session="s6"> Marcar sesión 06 como completada</label>
               <span class="timehint">120′ · 10′ apertura · 20′ concepto · 45′ laboratorio · 30′ reto · 15′ cierre</span>
@@ -2508,7 +2499,6 @@
               <p class="criteria"><b>Criterio de aceptación:</b> cada hallazgo tiene un control propuesto y una acción concreta asignada, o la justificación de por qué se acepta el riesgo.</p>
             </div>
 
-            <div class="prep"><div><b>Antes de la sesión 8</b>Deja la solución completa (flujo con errores, agente con fuentes, datos con estado, confirmación antes de escribir) y prepara la demo de cinco minutos (problema → solución → demostración → valor → siguiente paso) y el runbook de una página: qué hace, quién lo usa, qué hacer si falla, quién lo mantiene.</div></div>
             <div class="sesion-foot">
               <label class="check"><input type="checkbox" data-session="s7"> Marcar sesión 07 como completada</label>
               <span class="timehint">120′ · 10′ apertura · 25′ concepto · 40′ laboratorio · 30′ reto · 15′ cierre</span>
@@ -2632,7 +2622,6 @@
               <p class="criteria"><b>Criterio de aceptación:</b> otra persona puede usar la solución y recuperarla si falla sin pedirte ayuda.</p>
             </div>
 
-            <div class="prep"><div><b>Al terminar el curso</b>Checklist de cierre: solución de demostración funcionando, runbook de una página, rúbrica de cinco criterios revisada, plan de treinta días con responsable y fecha y tu proceso descrito en las nueve casillas actualizado. Siguiente paso natural: ALM (entornos y transporte) o Azure AI Foundry cuando el volumen lo pida.</div></div>
             <div class="sesion-foot">
               <label class="check"><input type="checkbox" data-session="s8"> Marcar sesión 08 como completada</label>
               <span class="timehint">120′ · 10′ apertura · 20′ concepto · 40′ laboratorio · 30′ reto · 15′ cierre</span>
@@ -2880,6 +2869,7 @@
   var lastFocus = null;
   var movedNode = null;
   var movedHost = null;
+  var tabScroll = {};
 
   function returnMoved() {
     if (movedNode && movedHost) {
@@ -2941,6 +2931,8 @@
       modalOpen = true;
     }
     modalScroll.scrollTop = 0;
+    var ownPanels = el.querySelectorAll("[id$=\"-p1\"],[id$=\"-p2\"],[id$=\"-p3\"],[id$=\"-p4\"]");
+    Array.prototype.forEach.call(ownPanels, function (p) { delete tabScroll[p.id]; });
 
     if (locked) {
       gateInput.focus({ preventScroll: true });
@@ -3048,6 +3040,13 @@
   /* ---------- tabs (delegación: funcionan dentro y fuera del modal) ---------- */
   function selectTab(tab) {
     var list = Array.prototype.slice.call(tab.parentNode.querySelectorAll(".tab"));
+    var current = list.filter(function (t) { return t.getAttribute("aria-selected") === "true"; })[0];
+    if (current === tab) return;
+    var inModal = modalScroll.contains(tab);
+    if (inModal && current) {
+      var curPanel = document.getElementById(current.getAttribute("aria-controls"));
+      if (curPanel) tabScroll[curPanel.id] = modalScroll.scrollTop;
+    }
     list.forEach(function (t) {
       var sel = t === tab;
       t.setAttribute("aria-selected", sel ? "true" : "false");
@@ -3055,6 +3054,7 @@
       var panel = document.getElementById(t.getAttribute("aria-controls"));
       if (panel) panel.hidden = !sel;
     });
+    if (inModal) modalScroll.scrollTop = tabScroll[tab.getAttribute("aria-controls")] || 0;
   }
 
   document.addEventListener("click", function (ev) {
