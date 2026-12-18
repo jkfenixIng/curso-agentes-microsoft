@@ -1504,7 +1504,7 @@ return tareas.map(t => ({ json: t }));</pre>
                     <li><b>T-008</b> — «El gerente decide si aprueba un descuento del 20 % a un cliente».</li>
                   </ul>
                 </li>
-                <li><b>Control nuevo, ruta C.</b> Dentro de la salida <b>R</b> del Switch, añade un nodo <b>IF</b> que separe las reglas <b>por hora</b> (cuando el texto de la tarea contiene <code>:00</code>) de las <b>por evento</b>. Cada rama del IF con su nodo Set y un mensaje propio.</li>
+                <li><b>Control nuevo, ruta C.</b> Dentro de la salida <b>R</b> del Switch, añade un nodo <b>IF</b> que separe las reglas que van <b>por hora</b> (cuando el texto de la tarea contiene <code>:00</code>) de las que van <b>por evento</b>.</li>
                 <li><b>Control nuevo, rutas A y B.</b> En tu flujo de validación añade al disparador manual una entrada de texto <code>tipo</code> y una condición: si <code>tipo</code> es <b>R</b>, avisa; si es <b>I</b> o <b>P</b>, solo crea el elemento sin avisar. Prueba con una R y una I.</li>
               </ul>
               <details>
