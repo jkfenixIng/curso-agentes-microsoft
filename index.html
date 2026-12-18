@@ -1405,15 +1405,24 @@
 ];
 return tareas.map(t => ({ json: t }));</pre>
                 </li>
-                <li><b>Enruta por tipo.</b> Añade un <b>Switch</b> sobre <code>{{ $json.tipo }}</code> con tres salidas (<code>R</code>, <code>I</code>, <code>P</code>) y la salida <b>Fallback</b> para lo que quede sin clasificar. Detrás de cada una, un <b>Edit Fields (Set)</b> con un campo <code>mensaje</code>:
+                <li><b>Enruta por tipo con un Switch.</b> Añade un nodo <b>Switch</b> y conéctalo a la salida del Code. Dentro del nodo:
                   <ul>
-                    <li>R → <code>Flujo: la regla se escribe y se automatiza sin IA.</code></li>
-                    <li>I → <code>Agente: hay que interpretar texto.</code></li>
-                    <li>P → <code>Persona: la decisión es de una persona.</code></li>
-                    <li>Fallback → <code>Sin clasificar: revisa el tipo de esta tarea.</code></li>
+                    <li><b>Mode</b>: deja <b>Rules</b> (reglas).</li>
+                    <li><b>Value</b>: escribe <code>{{ $json.tipo }}</code>.</li>
+                    <li><b>Routing Rules</b>: añade tres reglas. En la primera escribe el valor <code>R</code> y renombra su salida a <b>R</b>; en la segunda <code>I</code> (salida <b>I</b>); en la tercera <code>P</code> (salida <b>P</b>). Si tu versión muestra cada regla como una condición «es igual a», pon <code>{{ $json.tipo }}</code> a la izquierda y la letra a la derecha.</li>
+                    <li><b>Fallback</b>: en <b>Options</b> (Add Option) elige <b>Fallback Output → Extra Output</b> y renombra esa salida a <b>Fallback</b>: ahí cae lo que no sea R, I ni P.</li>
                   </ul>
                 </li>
-                <li><b>Ejecuta y corrige.</b> Pulsa <b>Execute workflow</b>. Lo que dejes con «?» cae en <b>Fallback</b>; completa su tipo y ejecuta hasta que las cinco filas caigan en R, I o P.</li>
+                <li><b>Escribe el mensaje de cada salida.</b> Detrás de cada una de las cuatro salidas del Switch añade un nodo <b>Edit Fields (Set)</b> (cuatro nodos en total). En cada uno pulsa <b>Add Field</b>, escribe el nombre <code>mensaje</code> (tipo String) y en <b>Value</b> pega su texto:
+                  <ul>
+                    <li>Salida R → <code>Flujo: la regla se escribe y se automatiza sin IA.</code></li>
+                    <li>Salida I → <code>Agente: hay que interpretar texto.</code></li>
+                    <li>Salida P → <code>Persona: la decisión es de una persona.</code></li>
+                    <li>Salida Fallback → <code>Sin clasificar: revisa el tipo de esta tarea.</code></li>
+                  </ul>
+                  Renombra cada nodo (doble clic en el título) a <b>Mensaje R</b>, <b>Mensaje I</b>, <b>Mensaje P</b> y <b>Mensaje Fallback</b>.
+                </li>
+                <li><b>Ejecuta y corrige.</b> Pulsa <b>Execute workflow</b>. Las cinco filas empiezan con <code>tipo: "?"</code>, así que al principio caen todas en <b>Mensaje Fallback</b>: es lo esperado. Abre el nodo Code, cambia cada «?» por R, I o P y vuelve a ejecutar hasta que las cinco filas caigan en su salida.<div class="criteria">Si todo sigue cayendo en Fallback, revisa que las reglas usen mayúsculas (R, I, P) y que el campo se llame exactamente <code>tipo</code>.</div></li>
                 <li><b>Comprueba tu clasificación.</b> Abre cada salida, cuenta cuántas tareas hay en cada tipo y responde las dos comprobaciones de abajo.</li>
               </ol>
               <div class="recurso"><div class="recurso-txt"><b>Recurso</b> <code>recursos/s01-tareas.csv</code> <span>cinco tareas con su disparador y la columna tipo vacía para clasificar (R, I o P). Hace falta si trabajas en local o en las rutas A y B; en n8n Cloud las tareas van en el código.</span></div><a class="recurso-btn" href="recursos/s01-tareas.csv" download>Descargar<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg></a></div>
