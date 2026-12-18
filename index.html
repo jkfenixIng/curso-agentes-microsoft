@@ -597,6 +597,13 @@
   .explica ul{margin:.35rem 0 0; padding-left:1.05rem}
   .explica li{margin:.32rem 0}
   .explica b{color:var(--ink)}
+
+  /* ================= v17 · puesta a punto legible + confeti ================= */
+  .setup-list li{display:block; position:relative; padding-left:22px; gap:0}
+  .setup-list li::before{position:absolute; left:0; top:.28rem; margin-top:0}
+  #confetti{position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:300; display:none}
+  .toast{position:fixed; left:50%; bottom:26px; transform:translateX(-50%); z-index:320; background:linear-gradient(120deg,#0E7C71,#1C4E9E); color:#EAF7FF; border:1px solid rgba(255,255,255,.25); border-radius:14px; padding:.75rem 1.1rem; font-size:.92rem; font-weight:600; box-shadow:0 22px 60px -20px #000; animation:toastIn .35s cubic-bezier(.22,1,.36,1); max-width:calc(100vw - 2rem); text-align:center}
+  @keyframes toastIn{from{opacity:0; transform:translate(-50%,12px)} to{opacity:1; transform:translate(-50%,0)}}
 </style>
 </head>
 <body>
@@ -3052,6 +3059,9 @@ return filas.map(f => ({ json: f }));</pre>
 
 </main>
 
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
 <footer>
   <div class="wrap foot-in">
     <span>Plan de estudio · Agentes y automatización · nivelación + 8 sesiones · 17,5 horas</span>
@@ -3480,6 +3490,7 @@ return filas.map(f => ({ json: f }));</pre>
   document.querySelectorAll('input[data-session]').forEach(function (box) {
     box.addEventListener("change", function () {
       var id = box.getAttribute("data-session");
+      var wasComplete = done.length === total;
       if (box.checked) {
         if (!isDone(id)) done.push(id);
       } else {
@@ -3487,6 +3498,7 @@ return filas.map(f => ({ json: f }));</pre>
       }
       persist();
       renderProgress();
+      if (!wasComplete && done.length === total) celebrate();
     });
   });
 
@@ -4317,6 +4329,61 @@ return filas.map(f => ({ json: f }));</pre>
       updateGroup(box.getAttribute("data-group"));
     });
   });
+
+  /* ---------- confeti al completar las 9 sesiones ---------- */
+  var toastEl = document.getElementById("toast");
+  var confettiCanvas = document.getElementById("confetti");
+  var toastTimer = null;
+
+  function celebrate() {
+    if (toastEl) {
+      toastEl.textContent = "¡Curso completado! Marcaste las 9 sesiones.";
+      toastEl.hidden = false;
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toastEl.hidden = true; }, 6000);
+    }
+    if (reduceMotion) return;
+    startConfetti();
+  }
+
+  function startConfetti() {
+    if (!confettiCanvas || !confettiCanvas.getContext) return;
+    var ctx = confettiCanvas.getContext("2d");
+    if (!ctx) return;
+    var W = window.innerWidth, H = window.innerHeight;
+    confettiCanvas.width = W; confettiCanvas.height = H;
+    confettiCanvas.style.display = "block";
+    var colors = ["#4C8DFF", "#A78BFA", "#2DD4BF", "#F5B84B", "#FF7A9C", "#EAF0FF"];
+    var parts = [];
+    for (var i = 0; i < 160; i++) {
+      parts.push({
+        x: Math.random() * W, y: -20 - Math.random() * H * 0.6,
+        w: 5 + Math.random() * 6, h: 8 + Math.random() * 7,
+        vy: 150 + Math.random() * 230, vx: -70 + Math.random() * 140,
+        rot: Math.random() * Math.PI, vr: -6 + Math.random() * 12,
+        color: colors[(Math.random() * colors.length) | 0]
+      });
+    }
+    var t0 = null, dur = 3200;
+    function frame(ts) {
+      if (t0 === null) t0 = ts;
+      var dt = Math.min((ts - t0) / 1000, dur / 1000);
+      ctx.clearRect(0, 0, W, H);
+      for (var k = 0; k < parts.length; k++) {
+        var p = parts[k];
+        ctx.save();
+        ctx.translate(p.x + p.vx * dt, p.y + p.vy * dt);
+        ctx.rotate(p.rot + p.vr * dt);
+        ctx.globalAlpha = Math.max(0, 1 - dt / (dur / 1000));
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      }
+      if (ts - t0 < dur) requestAnimationFrame(frame);
+      else { ctx.clearRect(0, 0, W, H); confettiCanvas.style.display = "none"; }
+    }
+    requestAnimationFrame(frame);
+  }
 
   /* ---------- init ---------- */
   applyRoute();
