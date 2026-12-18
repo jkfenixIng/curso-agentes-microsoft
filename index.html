@@ -1394,8 +1394,8 @@
               </ol>
               <ol class="steps" data-route="c">
                 <li><b>Abre n8n.</b> Entra a tu n8n Cloud o, si lo instalaste en tu equipo, abre http://localhost:5678. Crea un flujo nuevo (<b>New workflow</b>).</li>
-                <li><b>Descarga las cinco tareas.</b> Usa el botón <b>Descargar</b> al final del laboratorio (<code>recursos/s01-tareas.csv</code>) y ábrelo. Tiene cinco tareas con su disparador y una columna <code>tipo</code> vacía: escribe en cada fila <b>R</b> (regla), <b>I</b> (interpretación) o <b>P</b> (persona).</li>
-                <li><b>Carga las tareas en el flujo.</b> Añade un nodo <b>Manual Trigger</b> y, conectado, un nodo <b>Code</b> con este código. Son las cinco filas del archivo: cambia cada <code>tipo: "?"</code> por la letra que decidiste.
+                <li><b>Prepara las tareas (solo si trabajas en local).</b> Si usas n8n en tu equipo, descarga <code>recursos/s01-tareas.csv</code> (botón al final) y ábrelo: cinco tareas con su disparador y una columna <code>tipo</code> vacía donde escribes <b>R</b>, <b>I</b> o <b>P</b>. Si usas <b>n8n Cloud</b>, no descargues nada: las cinco tareas ya vienen en el código del paso siguiente.</li>
+                <li><b>Carga las tareas en el flujo.</b> Añade un nodo <b>Manual Trigger</b> y, conectado, un nodo <b>Code</b> con este código. En local son las mismas filas de tu CSV; en Cloud pégalo tal cual. Cambia cada <code>tipo: "?"</code> por la letra que decidiste.
                   <pre class="snippet">const tareas = [
   { id: "T-001", tarea: "Enviar el consolidado de ventas cada lunes a las 8:00 a la misma lista", tipo: "?" },
   { id: "T-002", tarea: "Guardar el adjunto cuando llega una factura y avisar a Tesorería", tipo: "?" },
@@ -1416,7 +1416,7 @@ return tareas.map(t => ({ json: t }));</pre>
                 <li><b>Ejecuta y corrige.</b> Pulsa <b>Execute workflow</b>. Lo que dejes con «?» cae en <b>Fallback</b>; completa su tipo y ejecuta hasta que las cinco filas caigan en R, I o P.</li>
                 <li><b>Comprueba tu clasificación.</b> Abre cada salida, cuenta cuántas tareas hay en cada tipo y responde las dos comprobaciones de abajo.</li>
               </ol>
-              <div class="recurso"><div class="recurso-txt"><b>Recurso</b> <code>recursos/s01-tareas.csv</code> <span>cinco tareas con su disparador y la columna tipo vacía para clasificar (R, I o P).</span></div><a class="recurso-btn" href="recursos/s01-tareas.csv" download>Descargar<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg></a></div>
+              <div class="recurso"><div class="recurso-txt"><b>Recurso</b> <code>recursos/s01-tareas.csv</code> <span>cinco tareas con su disparador y la columna tipo vacía para clasificar (R, I o P). Hace falta si trabajas en local o en las rutas A y B; en n8n Cloud las tareas van en el código.</span></div><a class="recurso-btn" href="recursos/s01-tareas.csv" download>Descargar<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg></a></div>
               <div class="verifica" data-verifica="s01-r">
                 <span class="vq">Comprobación · ¿cuántas de las cinco tareas son de regla (R)? (responde solo el número)</span>
                 <div class="verifica-row">
@@ -1774,7 +1774,7 @@ return tareas.map(t => ({ json: t }));</pre>
                 <li><b>Lee el historial</b> de cada camino y anota qué pasó.</li>
               </ol>
               <ol class="steps" data-route="c">
-                <li><b>Prepara los datos.</b> Descarga <code>recursos/s03-solicitudes-ejemplo.csv</code> (botón al final del laboratorio) y ábrelo. En esta ruta el CSV hace de base de datos: tiene 9 filas con id, solicitante, estado e importe y no hay que crear tablas.</li>
+                <li><b>Prepara los datos (solo si trabajas en local).</b> Si usas n8n en tu equipo, descarga <code>recursos/s03-solicitudes-ejemplo.csv</code> (botón al final) y ábrelo: es tu base de datos en esta sesión (9 filas con id, solicitante, estado e importe) y no hay que crear tablas. Si usas <b>n8n Cloud</b>, no descargues nada: las 8 filas de trabajo ya están en el código del paso siguiente (y la novena, S-009, la añades en el reto).</li>
                 <li><b>Crea el flujo y carga las 8 filas de trabajo.</b> En n8n: <b>New workflow</b> → nodo <b>Manual Trigger</b> → nodo <b>Code</b> conectado, y pega este código:
                   <pre class="snippet">const filas = [
   { id: "S-001", solicitante: "Ana Torres", estado: "Aprobada", importe: 189 },
@@ -1800,7 +1800,7 @@ return filas.map(f => ({ json: f }));</pre>
                 <li><b>Ejecuta y comprueba.</b> Pulsa <b>Execute workflow</b> y abre cada salida del Switch: debe haber <b>3</b> en Pendiente (S-002, S-003, S-007), <b>2</b> en Aprobada (S-001, S-005), <b>2</b> en Rechazada (S-004, S-008) y <b>1</b> en Error (S-006).</li>
                 <li><b>Fuerza un error y léelo.</b> En el Switch cambia <code>{{ $json.estado }}</code> por <code>{{ $json.estadoo }}</code> (una letra de más) y ejecuta: el nodo queda en rojo. Abre la ejecución, lee el mensaje del nodo y corrige la expresión.</li>
               </ol>
-              <div class="recurso"><div class="recurso-txt"><b>Recurso</b> <code>recursos/s03-solicitudes-ejemplo.csv</code> <span>nueve solicitudes con estados distintos (Aprobada, Pendiente, Rechazada, Escalada y Error). En las rutas A y B se importa a la lista; en la C es la base de datos del laboratorio.</span></div><a class="recurso-btn" href="recursos/s03-solicitudes-ejemplo.csv" download>Descargar<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg></a></div>
+              <div class="recurso"><div class="recurso-txt"><b>Recurso</b> <code>recursos/s03-solicitudes-ejemplo.csv</code> <span>nueve solicitudes con estados distintos (Aprobada, Pendiente, Rechazada, Escalada y Error). En las rutas A y B se importa a la lista; en la C es la base de datos si trabajas en local (en n8n Cloud las filas van en el código).</span></div><a class="recurso-btn" href="recursos/s03-solicitudes-ejemplo.csv" download>Descargar<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg></a></div>
               <div class="verifica" data-verifica="s03-pendientes">
                 <span class="vq">Comprobación · ¿cuántas filas del archivo de solicitudes están en estado Pendiente? (responde solo el número)</span>
                 <div class="verifica-row">

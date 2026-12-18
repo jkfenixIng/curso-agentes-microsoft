@@ -5,10 +5,10 @@ son archivos para entregar al estudiante cuando no tenga datos propios.
 
 | Archivo | Se usa en | Para qué |
 | --- | --- | --- |
-| `s01-tareas.csv` | Sesión 01 · laboratorio y reto | Cinco tareas con su disparador y la columna `tipo` vacía para clasificar (R, I o P) |
+| `s01-tareas.csv` | Sesión 01 · laboratorio y reto | Cinco tareas con su disparador y la columna `tipo` vacía para clasificar (R, I o P). Necesario en local o en las rutas A/B; en n8n Cloud las tareas van en el código del laboratorio |
 | `s02-adjunto-ejemplo.txt` | Sesión 02 · laboratorio | Correo de prueba con un adjunto real que guardar |
 | `s02-destinatarios.csv` | Sesión 02 · reto | Tabla de destinatarios (incluye una fila sin destino a propósito) |
-| `s03-solicitudes-ejemplo.csv` | Sesión 03 · laboratorio y reto, sesión 05 · laboratorio | Nueve solicitudes con estados distintos (la novena, S-009, en estado Escalada) |
+| `s03-solicitudes-ejemplo.csv` | Sesión 03 · laboratorio y reto, sesión 05 · laboratorio | Nueve solicitudes con estados distintos (la novena, S-009, en estado Escalada). En la ruta C hace falta en local; en n8n Cloud las filas van en el código |
 | `s04-documentos/` y `s04-documentos.zip` | Sesión 04 · laboratorio | Seis documentos de ejemplo para el agente; uno está obsoleto a propósito. El zip los entrega de una sola vez |
 | `s06-esquema.sql` | Sesión 06 · laboratorio | Esquema SQLite: solicitudes, bitácora y cola de bandeja |
 | `s07-checklist-12-controles.md` | Sesión 07 · laboratorio | Lista de doce controles para marcar estado y notas |
