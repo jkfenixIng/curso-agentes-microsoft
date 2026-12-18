@@ -1,0 +1,6 @@
+id,tarea,disparador,tipo
+T-001,"Cada lunes a las 8:00 enviar el consolidado de ventas por correo a la misma lista de personas",Hora (lunes 8:00),
+T-002,"Cuando llega una factura con asunto Factura, guardar el adjunto en SharePoint y avisar a Tesorería",Correo con adjunto,
+T-003,"Responder en Teams a ¿cuántos días de vacaciones me quedan? con base en la política",Mensaje en Teams,
+T-004,"Clasificar 80 correos de clientes en queja, felicitación o solicitud y preparar un borrador de respuesta",Correo entrante,
+T-005,"Un jefe de área decide si aprueba una compra después de negociar con el proveedor",Solicitud de compra,

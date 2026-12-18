@@ -23,6 +23,7 @@ No tiene backend, ni base de datos, ni dependencias: es un `index.html` con su C
 index.html                 todo el curso (CSS y JS incluidos)
 recursos/
   README.md                índice de los datos de práctica y cómo importarlos
+  s01-tareas.csv           5 tareas para clasificar (columna tipo vacía)
   s02-adjunto-ejemplo.txt  adjunto de ejemplo
   s02-destinatarios.csv    destinatarios (uno sin destino a propósito)
   s03-solicitudes-ejemplo.csv   9 solicitudes con estados distintos (incluye una Escalada)

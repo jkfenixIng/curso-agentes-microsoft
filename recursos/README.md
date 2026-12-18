@@ -5,6 +5,7 @@ son archivos para entregar al estudiante cuando no tenga datos propios.
 
 | Archivo | Se usa en | Para qué |
 | --- | --- | --- |
+| `s01-tareas.csv` | Sesión 01 · laboratorio y reto | Cinco tareas con su disparador y la columna `tipo` vacía para clasificar (R, I o P) |
 | `s02-adjunto-ejemplo.txt` | Sesión 02 · laboratorio | Correo de prueba con un adjunto real que guardar |
 | `s02-destinatarios.csv` | Sesión 02 · reto | Tabla de destinatarios (incluye una fila sin destino a propósito) |
 | `s03-solicitudes-ejemplo.csv` | Sesión 03 · laboratorio y reto, sesión 05 · laboratorio | Nueve solicitudes con estados distintos (la novena, S-009, en estado Escalada) |

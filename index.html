@@ -1381,28 +1381,60 @@
             </div>
 
             <div class="tabpanel" role="tabpanel" id="s1-p2" aria-labelledby="s1-t2" tabindex="0" hidden>
-              <p><b>Laboratorio (40 minutos).</b> Se trabaja en el entorno propio. El primer bloque sirve para saber qué tienes hoy, porque eso confirma tu ruta del curso.</p>
-              <div class="route-note" data-route="a"><b>Ruta A.</b> Recorre Power Automate y Copilot Studio: comprueba que ambos abren y crea el flujo de validación en Power Automate.</div>
-              <div class="route-note" data-route="b"><b>Ruta B.</b> Haz el flujo de validación en Power Automate y abre tu harness para confirmar que puede leer archivos y ejecutar comandos. No necesitas Copilot Studio.</div>
-              <div class="route-note" data-route="c"><b>Ruta C.</b> No hay Power Automate: haz el flujo de validación en n8n (disparador manual → nodo de aviso) y comprueba que tu harness arranca. El mapa de Microsoft se estudia como referencia con la tabla de equivalencias.</div>
-              <div class="channel-note" data-channel="correo"><b>Sin Teams.</b> Rutas A y B: en el paso 2, cambia «Publicar en un chat o canal» por «Enviar un correo electrónico». Ruta C: el nodo de aviso ya puede ser de correo; elige esa salida.</div>
-              <div class="channel-note" data-channel="registro"><b>Sin Teams ni correo.</b> Rutas A y B: en el paso 2, sustituye el aviso por una segunda acción que escriba una línea en una lista de notificaciones. Ruta C: sustituye el nodo de aviso por un nodo «Read/Write Files from Disk» que añada una línea a <code>registro.txt</code>.</div>
-                            <ol class="steps" data-route="ab">
-                <li>Entra a Power Automate (make.powerautomate.com) y localiza tres pantallas: «Mis flujos», «Crear» y «Plantillas».</li>
-                <li>Crea un flujo de validación de tres pasos: desencadenador «Manual» → acción «Publicar en un chat o canal» (Teams; puede aparecer como «Publicar un mensaje en un chat») → acción «Crear elemento» en una lista de SharePoint.</li>
-                <li>Ejecútalo una vez y abre el historial de ejecución: duración, entradas y salidas de cada paso.</li>
-                <li><b>Ruta A:</b> entra a Copilot Studio (copilotstudio.microsoft.com) y comprueba que puedes crear un agente. <b>Ruta B:</b> abre tu harness y verifica que lee archivos y ejecuta comandos.</li>
-                <li>Clasifica cinco tareas reales de tu semana: disparador, si es R o I y la herramienta que usarías.</li>
-                <li>Elige una de las cinco como el proceso que vas a automatizar durante todo el curso y anótalo con las nueve casillas del taller de la sesión 00.</li>
+              <p><b>Laboratorio (40 minutos).</b> Compruebas tu entorno, construyes un flujo de tres pasos y clasificas cinco tareas con el archivo de datos. En la ruta C funciona igual en n8n Cloud o en tu equipo.</p>
+              <div class="channel-note" data-channel="correo"><b>Sin Teams.</b> Rutas A y B: donde el flujo diga «Publicar en un chat o canal», usa «Enviar un correo electrónico» a la misma persona.</div>
+              <div class="channel-note" data-channel="registro"><b>Sin Teams ni correo.</b> Rutas A y B: sustituye el aviso por una segunda acción «Crear elemento» en una lista de notificaciones. Ruta C: sustituye el nodo de aviso por un nodo «Read/Write Files from Disk» que añada una línea a <code>registro.txt</code>.</div>
+              <ol class="steps" data-route="ab">
+                <li><b>Reconoce tu entorno.</b> Entra a Power Automate (make.powerautomate.com) y localiza «Mis flujos», «Crear» y «Plantillas». Ruta A: entra también a Copilot Studio (copilotstudio.microsoft.com) y comprueba que puedes crear un agente. Ruta B: abre tu harness y verifica que lee archivos y ejecuta comandos.</li>
+                <li><b>Descarga las cinco tareas.</b> Usa el botón <b>Descargar</b> al final del laboratorio (<code>recursos/s01-tareas.csv</code>) y ábrelo. Tiene cinco tareas con su disparador y una columna <code>tipo</code> vacía: escribe en cada fila <b>R</b> (regla), <b>I</b> (interpretación) o <b>P</b> (persona).</li>
+                <li><b>Crea el flujo de tres pasos.</b> En Power Automate: Crear → Flujo instantáneo (desencadenador «Manual») → acción «Publicar en un chat o canal» (Teams) → acción «Crear elemento» en una lista de SharePoint (llámala <i>Tareas de validación</i>).</li>
+                <li><b>Ejecútalo y lee el historial.</b> Ejecuta el flujo una vez y abre el historial: duración, entradas y salidas de cada paso.</li>
+                <li><b>Fuerza un fallo y léelo.</b> Cambia el nombre de la lista por uno que no exista, ejecuta, abre el paso en rojo y anota el mensaje; luego corrige el nombre y vuelve a ejecutar.</li>
+                <li><b>Comprueba tu clasificación.</b> Con el archivo delante, responde las dos comprobaciones de abajo.</li>
               </ol>
               <ol class="steps" data-route="c">
-                <li>Abre n8n en http://localhost:5678 y comprueba que el editor responde.</li>
-                <li>Crea en <code>datos.db</code> una tabla mínima: <code>python -c "import sqlite3;c=sqlite3.connect('datos.db');c.execute('create table if not exists pruebas(id integer primary key, ts text)');c.commit()"</code>. Después crea en n8n un flujo de validación de tres pasos: disparador manual → un nodo de aviso (correo, Slack/Telegram o archivo) → un nodo SQLite que inserte en <code>pruebas</code>.</li>
-                <li>Ejecútalo una vez y abre la vista de la ejecución: entradas, salidas y tiempo de cada nodo.</li>
-                <li>Abre tu harness y verifica que lee archivos y ejecuta comandos.</li>
-                <li>Clasifica cinco tareas reales de tu semana: disparador, si es R o I y la herramienta que usarías.</li>
-                <li>Elige una de las cinco como el proceso que vas a automatizar durante todo el curso y anótalo con las nueve casillas del taller de la sesión 00.</li>
+                <li><b>Abre n8n.</b> Entra a tu n8n Cloud o, si lo instalaste en tu equipo, abre http://localhost:5678. Crea un flujo nuevo (<b>New workflow</b>).</li>
+                <li><b>Descarga las cinco tareas.</b> Usa el botón <b>Descargar</b> al final del laboratorio (<code>recursos/s01-tareas.csv</code>) y ábrelo. Tiene cinco tareas con su disparador y una columna <code>tipo</code> vacía: escribe en cada fila <b>R</b> (regla), <b>I</b> (interpretación) o <b>P</b> (persona).</li>
+                <li><b>Carga las tareas en el flujo.</b> Añade un nodo <b>Manual Trigger</b> y, conectado, un nodo <b>Code</b> con este código. Son las cinco filas del archivo: cambia cada <code>tipo: "?"</code> por la letra que decidiste.
+                  <pre class="snippet">const tareas = [
+  { id: "T-001", tarea: "Enviar el consolidado de ventas cada lunes a las 8:00 a la misma lista", tipo: "?" },
+  { id: "T-002", tarea: "Guardar el adjunto cuando llega una factura y avisar a Tesorería", tipo: "?" },
+  { id: "T-003", tarea: "Responder en Teams «¿cuántos días de vacaciones me quedan?» con la política", tipo: "?" },
+  { id: "T-004", tarea: "Clasificar 80 correos de clientes y preparar un borrador de respuesta", tipo: "?" },
+  { id: "T-005", tarea: "Un jefe de área decide si aprueba una compra tras negociar", tipo: "?" }
+];
+return tareas.map(t => ({ json: t }));</pre>
+                </li>
+                <li><b>Enruta por tipo.</b> Añade un <b>Switch</b> sobre <code>{{ $json.tipo }}</code> con tres salidas (<code>R</code>, <code>I</code>, <code>P</code>) y la salida <b>Fallback</b> para lo que quede sin clasificar. Detrás de cada una, un <b>Edit Fields (Set)</b> con un campo <code>mensaje</code>:
+                  <ul>
+                    <li>R → <code>Flujo: la regla se escribe y se automatiza sin IA.</code></li>
+                    <li>I → <code>Agente: hay que interpretar texto.</code></li>
+                    <li>P → <code>Persona: la decisión es de una persona.</code></li>
+                    <li>Fallback → <code>Sin clasificar: revisa el tipo de esta tarea.</code></li>
+                  </ul>
+                </li>
+                <li><b>Ejecuta y corrige.</b> Pulsa <b>Execute workflow</b>. Lo que dejes con «?» cae en <b>Fallback</b>; completa su tipo y ejecuta hasta que las cinco filas caigan en R, I o P.</li>
+                <li><b>Comprueba tu clasificación.</b> Abre cada salida, cuenta cuántas tareas hay en cada tipo y responde las dos comprobaciones de abajo.</li>
               </ol>
+              <div class="recurso"><div class="recurso-txt"><b>Recurso</b> <code>recursos/s01-tareas.csv</code> <span>cinco tareas con su disparador y la columna tipo vacía para clasificar (R, I o P).</span></div><a class="recurso-btn" href="recursos/s01-tareas.csv" download>Descargar<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg></a></div>
+              <div class="verifica" data-verifica="s01-r">
+                <span class="vq">Comprobación · ¿cuántas de las cinco tareas son de regla (R)? (responde solo el número)</span>
+                <div class="verifica-row">
+                  <label class="gate-label" for="v-s01-r">¿cuántas de las cinco tareas son de regla (R)?</label>
+                  <input id="v-s01-r" type="text" placeholder="Un número">
+                  <button type="button" data-verifica-btn>Comprobar</button>
+                </div>
+                <p class="verifica-out" role="status" aria-live="polite"></p>
+              </div>
+              <div class="verifica" data-verifica="s01-p">
+                <span class="vq">Comprobación · ¿cuántas de las cinco tareas son de persona (P)? (responde solo el número)</span>
+                <div class="verifica-row">
+                  <label class="gate-label" for="v-s01-p">¿cuántas de las cinco tareas son de persona (P)?</label>
+                  <input id="v-s01-p" type="text" placeholder="Un número">
+                  <button type="button" data-verifica-btn>Comprobar</button>
+                </div>
+                <p class="verifica-out" role="status" aria-live="polite"></p>
+              </div>
               <p><b>Si algo no funciona.</b> Si el flujo no aparece o el conector pide licencia premium, anótalo: es exactamente lo que la sección «Bifurcaciones» resuelve.</p>
             </div>
 
@@ -1434,12 +1466,32 @@
             </div>
 
             <div class="tabpanel" role="tabpanel" id="s1-p4" aria-labelledby="s1-t4" tabindex="0" hidden>
-              <p><b>Reto.</b> Toma las cinco tareas que clasificaste y discute en voz alta las dos que quedaron en la frontera: ¿por qué no son obviamente R o I? Escribe una frase por tarea que justifique la decisión y, si un caso se resiste, anota qué información te falta para decidir.</p>
+              <p><b>Reto: amplía la tabla y cubre el caso que falta.</b> Tu laboratorio ya clasifica las cinco tareas. En esta misma sesión añade una sexta y comprueba que todo sigue cuadrando.</p>
+              <div class="route-note" data-route="ab"><b>Rutas A y B.</b>
+                <ol class="steps">
+                  <li>Añade una sexta fila al archivo <code>s01-tareas.csv</code>: <b>T-006</b> — «Resumir un contrato de 20 páginas y responder preguntas sobre sus cláusulas» — y escribe su tipo. Pista: hay que interpretar texto, no hay una regla fija.</li>
+                  <li>En tu flujo, añade al desencadenador «Manual» una entrada de texto llamada <code>tipo</code>.</li>
+                  <li>Añade una condición: si <code>tipo</code> es igual a <b>R</b>, envía el aviso; si es <b>I</b> o <b>P</b>, solo crea el elemento en la lista sin avisar.</li>
+                  <li>Ejecuta dos veces (una con R y otra con I) y comprueba en el historial que con I no se envió aviso.</li>
+                </ol>
+              </div>
+              <div class="route-note" data-route="c"><b>Ruta C.</b>
+                <ol class="steps">
+                  <li>Añade al nodo Code una sexta tarea: <code>{ id: "T-006", tarea: "Resumir un contrato de 20 páginas y responder preguntas sobre sus cláusulas", tipo: "I" }</code>.</li>
+                  <li>Ejecuta y comprueba que las salidas quedan: <b>2</b> en R, <b>3</b> en I y <b>1</b> en P.</li>
+                  <li>Deja una tarea con <code>tipo: "X"</code> a propósito y ejecuta: debe caer en Fallback con «Sin clasificar». Después corrígela y vuelve a ejecutar.</li>
+                </ol>
+              </div>
+              <p class="criteria"><b>Qué se espera:</b> las seis tareas quedan clasificadas y el flujo (o el historial) demuestra que cada tipo se atiende como se definió.</p>
+              <details>
+                <summary>Pista</summary>
+                <p>T-006 es <b>I</b>: no hay regla fija que responda por un contrato; hay que leerlo y entenderlo. Y T-004 también es <b>I</b> aunque diga «80 correos»: el número no la vuelve regla; lo que decide es que hay que interpretar cada correo.</p>
+              </details>
               <div class="entregable">
                 <small>Entregable</small>
-                Tu proceso candidato en una página: nombre, quién lo hace hoy, disparador, dato de entrada, tres pasos, salida, quién decide, qué puede fallar y qué pieza del mapa usarías. Es la misma página que llenaste en el reto de la sesión 00, completada con la herramienta elegida.
+                El archivo <code>s01-tareas.csv</code> con las seis tareas clasificadas en la columna tipo y la captura de la ejecución o del historial donde se vean los tipos atendidos.
               </div>
-              <p class="criteria"><b>Criterio de aceptación:</b> el proceso lo entiende alguien que no conoce tu trabajo, y aparece al menos una decisión marcada como R y una como I.</p>
+              <p class="criteria"><b>Criterio de aceptación:</b> cada una de las seis tareas tiene su tipo y el flujo no deja ninguna en «Sin clasificar».</p>
             </div>
 
             <div class="sesion-foot">
@@ -3676,6 +3728,16 @@ return filas.map(f => ({ json: f }));</pre>
 
   /* ---------- comprobación de resultados contra los recursos controlados ---------- */
   var VERIFICA = {
+    "s01-r": {
+      accept: ["2", "dos"],
+      ok: "Correcto: T-001 (consolidado semanal) y T-002 (adjunto de factura) son reglas fijas.",
+      ko: "Son dos: las que se resuelven con «si pasa X, haz Y». Fíjate en T-003 (una pregunta en lenguaje natural) y T-004 (interpretar correos)."
+    },
+    "s01-p": {
+      accept: ["1", "una"],
+      ok: "Correcto: solo T-005 (un jefe decide tras negociar) es decisión de una persona.",
+      ko: "Es una: la que no es regla ni interpretación de texto, sino el criterio de una persona."
+    },
     "s02-nombre": {
       test: function (v) {
         var m = v.replace(/\s+/g, "").match(/factura-(\d{4})(\d{2})(\d{2})\d{0,6}\.(pdf|txt)/);
