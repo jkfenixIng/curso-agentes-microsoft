@@ -433,6 +433,8 @@
   .modal-head-info{min-width:0}
   .modal-num{font-family:var(--mono); font-size:.76rem; color:var(--faint); letter-spacing:.1em}
   .modal-title{margin:.22rem 0 .45rem; font-size:clamp(1.05rem,2.2vw,1.38rem); font-weight:650; letter-spacing:-.02em}
+  #modal-route-badge{margin-left:.45rem; vertical-align:middle; font:inherit; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); cursor:pointer}
+  #modal-route-badge b{font-weight:700}
   .modal-close{margin-left:auto; flex:none; width:42px; height:42px; border-radius:12px; border:1px solid var(--line); background:var(--panel); display:grid; place-items:center; color:var(--muted); transition:all .15s ease}
   .modal-close:hover{background:var(--panel2); color:var(--ink); transform:translateY(-1px)}
   .modal-scroll{overflow-y:auto; overscroll-behavior:contain; padding:1rem 1.25rem 1.25rem; scroll-behavior:smooth}
@@ -3063,6 +3065,7 @@ return filas.map(f => ({ json: f }));</pre>
         <span class="modal-num" id="modal-num"></span>
         <h2 class="modal-title" id="modal-title"></h2>
         <span class="chip" id="modal-chip"></span>
+        <button type="button" class="route-badge" id="modal-route-badge" title="Ver las bifurcaciones (ruta activa)">Ruta <b id="modal-route-letter">A</b></button>
       </div>
       <button class="modal-close" type="button" id="modal-close" aria-label="Cerrar la sesión" data-close>
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -3413,6 +3416,12 @@ return filas.map(f => ({ json: f }));</pre>
   modal.addEventListener("click", function (ev) {
     if (ev.target.closest && ev.target.closest("[data-close]")) closeModal();
   });
+  var modalRouteBadge = document.getElementById("modal-route-badge");
+  if (modalRouteBadge) modalRouteBadge.addEventListener("click", function () {
+    closeModal();
+    var t = document.getElementById("rutas");
+    if (t) setTimeout(function () { t.scrollIntoView({ behavior: "smooth", block: "start" }); }, 80);
+  });
   modalPrev.addEventListener("click", function () { if (modalPrev.dataset.target) openSession(modalPrev.dataset.target); });
   modalNext.addEventListener("click", function () { if (modalNext.dataset.target) openSession(modalNext.dataset.target); });
 
@@ -3675,6 +3684,7 @@ return filas.map(f => ({ json: f }));</pre>
 
   var routeTabs = Array.prototype.slice.call(document.querySelectorAll(".route-btn"));
   var routeBadgeLetter = document.getElementById("route-badge-letter");
+  var modalRouteLetter = document.getElementById("modal-route-letter");
 
   function applyRoute() {
     routeTabs.forEach(function (t) {
@@ -3694,6 +3704,7 @@ return filas.map(f => ({ json: f }));</pre>
       pill.classList.toggle("off", table[route] === "No necesario");
     });
     if (routeBadgeLetter) routeBadgeLetter.textContent = route.toUpperCase();
+    if (modalRouteLetter) modalRouteLetter.textContent = route.toUpperCase();
     sessions.forEach(function (el) {
       var t = el.querySelector(".titulo");
       if (!t) return;
