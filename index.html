@@ -589,6 +589,12 @@
   .verifica-out.bad{color:#FFB3B3}
   /* ================= v16 · bloque de codigo en pasos ================= */
   .steps .snippet{margin:.45rem 0 0; padding:.55rem .7rem; border-radius:9px; border:1px solid var(--line); background:rgba(0,0,0,.28); color:#CFE0FF; font-family:var(--mono); font-size:.78rem; line-height:1.5; overflow-x:auto; white-space:pre}
+  .explica{margin:.9rem 0 .2rem; border:1px solid rgba(45,212,191,.4); border-left:3px solid var(--teal); border-radius:0 12px 12px 0; padding:.85rem 1rem; background:rgba(45,212,191,.07); font-size:.87rem; color:var(--muted)}
+  .explica h4{margin:.1rem 0 .45rem; color:var(--ink); font-size:.92rem; font-weight:650}
+  .explica p{margin:.35rem 0}
+  .explica ul{margin:.35rem 0 0; padding-left:1.05rem}
+  .explica li{margin:.32rem 0}
+  .explica b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -1426,7 +1432,7 @@ return tareas.map(t => ({ json: t }));</pre>
                 <li><b>Comprueba tu clasificación.</b> Abre cada salida, cuenta cuántas tareas hay en cada tipo y responde las dos comprobaciones de abajo.</li>
               </ol>
               <div class="recurso"><div class="recurso-txt"><b>Recurso</b> <code>recursos/s01-tareas.csv</code> <span>cinco tareas con su disparador y la columna tipo vacía para clasificar (R, I o P). Hace falta si trabajas en local o en las rutas A y B; en n8n Cloud las tareas van en el código.</span></div><a class="recurso-btn" href="recursos/s01-tareas.csv" download>Descargar<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg></a></div>
-              <div class="verifica" data-verifica="s01-r">
+              <div class="verifica" data-verifica="s01-r" data-group="s1">
                 <span class="vq">Comprobación · ¿cuántas de las cinco tareas son de regla (R)? (responde solo el número)</span>
                 <div class="verifica-row">
                   <label class="gate-label" for="v-s01-r">¿cuántas de las cinco tareas son de regla (R)?</label>
@@ -1435,7 +1441,7 @@ return tareas.map(t => ({ json: t }));</pre>
                 </div>
                 <p class="verifica-out" role="status" aria-live="polite"></p>
               </div>
-              <div class="verifica" data-verifica="s01-p">
+              <div class="verifica" data-verifica="s01-p" data-group="s1">
                 <span class="vq">Comprobación · ¿cuántas de las cinco tareas son de persona (P)? (responde solo el número)</span>
                 <div class="verifica-row">
                   <label class="gate-label" for="v-s01-p">¿cuántas de las cinco tareas son de persona (P)?</label>
@@ -1443,6 +1449,19 @@ return tareas.map(t => ({ json: t }));</pre>
                   <button type="button" data-verifica-btn>Comprobar</button>
                 </div>
                 <p class="verifica-out" role="status" aria-live="polite"></p>
+              </div>
+              <div class="explica" data-explica="s1" hidden>
+                <h4>¿Qué acabas de hacer y por qué?</h4>
+                <p>Clasificaste cinco tareas en tres tipos (<b>R</b> regla, <b>I</b> interpretación, <b>P</b> persona) y montaste un flujo que <b>no decide</b>: lee la clasificación que tú escribiste y convierte cada tarea en un mensaje. Primero clasificaste a mano; después el flujo enrutó según tu clasificación. Esa es la idea de la sesión: <b>el criterio decide qué herramienta usar; el flujo solo obedece la regla que le escribes</b>.</p>
+                <p><b>Por qué importa:</b> si la regla se puede escribir (R), un flujo la ejecuta sin IA; si hay que interpretar texto (I), el flujo no basta y hace falta un agente; si decide una persona (P), la decisión no se automatiza. Y el número no cambia el tipo: T-004 habla de «80 correos», pero hay que interpretar cada uno, así que es I.</p>
+                <p><b>Los cuatro nodos que agregaste en n8n:</b></p>
+                <ul>
+                  <li><b>Manual Trigger</b> — el disparador: enciende el flujo cuando pulsas <i>Execute workflow</i>. No hace el trabajo, solo dice cuándo empieza. Mañana puede ser un <i>Schedule Trigger</i> (cada lunes a las 8:00, como T-001) o un <i>Email Trigger</i> (cuando llega una factura, como T-002).</li>
+                  <li><b>Code</b> — devuelve la lista de tareas como ítems. n8n procesa cada ítem por separado: por eso el Switch y el Set se ejecutan una vez por tarea. El campo <code>tipo</code> es la regla escrita que el flujo lee; con «?» marcas sin clasificar.</li>
+                  <li><b>Switch</b> — la bifurcación: lee <code>{{ $json.tipo }}</code> y manda cada ítem a una salida. Las reglas comparan el valor tal cual (R, I, P en mayúscula) y <b>Fallback («Extra Output»)</b> recoge lo que no coincide con ninguna: en tu primera ejecución, los «?».</li>
+                  <li><b>Edit Fields (Set)</b> — arma la respuesta de cada rama: crea el campo <code>mensaje</code> con el texto de ese tipo. En un caso real ese mensaje sería el aviso que se envía por correo, Teams o Slack.</li>
+                </ul>
+                <p>En el reto añades una sexta tarea y compruebas que las salidas siguen cuadrando: 2 R, 3 I y 1 P.</p>
               </div>
               <p><b>Si algo no funciona.</b> Si el flujo no aparece o el conector pide licencia premium, anótalo: es exactamente lo que la sección «Bifurcaciones» resuelve.</p>
             </div>
@@ -3846,6 +3865,13 @@ return filas.map(f => ({ json: f }));</pre>
       .trim();
   }
 
+  function updateGroup(group) {
+    if (!group) return;
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('[data-verifica][data-group="' + group + '"]'));
+    var all = boxes.length > 0 && boxes.every(function (b) { return b.classList.contains("is-ok"); });
+    Array.prototype.slice.call(document.querySelectorAll('[data-explica="' + group + '"]')).forEach(function (el) { el.hidden = !all; });
+  }
+
   Array.prototype.slice.call(document.querySelectorAll("[data-verifica]")).forEach(function (box) {
     var key = box.getAttribute("data-verifica");
     var cfg = VERIFICA[key];
@@ -3877,6 +3903,7 @@ return filas.map(f => ({ json: f }));</pre>
       out.textContent = ok ? cfg.ok : cfg.ko;
       box.classList.toggle("is-ok", ok);
       input.setAttribute("aria-invalid", ok ? "false" : "true");
+      updateGroup(box.getAttribute("data-group"));
     }
 
     if (btn) btn.addEventListener("click", run);
@@ -3887,6 +3914,7 @@ return filas.map(f => ({ json: f }));</pre>
       out.classList.remove("is-on");
       box.classList.remove("is-ok");
       input.removeAttribute("aria-invalid");
+      updateGroup(box.getAttribute("data-group"));
     });
   });
 
