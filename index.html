@@ -604,6 +604,11 @@
   #confetti{position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:300; display:none}
   .toast{position:fixed; left:50%; bottom:26px; transform:translateX(-50%); z-index:320; background:linear-gradient(120deg,#0E7C71,#1C4E9E); color:#EAF7FF; border:1px solid rgba(255,255,255,.25); border-radius:14px; padding:.75rem 1.1rem; font-size:.92rem; font-weight:600; box-shadow:0 22px 60px -20px #000; animation:toastIn .35s cubic-bezier(.22,1,.36,1); max-width:calc(100vw - 2rem); text-align:center}
   @keyframes toastIn{from{opacity:0; transform:translate(-50%,12px)} to{opacity:1; transform:translate(-50%,0)}}
+  .tbl{width:100%; max-width:560px; border-collapse:collapse; font-size:.86rem; margin:.5rem 0 .3rem}
+  .tbl th, .tbl td{padding:.42rem .55rem; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+  .tbl th{font-size:.69rem; letter-spacing:.09em; text-transform:uppercase; color:var(--faint); font-weight:600}
+  .tbl td.vacio{color:var(--faint); font-style:italic}
+  .tbl caption{caption-side:top; text-align:left; font-size:.78rem; color:var(--faint); padding-bottom:.35rem}
 </style>
 </head>
 <body>
@@ -1749,15 +1754,39 @@ return tareas.map(t => ({ json: t }));</pre>
             </div>
 
             <div class="tabpanel" role="tabpanel" id="s2-p4" aria-labelledby="s2-t4" tabindex="0" hidden>
-              <p><b>Reto.</b> Tu flujo del laboratorio avisa a una sola persona. Ahora tiene que avisar a <b>varios destinatarios</b> que ya vienen dados: usa el archivo <b>recursos/s02-destinatarios.csv</b> (botón al final; no hay que inventar ninguno).</p>
+              <p><b>Reto.</b> Tu flujo del laboratorio avisa a una sola persona. Ahora tiene que avisar a <b>varios destinatarios</b>. No hay archivo que descargar: la lista está aquí mismo, en pantalla.</p>
+              <table class="tbl">
+                <caption>Destinatarios del reto · 4 filas (una sin destino, a propósito)</caption>
+                <thead><tr><th>nombre</th><th>destino</th><th>área</th></tr></thead>
+                <tbody>
+                  <tr><td>Ana Torres</td><td>ana.torres@ejemplo.com</td><td>Operaciones</td></tr>
+                  <tr><td>Luis Pardo</td><td>luis.pardo@ejemplo.com</td><td>Tesorería</td></tr>
+                  <tr><td>Marta Ruiz</td><td>marta.ruiz@ejemplo.com</td><td>Compras</td></tr>
+                  <tr><td>Sin Destino</td><td class="vacio">(vacío)</td><td>Logística</td></tr>
+                </tbody>
+              </table>
+              <p class="criteria">Los <code>destino</code> son direcciones ficticias: sirven para saber qué fila tiene destino y cuál no. Para el envío real usa tu propio correo o un alias de prueba (ver más abajo).</p>
               <p><b>Qué tienes que conseguir:</b></p>
               <ul>
-                <li><b>Leer la tabla dada</b> <code>recursos/s02-destinatarios.csv</code>: columnas <code>nombre</code>, <code>destino</code> y <code>area</code>. Trae cuatro filas y una no tiene destino <b>a propósito</b>.</li>
-                <li><b>Recorrerla y armar un aviso por cada destinatario con destino</b>: en Power Automate con <b>Aplicar a cada uno</b> sobre la tabla; en n8n con un nodo <b>Code</b> que devuelva las filas y un <b>Loop Over Items</b> (o «Split In Batches»).</li>
+                <li><b>Leer la tabla de arriba</b>: columnas <code>nombre</code>, <code>destino</code> y <code>area</code>. Son cuatro filas y una no tiene destino <b>a propósito</b>.</li>
+                <li><b>Cargar la tabla y recorrerla</b>, armando un aviso por cada destinatario con destino:
+                  <ul>
+                    <li><b>Ruta C (n8n):</b> añade un nodo <b>Code</b> con estas filas y después un <b>Loop Over Items</b>:
+                      <pre class="snippet">const filas = [
+  { nombre: "Ana Torres", destino: "ana.torres@ejemplo.com", area: "Operaciones" },
+  { nombre: "Luis Pardo", destino: "luis.pardo@ejemplo.com", area: "Tesoreria" },
+  { nombre: "Marta Ruiz", destino: "marta.ruiz@ejemplo.com", area: "Compras" },
+  { nombre: "Sin Destino", destino: "", area: "Logistica" }
+];
+return filas.map(f => ({ json: f }));</pre>
+                    </li>
+                    <li><b>Rutas A y B:</b> crea una lista de SharePoint (o un Excel) con esas tres columnas y esas cuatro filas, y recórrela con <b>Aplicar a cada uno</b>.</li>
+                  </ul>
+                </li>
                 <li><b>La fila sin destino no debe tumbar el flujo</b>: con una condición (si el destino no está vacío) se registra como error o se salta, y se sigue con las demás.</li>
                 <li><b>El envío: resuélvelo con lo que tengas</b>:
                   <ul>
-                    <li><b>¿Puedes enviar correo?</b> Usa la <b>misma cuenta y la misma contraseña de aplicación</b> que ya usaste para leer en el laboratorio: solo cambia el servidor de lectura por el de envío (en Gmail: <code>smtp.gmail.com</code>, puerto 465 con SSL o 587 con TLS). Como destinatario usa direcciones de prueba que tengas a mano: tu propio correo con otro nombre (<code>tucuenta+prueba@gmail.com</code>) o cuentas de prueba tuyas. <b>No</b> uses las direcciones <code>@ejemplo.com</code> del archivo: son ficticias y rebotarán.</li>
+                    <li><b>¿Puedes enviar correo?</b> Usa la <b>misma cuenta y la misma contraseña de aplicación</b> que ya usaste para leer en el laboratorio: solo cambia el servidor de lectura por el de envío (en Gmail: <code>smtp.gmail.com</code>, puerto 465 con SSL o 587 con TLS). Como destinatario pon tu propio correo o un alias de prueba (<code>tucuenta+prueba@gmail.com</code>), no las direcciones ficticias de la tabla.</li>
                     <li><b>¿No tienes credencial de envío?</b> El reto se completa igual: no conectes el nodo de envío; cada vuelta del bucle ya produce su campo <code>mensaje</code> y los cuentas en la ejecución (en Power Automate, mira la salida de cada iteración o anota «Aviso preparado» en una columna de la lista).</li>
                   </ul>
                 </li>
@@ -1767,7 +1796,6 @@ return tareas.map(t => ({ json: t }));</pre>
                 <summary>Pista para el fallo controlado</summary>
                 <p>El error aparece en la acción que usa el campo: en Power Automate se lee «No se encontró la propiedad 'destino'» (o el campo queda vacío); en n8n el nodo muestra el campo vacío y el error de expresión. Se arregla cambiando una sola cosa: el nombre de la columna en la acción.</p>
               </details>
-              <div class="recurso"><div class="recurso-txt"><b>Recurso</b> <code>recursos/s02-destinatarios.csv</code> <span>cuatro destinatarios (nombre, destino, área), uno sin destino a propósito para probar la fila incompleta.</span></div><a class="recurso-btn" href="recursos/s02-destinatarios.csv" download>Descargar<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg></a></div>
               <p class="criteria"><b>Qué se espera:</b> un aviso por cada destinatario que sí tiene destino, la fila incompleta registrada sin romper el flujo y un historial con el error provocado y su arreglo. Los números salen de tu ejecución: compruébalos abajo.</p>
               <div class="entregable">
                 <small>Entregable</small>
@@ -4221,12 +4249,12 @@ return filas.map(f => ({ json: f }));</pre>
     "s02-avisos": {
       accept: ["3", "tres"],
       ok: "Correcto: el archivo tiene cuatro filas y tres con destino, así que se envían 3 avisos.",
-      ko: "Revisa recursos/s02-destinatarios.csv: son cuatro filas y una no tiene destino."
+      ko: "Mira la tabla del reto: son cuatro filas y una no tiene destino."
     },
     "s02-area": {
       any: ["logistica"],
       ok: "Correcto: la fila sin destino pertenece al área de Logística.",
-      ko: "Mira la fila con el campo destino vacío en recursos/s02-destinatarios.csv."
+      ko: "Mira la fila con el destino vacío en la tabla del reto."
     },
     "s03-pendientes": {
       accept: ["3", "tres"],
