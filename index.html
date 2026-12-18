@@ -591,6 +591,8 @@
   .verifica-out.is-on{display:block}
   .verifica-out.ok{color:#9BEEE0}
   .verifica-out.bad{color:#FFB3B3}
+  /* ================= v16 · bloque de codigo en pasos ================= */
+  .steps .snippet{margin:.45rem 0 0; padding:.55rem .7rem; border-radius:9px; border:1px solid var(--line); background:rgba(0,0,0,.28); color:#CFE0FF; font-family:var(--mono); font-size:.78rem; line-height:1.5; overflow-x:auto; white-space:pre}
 </style>
 </head>
 <body>
@@ -907,14 +909,13 @@
         <div class="setup">
           <p class="setup-time"><b>Puesta a punto</b> · 1 a 2 horas, antes de la sesión 1 (todo gratuito)</p>
           <ul class="setup-list">
-            <li>Instala Docker Desktop (docker.com) o Node 20+ (nodejs.org) y Python 3 (python.org). Comprueba en la terminal: <code>node -v</code>, <code>docker --version</code>, <code>python --version</code>.</li>
-            <li>Crea una carpeta de trabajo (por ejemplo <code>curso/</code>) y entra en ella en la terminal. Levanta n8n con la carpeta montada y datos persistentes: <code>docker run -d --name n8n -p 5678:5678 -v "${PWD}:/work" -v n8n_data:/home/node/.n8n -e N8N_ENCRYPTION_KEY=una-frase-larga n8nio/n8n</code> (sin Docker: <code>npx n8n</code>). Abre http://localhost:5678 y crea tu usuario; para parar y retomar usa <code>docker stop n8n</code> y <code>docker start n8n</code>. En Windows con Git Bash, antepone <code>MSYS_NO_PATHCONV=1</code> si la ruta se deforma.</li>
-            <li><b>Convención de rutas:</b> en los nodos de n8n con Docker usa siempre <code>/work/datos.db</code>, <code>/work/entrada/</code> y <code>/work/salida/</code> (equivale a la carpeta <code>curso/</code> de tu equipo). Con <code>npx n8n</code> sin Docker son <code>datos.db</code>, <code>entrada/</code> y <code>salida/</code>. Los comandos de terminal se ejecutan en la carpeta del proyecto.</li>
-            <li>El nodo «SQLite» es un nodo de comunidad: si no aparece en tu n8n, instálalo en Settings → Community nodes, o usa «Execute Command» con <code>python3 -c …</code> para la misma consulta. Su base también se abre con <code>/work/datos.db</code>.</li>
+            <li><b>Elige cómo usar n8n:</b> <b>n8n Cloud</b> (cuenta en n8n.io: no instalas nada y los flujos quedan en la nube) o <b>en tu equipo</b> (Node 20+ con <code>npx n8n</code>, o Docker). En Cloud los nodos de archivos locales («Local File Trigger», «Read/Write Files from Disk») no existen: los datos se cargan en un nodo «Code» o «Set». Los laboratorios de las sesiones 1 a 3 están escritos para funcionar en Cloud.</li>
+            <li><b>Si es en tu equipo:</b> instala Node 20+ (nodejs.org) —o Docker— y Python 3 (python.org); comprueba <code>node -v</code>, <code>python --version</code>.</li>
+            <li>Si es en tu equipo: en una carpeta de trabajo (por ejemplo <code>curso/</code>) ejecuta <code>npx n8n</code> y abre http://localhost:5678. Con Docker y datos persistentes: <code>docker run -d --name n8n -p 5678:5678 -v "${PWD}:/work" -v n8n_data:/home/node/.n8n -e N8N_ENCRYPTION_KEY=una-frase-larga n8nio/n8n</code> (con esa opción, en los nodos usa rutas <code>/work/…</code>).</li>
             <li>Instala un harness gratuito (Gentle Shell, OpenCode o Cursor), pídele que resuma un archivo y anota el comando de arranque.</li>
-            <li>Crea la base y las carpetas: <code>python -c "import sqlite3; sqlite3.connect('datos.db')"</code>, y dos carpetas vacías <code>entrada/</code> y <code>salida/</code>. Elige canal: correo SMTP (Gmail con contraseña de aplicación), Slack, Telegram o archivo.</li>
+            <li>Elige tu canal de avisos: correo SMTP (Gmail con contraseña de aplicación), Slack, Telegram o archivo.</li>
           </ul>
-          <p class="setup-note">Bloque reservado: los primeros 25 minutos de la sesión 2 son la verificación de entorno de esta ruta.</p>
+          <p class="setup-note">Nota: la base SQLite y el montaje de Docker solo hacen falta en la sesión 6; las sesiones 2 y 6 tienen versión con archivos locales (n8n en tu equipo). Los primeros 25 minutos de la sesión 2 son la verificación de entorno de esta ruta.</p>
         </div>
       </div>
 
@@ -1091,8 +1092,7 @@
             <li><a href="recursos/s02-adjunto-ejemplo.txt" download>s02-adjunto-ejemplo.txt</a> — adjunto de ejemplo</li>
             <li><a href="recursos/s02-destinatarios.csv" download>s02-destinatarios.csv</a> — destinatarios (uno sin destino)</li>
             <li><a href="recursos/s03-solicitudes-ejemplo.csv" download>s03-solicitudes-ejemplo.csv</a> — 8 solicitudes</li>
-            <li><a href="recursos/s03-solicitudes-300.csv" download>s03-solicitudes-300.csv</a> — 300 filas para el reto</li>
-            <li><a href="recursos/s06-esquema.sql" download>s06-esquema.sql</a> — esquema SQLite</li>
+                        <li><a href="recursos/s06-esquema.sql" download>s06-esquema.sql</a> — esquema SQLite</li>
             <li><a href="recursos/s07-checklist-12-controles.md" download>s07-checklist-12-controles.md</a> — 12 controles</li>
             <li><a href="recursos/s08-plantilla-runbook.md" download>s08-plantilla-runbook.md</a> — plantilla de runbook</li>
             <li><a href="recursos/s04-documentos.zip" download>s04-documentos.zip</a> — los seis documentos en un solo archivo</li>
@@ -1721,11 +1721,11 @@
             </div>
 
             <div class="tabpanel" role="tabpanel" id="s3-p2" aria-labelledby="s3-t2" tabindex="0" hidden>
-              <p><b>Laboratorio (40 minutos).</b> Se construye un flujo de solicitud con decisión humana y ruta de error, y se prueban los tres caminos.</p>
+              <p><b>Laboratorio (40 minutos).</b> Un flujo que lee las solicitudes y decide a quién avisar según su estado. En la ruta C los datos salen del CSV (nodo Code), así que funciona igual en n8n Cloud o local.</p>
               <div class="channel-note" data-channel="correo"><b>Sin Teams.</b> Los avisos al solicitante y al responsable salen por correo: mismo texto, mismo enlace de decisión.</div>
               <div class="channel-note" data-channel="registro"><b>Sin Teams ni correo.</b> El aviso se deja como fila en la lista (estado y destinatario): quien revisa la vista ve lo pendiente sin depender de una notificación.</div>
                             <ol class="steps" data-route="a">
-                <li><b>Datos y disparador.</b> Crea en SharePoint la lista <b>Solicitudes</b> con las columnas del CSV (Identificador, Solicitante, Descripción, Importe, Estado como lista de opciones, fechas, Responsable, Comentario, Origen). En el CSV renombra la cabecera <code>id</code> a <code>Identificador</code> antes de importar (Excel → Importar lista, o pegar las 8 filas en la vista de cuadrícula). Crea el flujo con «Cuando se crea un elemento» en esa lista.</li>
+                <li><b>Datos y disparador.</b> Crea en SharePoint la lista <b>Solicitudes</b> con las columnas del CSV (Identificador, Solicitante, Descripción, Importe, Estado como lista de opciones, fechas, Responsable, Comentario, Origen). En el CSV renombra la cabecera <code>id</code> a <code>Identificador</code> antes de importar (Excel → Importar lista, o pegar las 9 filas en la vista de cuadrícula). Crea el flujo con «Cuando se crea un elemento» en esa lista.</li>
                 <li><b>Aprobación.</b> Acción «Iniciar y esperar una aprobación» a una persona del grupo; configura «Tiempo de espera» = <code>P2D</code> (dos días).</li>
                 <li><b>Switch sobre el resultado.</b> Aprobado → estado «Aprobada» y aviso al solicitante. Rechazado → estado «Rechazada» y guardar el comentario.</li>
                 <li><b>Vencimiento.</b> Si la aprobación agota el «Tiempo de espera» (P2D), la acción termina en error de timeout: en esa misma acción usa «Configurar ejecución posterior» → «ha agotado el tiempo» / «ha fallado» para escribir estado «Escalada» y avisar al siguiente nivel (responsable del área).</li>
@@ -1734,7 +1734,7 @@
                 <li><b>Lee el historial</b> de cada camino y anota en una tabla qué pasó en cada uno.</li>
               </ol>
               <ol class="steps" data-route="b">
-                <li><b>Datos y disparador.</b> Crea la lista <b>Solicitudes</b> con las columnas del CSV (en el CSV renombra la cabecera <code>id</code> a <code>Identificador</code> antes de importar; Estado como lista de opciones: Pendiente, Aprobada, Rechazada, Escalada, Error) y pega las 8 filas. Crea el flujo con el disparador «Cuando se crea o se modifica un elemento» en esa lista.</li>
+                <li><b>Datos y disparador.</b> Crea la lista <b>Solicitudes</b> con las columnas del CSV (en el CSV renombra la cabecera <code>id</code> a <code>Identificador</code> antes de importar; Estado como lista de opciones: Pendiente, Aprobada, Rechazada, Escalada, Error) y pega las 9 filas. Crea el flujo con el disparador «Cuando se crea o se modifica un elemento» en esa lista.</li>
                 <li><b>Aviso al responsable.</b> Si el estado es <b>Pendiente</b>, envía un mensaje (Teams o correo) con el identificador y el enlace al elemento: «Solicitud X pendiente de decisión; cámbiala a Aprobada o Rechazada».</li>
                 <li><b>Switch sobre Estado.</b> Aprobada → aviso al solicitante; Rechazada → guardar el comentario y avisar; Escalada → aviso al siguiente nivel (responsable del área); Error → aviso al responsable. Pon el aviso del paso 2 dentro de un <b>If</b> (Estado = Pendiente) para que el flujo no se dispare en bucle al cambiar el estado.</li>
                 <li><b>Protección.</b> Scope + rama «si falló»: estado «Error» y aviso al responsable.</li>
@@ -1742,15 +1742,33 @@
                 <li><b>Lee el historial</b> de cada camino y anota qué pasó.</li>
               </ol>
               <ol class="steps" data-route="c">
-                <li><b>Datos y disparador.</b> Crea las tablas aplicando el esquema: <code>python -c "import sqlite3,pathlib;c=sqlite3.connect('datos.db');c.executescript(pathlib.Path('recursos/s06-esquema.sql').read_text(encoding='utf-8'));c.commit()"</code>, y carga el CSV importando sus 8 filas en <code>solicitudes</code>. Disparador: nodo «Schedule Trigger» cada 2 minutos, o un «Webhook» que llames tú desde el harness.</li>
-                <li><b>Selección.</b> Nodo SQLite (base <code>/work/datos.db</code>) con la consulta <code>SELECT * FROM solicitudes WHERE estado IN ('Pendiente','Aprobada','Rechazada','Escalada','Error') AND notificado_en IS NULL</code>. Después de avisar, otro nodo SQLite marca <code>UPDATE solicitudes SET notificado_en = datetime('now') WHERE id = …</code> para no repetir el aviso en la siguiente pasada.</li>
-                <li><b>Decisión.</b> Nodo «Switch» sobre <code>{{ $json.estado }}</code>: Pendiente → aviso al responsable con el enlace de decisión; Aprobada → aviso al solicitante; Rechazada → guardar el comentario y avisar; Error → aviso al responsable.</li>
-                <li><b>Enlace de decisión.</b> Un script <code>decidir.py</code> que actualiza el estado (por ejemplo <code>python decidir.py S-002 Aprobada</code>); el aviso de Pendiente incluye ese comando (o la URL equivalente si expones un «Webhook»).</li>
-                <li><b>Registro.</b> Un nodo SQLite que inserta en <code>bitacora</code> cada cambio (quién, cuándo, resultado).</li>
-                <li><b>Protección.</b> En el nodo, «On Error» = <b>Continue (using error output)</b>: el ítem que falle sale por la segunda salida y ahí escribes estado «Error» y lo registras en <code>bitacora</code>.</li>
-                <li><b>Prueba los tres caminos</b> cambiando estados en la tabla y abre la ejecución de cada uno.</li>
+                <li><b>Prepara los datos.</b> Descarga <code>recursos/s03-solicitudes-ejemplo.csv</code> (botón al final del laboratorio) y ábrelo. En esta ruta el CSV hace de base de datos: tiene 9 filas con id, solicitante, estado e importe y no hay que crear tablas.</li>
+                <li><b>Crea el flujo y carga las 8 filas de trabajo.</b> En n8n: <b>New workflow</b> → nodo <b>Manual Trigger</b> → nodo <b>Code</b> conectado, y pega este código:
+                  <pre class="snippet">const filas = [
+  { id: "S-001", solicitante: "Ana Torres", estado: "Aprobada", importe: 189 },
+  { id: "S-002", solicitante: "Luis Pardo", estado: "Pendiente", importe: 320.5 },
+  { id: "S-003", solicitante: "Marta Ruiz", estado: "Pendiente", importe: 1250 },
+  { id: "S-004", solicitante: "Ana Torres", estado: "Rechazada", importe: 75 },
+  { id: "S-005", solicitante: "Carlos Vega", estado: "Aprobada", importe: 640 },
+  { id: "S-006", solicitante: "Carlos Vega", estado: "Error", importe: 112.9 },
+  { id: "S-007", solicitante: "Marta Ruiz", estado: "Pendiente", importe: 299 },
+  { id: "S-008", solicitante: "Ana Torres", estado: "Rechazada", importe: 95 }
+];
+return filas.map(f => ({ json: f }));</pre>
+                </li>
+                <li><b>Decide según el estado.</b> Añade un nodo <b>Switch</b> conectado al Code: <b>Mode</b> = Rules; <b>Value</b> = <code>{{ $json.estado }}</code>; y cuatro salidas con los valores <code>Pendiente</code>, <code>Aprobada</code>, <code>Rechazada</code> y <code>Error</code>.</li>
+                <li><b>Arma el mensaje de cada salida.</b> Detrás de cada salida añade un nodo <b>Edit Fields (Set)</b> con un campo <code>mensaje</code>:
+                  <ul>
+                    <li>Pendiente → <code>Solicitud {{ $json.id }}: pendiente de decisión.</code></li>
+                    <li>Aprobada → <code>Solicitud {{ $json.id }}: aprobada.</code></li>
+                    <li>Rechazada → <code>Solicitud {{ $json.id }}: rechazada.</code></li>
+                    <li>Error → <code>Solicitud {{ $json.id }}: error técnico. Revisar con el responsable.</code></li>
+                  </ul>
+                </li>
+                <li><b>Ejecuta y comprueba.</b> Pulsa <b>Execute workflow</b> y abre cada salida del Switch: debe haber <b>3</b> en Pendiente (S-002, S-003, S-007), <b>2</b> en Aprobada (S-001, S-005), <b>2</b> en Rechazada (S-004, S-008) y <b>1</b> en Error (S-006).</li>
+                <li><b>Fuerza un error y léelo.</b> En el Switch cambia <code>{{ $json.estado }}</code> por <code>{{ $json.estadoo }}</code> (una letra de más) y ejecuta: el nodo queda en rojo. Abre la ejecución, lee el mensaje del nodo y corrige la expresión.</li>
               </ol>
-              <div class="recurso"><div class="recurso-txt"><b>Recurso</b> <code>recursos/s03-solicitudes-ejemplo.csv</code> <span>ocho solicitudes con estados distintos (Aprobada, Pendiente, Rechazada, Error) para importar a la lista o a SQLite.</span></div><a class="recurso-btn" href="recursos/s03-solicitudes-ejemplo.csv" download>Descargar<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg></a></div>
+              <div class="recurso"><div class="recurso-txt"><b>Recurso</b> <code>recursos/s03-solicitudes-ejemplo.csv</code> <span>nueve solicitudes con estados distintos (Aprobada, Pendiente, Rechazada, Escalada y Error). En las rutas A y B se importa a la lista; en la C es la base de datos del laboratorio.</span></div><a class="recurso-btn" href="recursos/s03-solicitudes-ejemplo.csv" download>Descargar<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg></a></div>
               <div class="verifica" data-verifica="s03-pendientes">
                 <span class="vq">Comprobación · ¿cuántas filas del archivo de solicitudes están en estado Pendiente? (responde solo el número)</span>
                 <div class="verifica-row">
@@ -1796,49 +1814,59 @@
             </div>
 
             <div class="tabpanel" role="tabpanel" id="s3-p4" aria-labelledby="s3-t4" tabindex="0" hidden>
-              <p><b>Reto: el flujo que se queda a mitad de camino.</b> Este es el caso completo, con los datos:</p>
-              <ul>
-                <li>Un flujo revisa una lista de <b>300 solicitudes</b> y por cada una envía un aviso.</li>
-                <li>El recorrido es secuencial por defecto en Power Automate; para provocar el pico activa la <b>Concurrencia</b> del bucle (por ejemplo 20). En n8n ocurre lo mismo si el bucle no limita el lote.</li>
-                <li>En un pico de peticiones el servicio responde <code>429 Too Many Requests</code> y el flujo se detiene a mitad de camino.</li>
-                <li>El archivo de 300 filas ya trae <b>42 filas en estado Error</b> (la primera es SOL-007): son datos de partida, no el resultado de tu ejecución.</li>
-              </ul>
-              <p><b>Qué debes hacer:</b></p>
-              <ol class="steps">
-                <li>Abrir el historial y localizar el primer paso en rojo; leer el código y el mensaje exactos.</li>
-                <li>Explicar la causa en una frase: el servicio recibió más peticiones de las que admite porque el bucle lanza 20 a la vez.</li>
-                <li>Arreglarlo: desactivar la concurrencia o bajarla a 1–2 (Power Automate) o limitar el lote (n8n), y volver a probar con la lista completa.</li>
-                <li>Dejar constancia en la bitácora: filas procesadas, error encontrado y tiempo total. En la ruta C, SQLite no produce 429: apunta el aviso a un servicio HTTP con límite o explica con el historial por qué tu ejecución no lo produce.</li>
-              </ol>
+              <p><b>Reto: completar el caso que faltó.</b> En el laboratorio resolviste cuatro estados. En tus datos hay uno más: la solicitud <b>S-009</b> está en estado <b>Escalada</b> (venció el plazo de decisión). Añádelo a lo que ya montaste, en esta misma sesión.</p>
+              <div class="route-note" data-route="a"><b>Ruta A.</b> Completa el caso de la escalada en tu flujo de aprobaciones:
+                <ol class="steps">
+                  <li>Revisa la solicitud S-009 del CSV (estado Escalada, responsable Luis Pardo).</li>
+                  <li>En tu flujo, añade una condición sobre el campo de estado: si la solicitud llega como <b>Escalada</b>, envía el aviso al siguiente nivel (responsable del área) sin pedir la aprobación.</li>
+                  <li>Ejecuta el flujo con S-009 y comprueba en el historial que se envió el aviso de escalada y no se pidió aprobación.</li>
+                  <li>Repite con S-002 (Pendiente): debe seguir pidiendo la aprobación como en el laboratorio.</li>
+                </ol>
+              </div>
+              <div class="route-note" data-route="b"><b>Ruta B.</b> Completa el caso de la escalada en tu lista y tu flujo:
+                <ol class="steps">
+                  <li>Añade a la lista la fila <b>S-009</b> (del CSV) con estado <b>Escalada</b>.</li>
+                  <li>Añade en el Switch la salida <b>Escalada</b> → aviso al siguiente nivel (responsable del área).</li>
+                  <li>Comprueba que al modificar la fila S-009 se envía solo ese aviso y no se repite al volver a guardarla.</li>
+                  <li>Repite el cambio en S-002 (Pendiente): debe seguir enviando el aviso de pendiente.</li>
+                </ol>
+              </div>
+              <div class="route-note" data-route="c"><b>Ruta C.</b> Completa el caso de la escalada en tu flujo de n8n:
+                <ol class="steps">
+                  <li>Añade a la lista del nodo Code la fila <b>S-009</b>: <code>{ id: "S-009", solicitante: "Marta Ruiz", estado: "Escalada", importe: 210 }</code>.</li>
+                  <li>En el Switch añade la salida <b>Escalada</b> con un nodo <b>Edit Fields (Set)</b>: campo <code>mensaje</code> = <code>Solicitud {{ $json.id }} escalada al siguiente nivel.</code></li>
+                  <li>Añade la salida <b>Fallback</b> (estados desconocidos) con el mensaje <code>Estado no reconocido.</code></li>
+                  <li>Ejecuta y cuenta los mensajes: <b>3</b> en Pendiente, <b>2</b> en Aprobada, <b>2</b> en Rechazada, <b>1</b> en Error y <b>1</b> en Escalada (9 en total).</li>
+                </ol>
+              </div>
+              <p class="criteria"><b>Qué se espera:</b> la fila S-009 genera su aviso sin tocar los otros casos y el total de mensajes coincide con las 9 filas del archivo.</p>
               <details>
                 <summary>Pista</summary>
-                <p>El 429 no se arregla con más reintentos: es un límite de velocidad del servicio. Se resuelve reduciendo la concurrencia del bucle o procesando en lotes más pequeños.</p>
+                <p>No rehagas lo que ya funciona: añade solo la rama nueva. Si un mensaje no aparece, abre la ejecución y mira en qué nodo se quedó ese elemento.</p>
               </details>
-              <div class="recurso"><div class="recurso-txt"><b>Recurso</b> <code>recursos/s03-solicitudes-300.csv</code> <span>las 300 solicitudes del caso para reproducir el 429 sin inventar datos.</span></div><a class="recurso-btn" href="recursos/s03-solicitudes-300.csv" download>Descargar<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg></a></div>
-              <p class="criteria"><b>Qué se espera:</b> en las rutas A y B, las 300 filas procesadas sin 429 y una frase de diagnóstico que cite el mensaje del historial. En la ruta C, las 300 filas procesadas por lotes con filas y tiempo anotados en <code>bitacora</code> y una frase que explique por qué SQLite no produce 429 (o el 429 que provoque un servicio HTTP con límite).</p>
+              <div class="verifica" data-verifica="s03-total">
+                <span class="vq">Comprobación · ¿cuántas solicitudes tiene el archivo de solicitudes en total? (responde solo el número)</span>
+                <div class="verifica-row">
+                  <label class="gate-label" for="v-s03-total">¿cuántas solicitudes tiene el archivo de solicitudes en total?</label>
+                  <input id="v-s03-total" type="text" placeholder="Un número">
+                  <button type="button" data-verifica-btn>Comprobar</button>
+                </div>
+                <p class="verifica-out" role="status" aria-live="polite"></p>
+              </div>
+              <div class="verifica" data-verifica="s03-escalada">
+                <span class="vq">Comprobación · ¿qué solicitud está en estado Escalada?</span>
+                <div class="verifica-row">
+                  <label class="gate-label" for="v-s03-escalada">¿qué solicitud está en estado Escalada?</label>
+                  <input id="v-s03-escalada" type="text" placeholder="Ej. S-000">
+                  <button type="button" data-verifica-btn>Comprobar</button>
+                </div>
+                <p class="verifica-out" role="status" aria-live="polite"></p>
+              </div>
               <div class="entregable">
                 <small>Entregable</small>
-                El flujo con los tres caminos funcionando, la rama de error conectada, y un documento corto con la causa del error, el arreglo y el historial que lo demuestra.
+                El flujo con la rama nueva funcionando (captura de la ejecución o del historial donde se vea S-009 atendida) y una frase que explique qué cambió respecto al laboratorio.
               </div>
-              <p class="criteria"><b>Criterio de aceptación:</b> la causa del error se explica con el mensaje del historial, no con una suposición.</p><div class="verifica" data-verifica="s03-300-error">
-                <span class="vq">Comprobación · ¿cuántas filas del archivo de 300 están en estado Error? (responde solo el número)</span>
-                <div class="verifica-row">
-                  <label class="gate-label" for="v-s03-300-error">¿cuántas filas del archivo de 300 están en estado Error?</label>
-                  <input id="v-s03-300-error" type="text" placeholder="Un número">
-                  <button type="button" data-verifica-btn>Comprobar</button>
-                </div>
-                <p class="verifica-out" role="status" aria-live="polite"></p>
-              </div>
-              <div class="verifica" data-verifica="s03-300-primera">
-                <span class="vq">Comprobación · ¿qué id es la primera fila en Error?</span>
-                <div class="verifica-row">
-                  <label class="gate-label" for="v-s03-300-primera">¿qué id es la primera fila en Error?</label>
-                  <input id="v-s03-300-primera" type="text" placeholder="Ej. SOL-000">
-                  <button type="button" data-verifica-btn>Comprobar</button>
-                </div>
-                <p class="verifica-out" role="status" aria-live="polite"></p>
-              </div>
-              
+              <p class="criteria"><b>Criterio de aceptación:</b> los casos anteriores siguen dando el mismo resultado y el caso nuevo se atiende sin errores.</p>
             </div>
 
             <div class="sesion-foot">
@@ -3700,15 +3728,15 @@
       ok: "Correcto: S-006 está en Error (fallo del proveedor de datos).",
       ko: "Hay una sola fila en Error en recursos/s03-solicitudes-ejemplo.csv."
     },
-    "s03-300-error": {
-      accept: ["42", "cuarenta y dos"],
-      ok: "Correcto: 42 filas en Error (una de cada siete).",
-      ko: "Cuenta la columna estado de recursos/s03-solicitudes-300.csv."
+    "s03-total": {
+      accept: ["9", "nueve"],
+      ok: "Correcto: el archivo tiene 9 filas (S-001 a S-009).",
+      ko: "Cuenta las filas de recursos/s03-solicitudes-ejemplo.csv."
     },
-    "s03-300-primera": {
-      accept: ["sol-007", "sol007"],
-      ok: "Correcto: la primera fila en Error es SOL-007.",
-      ko: "Busca la primera fila con Error en recursos/s03-solicitudes-300.csv."
+    "s03-escalada": {
+      any: ["s-009", "s009"],
+      ok: "Correcto: S-009 está en estado Escalada.",
+      ko: "Busca en recursos/s03-solicitudes-ejemplo.csv la fila con estado Escalada."
     },
     "s04-vacaciones": {
       accept: ["15", "quince"],

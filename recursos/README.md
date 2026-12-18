@@ -7,8 +7,7 @@ son archivos para entregar al estudiante cuando no tenga datos propios.
 | --- | --- | --- |
 | `s02-adjunto-ejemplo.txt` | Sesión 02 · laboratorio | Correo de prueba con un adjunto real que guardar |
 | `s02-destinatarios.csv` | Sesión 02 · reto | Tabla de destinatarios (incluye una fila sin destino a propósito) |
-| `s03-solicitudes-ejemplo.csv` | Sesión 03 · laboratorio y sesión 05 · laboratorio | Ocho solicitudes con estados distintos |
-| `s03-solicitudes-300.csv` | Sesión 03 · reto | Trescientas solicitudes para reproducir el error 429 |
+| `s03-solicitudes-ejemplo.csv` | Sesión 03 · laboratorio y reto, sesión 05 · laboratorio | Nueve solicitudes con estados distintos (la novena, S-009, en estado Escalada) |
 | `s04-documentos/` y `s04-documentos.zip` | Sesión 04 · laboratorio | Seis documentos de ejemplo para el agente; uno está obsoleto a propósito. El zip los entrega de una sola vez |
 | `s06-esquema.sql` | Sesión 06 · laboratorio | Esquema SQLite: solicitudes, bitácora y cola de bandeja |
 | `s07-checklist-12-controles.md` | Sesión 07 · laboratorio | Lista de doce controles para marcar estado y notas |

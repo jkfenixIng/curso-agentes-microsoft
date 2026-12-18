@@ -25,8 +25,7 @@ recursos/
   README.md                índice de los datos de práctica y cómo importarlos
   s02-adjunto-ejemplo.txt  adjunto de ejemplo
   s02-destinatarios.csv    destinatarios (uno sin destino a propósito)
-  s03-solicitudes-ejemplo.csv   8 solicitudes con estados distintos
-  s03-solicitudes-300.csv       300 filas para el reto de concurrencia
+  s03-solicitudes-ejemplo.csv   9 solicitudes con estados distintos (incluye una Escalada)
   s04-documentos/          seis documentos (uno marcado como obsoleto)
   s04-documentos.zip       los seis en un zip
   s06-esquema.sql          esquema SQLite (solicitudes, bitacora, bandeja)
