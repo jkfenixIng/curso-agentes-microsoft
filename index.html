@@ -1666,7 +1666,7 @@ return tareas.map(t => ({ json: t }));</pre>
                 <li><b>Fuerza un fallo:</b> apunta la salida a una carpeta que no exista, ejecuta, lee el error en la ejecución y corrige el flujo.</li>
               </ol>
               <div class="recurso"><div class="recurso-txt"><b>Recurso</b> <code>recursos/s02-adjunto-ejemplo.txt</code> <span>adjunto de ejemplo si no tienes uno a mano para el correo de prueba. Si disparas por carpeta local en la ruta C, renómbralo a <code>Factura-adjunto.txt</code>.</span></div><a class="recurso-btn" href="recursos/s02-adjunto-ejemplo.txt" download>Descargar<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg></a></div>
-              <div class="verifica" data-verifica="s02-nombre">
+              <div class="verifica" data-verifica="s02-nombre" data-group="s02">
                 <span class="vq">Comprobación · ¿con qué nombre quedó guardado el archivo?</span>
                 <div class="verifica-row">
                   <label class="gate-label" for="v-s02-nombre">¿con qué nombre quedó guardado el archivo?</label>
@@ -1674,6 +1674,18 @@ return tareas.map(t => ({ json: t }));</pre>
                   <button type="button" data-verifica-btn>Comprobar</button>
                 </div>
                 <p class="verifica-out" role="status" aria-live="polite"></p>
+              </div>
+              <div class="explica" data-explica="s02" hidden>
+                <h4>¿Qué acabas de hacer y por qué?</h4>
+                <p>Montaste un flujo que <b>mira el asunto</b> de cada correo, decide con una condición y, solo cuando aplica, guarda el adjunto y avisa. Es el patrón «si pasa X, haz Y» completo: <b>disparador → condición → acciones</b>.</p>
+                <p><b>Por qué:</b> la condición es la regla escrita de la sesión 00. El flujo no interpreta el correo ni lee el PDF: solo compara el texto del asunto con «factura» y obedece. Y el nombre del archivo lo arma una <b>expresión</b> (concat + formatDateTime), no una persona: por eso sale igual todos los días.</p>
+                <ul>
+                  <li><b>Disparador</b> («Cuando llega un nuevo correo»): cuándo empieza. La carpeta que escucha es la que decide qué correos ve.</li>
+                  <li><b>Condición</b>: bifurca sí/no. La rama «No» vacía significa «no hacer nada», y es correcta.</li>
+                  <li><b>Aplicar a cada uno + Obtener el adjunto</b>: el correo trae una lista de adjuntos; el bucle los recorre y trae el contenido real del archivo.</li>
+                  <li><b>Crear archivo</b> y <b>el aviso</b>: las acciones que dejan el trabajo hecho. El aviso usa contenido dinámico del paso anterior.</li>
+                  <li><b>Historial de ejecución</b>: ahí se diagnostica. Cada paso muestra su entrada y su salida; un fallo siempre está en un paso concreto.</li>
+                </ul>
               </div>
               <p><b>Qué observar.</b> En el historial vas a ver, paso a paso, la entrada y la salida de cada acción. Ahí es donde se aprende: el flujo no falla «en general», falla en un paso concreto y con un mensaje concreto.</p>
             </div>
@@ -1716,12 +1728,12 @@ return tareas.map(t => ({ json: t }));</pre>
                 <p>El error aparece en la acción que usa el campo: en Power Automate se lee «No se encontró la propiedad 'destino'» (o el campo queda vacío); en n8n el nodo muestra el campo vacío y el error de expresión. Se arregla cambiando una sola cosa: el nombre de la columna en la acción.</p>
               </details>
               <div class="recurso"><div class="recurso-txt"><b>Recurso</b> <code>recursos/s02-destinatarios.csv</code> <span>cuatro destinatarios (nombre, destino, área), uno sin destino a propósito para probar la fila incompleta.</span></div><a class="recurso-btn" href="recursos/s02-destinatarios.csv" download>Descargar<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg></a></div>
-              <p class="criteria"><b>Qué se espera:</b> tres avisos enviados (uno por destinatario), una fila incompleta registrada sin romper el flujo y un historial con el error provocado y su arreglo.</p>
+              <p class="criteria"><b>Qué se espera:</b> un aviso por cada destinatario que sí tiene destino, la fila incompleta registrada sin romper el flujo y un historial con el error provocado y su arreglo. Los números salen de tu ejecución: compruébalos abajo.</p>
               <div class="entregable">
                 <small>Entregable</small>
                 El flujo funcionando, más el historial de una ejecución correcta y una fallida, y una frase por paso que explique qué recibe y qué entrega.
               </div>
-              <p class="criteria"><b>Criterio de aceptación:</b> otra persona puede leer tu historial y entender qué hizo cada paso sin preguntarte.</p><div class="verifica" data-verifica="s02-avisos">
+              <p class="criteria"><b>Criterio de aceptación:</b> otra persona puede leer tu historial y entender qué hizo cada paso sin preguntarte.</p><div class="verifica" data-verifica="s02-avisos" data-group="s02r">
                 <span class="vq">Comprobación · ¿cuántos avisos se enviaron al recorrer el archivo de destinatarios? (responde solo el número)</span>
                 <div class="verifica-row">
                   <label class="gate-label" for="v-s02-avisos">¿cuántos avisos se enviaron al recorrer el archivo de destinatarios?</label>
@@ -1730,7 +1742,7 @@ return tareas.map(t => ({ json: t }));</pre>
                 </div>
                 <p class="verifica-out" role="status" aria-live="polite"></p>
               </div>
-              <div class="verifica" data-verifica="s02-area">
+              <div class="verifica" data-verifica="s02-area" data-group="s02r">
                 <span class="vq">Comprobación · ¿qué área quedó sin aviso (la fila sin destino)?</span>
                 <div class="verifica-row">
                   <label class="gate-label" for="v-s02-area">¿qué área quedó sin aviso (la fila sin destino)?</label>
@@ -1738,6 +1750,15 @@ return tareas.map(t => ({ json: t }));</pre>
                   <button type="button" data-verifica-btn>Comprobar</button>
                 </div>
                 <p class="verifica-out" role="status" aria-live="polite"></p>
+              </div>
+              <div class="explica" data-explica="s02r" hidden>
+                <h4>Reto superado: qué acabas de demostrar</h4>
+                <p>Pasaste de una decisión (una condición) a <b>repetir</b> un proceso por cada fila de una tabla. Es el paso de «un aviso» a «una campaña»: el <b>apply to each</b> (o el bucle de n8n) recorre los destinatarios y las acciones se ejecutan una vez por cada uno.</p>
+                <p>Y dos lecciones que se caen solas en cuanto lo pruebas:</p>
+                <ul>
+                  <li><b>La fila incompleta no debe tumbar el flujo</b>: un destino vacío se detecta con una condición (o un filtro) y se registra como error, sin detener a los demás.</li>
+                  <li><b>El fallo controlado enseña dónde se diagnostica</b>: cambiar el nombre de la columna rompe el paso que la usa; el historial señala ese paso y el mensaje dice «no se encontró la propiedad». Corregir el nombre de la columna es un solo ajuste.</li>
+                </ul>
               </div>
               
             </div>
@@ -1867,7 +1888,7 @@ return filas.map(f => ({ json: f }));</pre>
                 <li><b>Fuerza un error y léelo.</b> En el Switch cambia <code>{{ $json.estado }}</code> por <code>{{ $json.estadoo }}</code> (una letra de más) y ejecuta: el nodo queda en rojo. Abre la ejecución, lee el mensaje del nodo y corrige la expresión.</li>
               </ol>
               <div class="recurso"><div class="recurso-txt"><b>Recurso</b> <code>recursos/s03-solicitudes-ejemplo.csv</code> <span>nueve solicitudes con estados distintos (Aprobada, Pendiente, Rechazada, Escalada y Error). En las rutas A y B se importa a la lista; en la C es la base de datos si trabajas en local (en n8n Cloud las filas van en el código).</span></div><a class="recurso-btn" href="recursos/s03-solicitudes-ejemplo.csv" download>Descargar<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg></a></div>
-              <div class="verifica" data-verifica="s03-pendientes">
+              <div class="verifica" data-verifica="s03-pendientes" data-group="s03">
                 <span class="vq">Comprobación · ¿cuántas filas del archivo de solicitudes están en estado Pendiente? (responde solo el número)</span>
                 <div class="verifica-row">
                   <label class="gate-label" for="v-s03-pendientes">¿cuántas filas del archivo de solicitudes están en estado Pendiente?</label>
@@ -1876,7 +1897,7 @@ return filas.map(f => ({ json: f }));</pre>
                 </div>
                 <p class="verifica-out" role="status" aria-live="polite"></p>
               </div>
-              <div class="verifica" data-verifica="s03-error">
+              <div class="verifica" data-verifica="s03-error" data-group="s03">
                 <span class="vq">Comprobación · ¿qué solicitud está en estado Error?</span>
                 <div class="verifica-row">
                   <label class="gate-label" for="v-s03-error">¿qué solicitud está en estado Error?</label>
@@ -1884,6 +1905,18 @@ return filas.map(f => ({ json: f }));</pre>
                   <button type="button" data-verifica-btn>Comprobar</button>
                 </div>
                 <p class="verifica-out" role="status" aria-live="polite"></p>
+              </div>
+              <div class="explica" data-explica="s03" hidden>
+                <h4>¿Qué acabas de hacer y por qué?</h4>
+                <p>Tu flujo lee las solicitudes una a una y, según su <b>estado</b>, decide a quién avisar: es un <b>Switch</b> sobre un dato (el estado), no un modelo que «entiende» la solicitud. La decisión ya está en el dato; el flujo solo la aplica.</p>
+                <p><b>Por qué se diseña así:</b> el estado es una <b>lista cerrada</b> (Pendiente, Aprobada, Rechazada, Escalada, Error): así cada comparación es exacta y se puede auditar. Y hay un caso por cada estado:</p>
+                <ul>
+                  <li><b>Pendiente</b>: avisar al responsable con la petición de decisión.</li>
+                  <li><b>Aprobada</b>: avisar al solicitante.</li>
+                  <li><b>Rechazada</b>: avisar con el motivo.</li>
+                  <li><b>Error</b>: avisar a quien debe revisar (es un caso técnico, no una decisión).</li>
+                </ul>
+                <p>La comprobación de la salida «sin clasificar» (el <b>Fallback</b>) es lo que evita que una solicitud rara desaparezca en silencio: todo lo que no reconozcas debe caer en una rama que avise.</p>
               </div>
               <p><b>Qué observar.</b> Un flujo bien hecho se entiende leyendo su historial: cada rama deja un rastro distinto y comprensible. Si no puedes distinguir los tres caminos por el historial, el flujo no está terminado.</p>
             </div>
@@ -1912,46 +1945,28 @@ return filas.map(f => ({ json: f }));</pre>
             </div>
 
             <div class="tabpanel" role="tabpanel" id="s3-p4" aria-labelledby="s3-t4" tabindex="0" hidden>
-              <p><b>Reto: completar el caso que faltó.</b> En el laboratorio resolviste cuatro estados. En tus datos hay uno más: la solicitud <b>S-009</b> está en estado <b>Escalada</b> (venció el plazo de decisión). Añádelo a lo que ya montaste, en esta misma sesión.</p>
-              <div class="route-note" data-route="a"><b>Ruta A.</b> Completa el caso de la escalada en tu flujo de aprobaciones:
-                <ol class="steps">
-                  <li>Revisa la solicitud S-009 del CSV (estado Escalada, responsable Luis Pardo).</li>
-                  <li>En tu flujo, añade una condición sobre el campo de estado: si la solicitud llega como <b>Escalada</b>, envía el aviso al siguiente nivel (responsable del área) sin pedir la aprobación.</li>
-                  <li>Ejecuta el flujo con S-009 y comprueba en el historial que se envió el aviso de escalada y no se pidió aprobación.</li>
-                  <li>Repite con S-002 (Pendiente): debe seguir pidiendo la aprobación como en el laboratorio.</li>
-                </ol>
-              </div>
-              <div class="route-note" data-route="b"><b>Ruta B.</b> Completa el caso de la escalada en tu lista y tu flujo:
-                <ol class="steps">
-                  <li>Añade a la lista la fila <b>S-009</b> (del CSV) con estado <b>Escalada</b>.</li>
-                  <li>Añade en el Switch la salida <b>Escalada</b> → aviso al siguiente nivel (responsable del área).</li>
-                  <li>Comprueba que al modificar la fila S-009 se envía solo ese aviso y no se repite al volver a guardarla.</li>
-                  <li>Repite el cambio en S-002 (Pendiente): debe seguir enviando el aviso de pendiente.</li>
-                </ol>
-              </div>
-              <div class="route-note" data-route="c"><b>Ruta C.</b> Completa el caso de la escalada en tu flujo de n8n:
-                <ol class="steps">
-                  <li>Añade a la lista del nodo Code la fila <b>S-009</b>: <code>{ id: "S-009", solicitante: "Marta Ruiz", estado: "Escalada", importe: 210 }</code>.</li>
-                  <li>En el Switch añade la salida <b>Escalada</b> con un nodo <b>Edit Fields (Set)</b>: campo <code>mensaje</code> = <code>Solicitud {{ $json.id }} escalada al siguiente nivel.</code></li>
-                  <li>Añade la salida <b>Fallback</b> (estados desconocidos) con el mensaje <code>Estado no reconocido.</code></li>
-                  <li>Ejecuta y cuenta los mensajes: <b>3</b> en Pendiente, <b>2</b> en Aprobada, <b>2</b> en Rechazada, <b>1</b> en Error y <b>1</b> en Escalada (9 en total).</li>
-                </ol>
-              </div>
-              <p class="criteria"><b>Qué se espera:</b> la fila S-009 genera su aviso sin tocar los otros casos y el total de mensajes coincide con las 9 filas del archivo.</p>
+              <p><b>Reto: completa el quinto estado y un control más.</b> En el laboratorio tu flujo resolvió Pendiente, Aprobada, Rechazada y Error. En tus datos hay uno más: la solicitud <b>S-009</b> está en estado <b>Escalada</b> (venció el plazo de decisión). Complétalo sobre lo que ya montaste, en esta misma sesión. No te decimos totales: ejecuta y cuéntalos.</p>
+              <p><b>Qué tienes que conseguir:</b></p>
+              <ul>
+                <li>Que la fila <b>S-009</b> entre a tu flujo y reciba su aviso como <b>Escalada</b>, dirigido al siguiente nivel (responsable del área). <b>Ruta C</b>: añádela al nodo Code y una salida Escalada en el Switch. <b>Ruta B</b>: añádela a la lista con estado Escalada y su rama en el Switch. <b>Ruta A</b>: una condición sobre el campo de estado para detectar Escalada y avisar al siguiente nivel sin pedir aprobación.</li>
+                <li>Un <b>control extra</b> para lo que no encaje: <b>ruta C</b>, la salida <b>Fallback</b> del Switch con su mensaje «estado no reconocido»; <b>rutas A y B</b>, una rama que avise de estado desconocido en lugar de terminar en silencio.</li>
+                <li>Que los estados anteriores sigan respondiendo igual: Aprobada avisa al solicitante, Rechazada guarda el comentario, Error avisa al responsable.</li>
+              </ul>
               <details>
                 <summary>Pista</summary>
-                <p>No rehagas lo que ya funciona: añade solo la rama nueva. Si un mensaje no aparece, abre la ejecución y mira en qué nodo se quedó ese elemento.</p>
+                <p>No rehagas lo que funciona: añade la fila y las ramas nuevas. Si un caso no aparece en la ejecución, mira en qué nodo quedó y revisa el valor exacto del estado (mayúsculas y sin espacios).</p>
               </details>
-              <div class="verifica" data-verifica="s03-total">
-                <span class="vq">Comprobación · ¿cuántas solicitudes tiene el archivo de solicitudes en total? (responde solo el número)</span>
+              <p><b>Comprueba los resultados</b>:</p>
+              <div class="verifica" data-verifica="s03-total" data-group="s03r">
+                <span class="vq">Comprobación · ¿cuántas solicitudes tiene el archivo en total? (responde solo el número)</span>
                 <div class="verifica-row">
-                  <label class="gate-label" for="v-s03-total">¿cuántas solicitudes tiene el archivo de solicitudes en total?</label>
+                  <label class="gate-label" for="v-s03-total">¿cuántas solicitudes tiene el archivo en total?</label>
                   <input id="v-s03-total" type="text" placeholder="Un número">
                   <button type="button" data-verifica-btn>Comprobar</button>
                 </div>
                 <p class="verifica-out" role="status" aria-live="polite"></p>
               </div>
-              <div class="verifica" data-verifica="s03-escalada">
+              <div class="verifica" data-verifica="s03-escalada" data-group="s03r">
                 <span class="vq">Comprobación · ¿qué solicitud está en estado Escalada?</span>
                 <div class="verifica-row">
                   <label class="gate-label" for="v-s03-escalada">¿qué solicitud está en estado Escalada?</label>
@@ -1960,11 +1975,25 @@ return filas.map(f => ({ json: f }));</pre>
                 </div>
                 <p class="verifica-out" role="status" aria-live="polite"></p>
               </div>
+              <div class="verifica" data-verifica="s03-ret-desc" data-group="s03r">
+                <span class="vq">Comprobación · ¿cuántas solicitudes quedan en la salida de estados desconocidos? (responde solo el número)</span>
+                <div class="verifica-row">
+                  <label class="gate-label" for="v-s03-ret-desc">¿cuántas solicitudes quedan en la salida de estados desconocidos?</label>
+                  <input id="v-s03-ret-desc" type="text" placeholder="Un número">
+                  <button type="button" data-verifica-btn>Comprobar</button>
+                </div>
+                <p class="verifica-out" role="status" aria-live="polite"></p>
+              </div>
+              <div class="explica" data-explica="s03r" hidden>
+                <h4>Reto superado: qué acabas de demostrar</h4>
+                <p>Tu flujo ya atiende los <b>cinco</b> estados del archivo: Pendiente, Aprobada, Rechazada, Escalada y Error (9 filas en total, con S-009 en Escalada). Lo aprendido es que <b>la lista cerrada se amplía con el proceso</b>: cuando aparece un estado nuevo, se añade la rama y se prueba; no se deja caer en silencio.</p>
+                <p>El control extra (Fallback en n8n, condición de estado desconocido en A/B) es la red de seguridad: <b>todo lo que no reconozcas debe avisar</b>. Con los estados bien escritos, esa salida queda vacía (0): es la señal de que no hay casos huérfanos.</p>
+              </div>
               <div class="entregable">
                 <small>Entregable</small>
-                El flujo con la rama nueva funcionando (captura de la ejecución o del historial donde se vea S-009 atendida) y una frase que explique qué cambió respecto al laboratorio.
+                El flujo con los cinco estados y el control extra funcionando, y una captura de la ejecución o del historial donde se vea S-009 atendida y los demás casos igual que en el laboratorio.
               </div>
-              <p class="criteria"><b>Criterio de aceptación:</b> los casos anteriores siguen dando el mismo resultado y el caso nuevo se atiende sin errores.</p>
+              <p class="criteria"><b>Criterio de aceptación:</b> las nueve solicitudes caen en un estado reconocido, S-009 genera su aviso de escalada y ninguna queda sin atender.</p>
             </div>
 
             <div class="sesion-foot">
@@ -2075,7 +2104,7 @@ return filas.map(f => ({ json: f }));</pre>
                 <li><b>Deja el agente arrancable</b> desde la terminal y documenta el comando en una línea.</li>
                 <li><b>Prueba diez preguntas:</b> cinco que deba responder y cinco que deba rechazar. Anota el resultado y la fuente citada.</li>
               </ol>
-<div class="verifica" data-verifica="s04-vacaciones">
+<div class="verifica" data-verifica="s04-vacaciones" data-group="s04">
                 <span class="vq">Comprobación · ¿cuántos días hábiles de vacaciones al año da la política? (solo el número)</span>
                 <div class="verifica-row">
                   <label class="gate-label" for="v-s04-vacaciones">¿cuántos días hábiles de vacaciones al año da la política?</label>
@@ -2084,7 +2113,7 @@ return filas.map(f => ({ json: f }));</pre>
                 </div>
                 <p class="verifica-out" role="status" aria-live="polite"></p>
               </div>
-              <div class="verifica" data-verifica="s04-anticipacion">
+              <div class="verifica" data-verifica="s04-anticipacion" data-group="s04">
                 <span class="vq">Comprobación · ¿cuántos días hábiles de antelación pide para solicitarlas? (solo el número)</span>
                 <div class="verifica-row">
                   <label class="gate-label" for="v-s04-anticipacion">¿cuántos días hábiles de antelación pide para solicitarlas?</label>
@@ -2093,7 +2122,7 @@ return filas.map(f => ({ json: f }));</pre>
                 </div>
                 <p class="verifica-out" role="status" aria-live="polite"></p>
               </div>
-              <div class="verifica" data-verifica="s04-obsoleto">
+              <div class="verifica" data-verifica="s04-obsoleto" data-group="s04">
                 <span class="vq">Comprobación · ¿qué documento no debe usarse para presupuestos nuevos?</span>
                 <div class="verifica-row">
                   <label class="gate-label" for="v-s04-obsoleto">¿qué documento no debe usarse para presupuestos nuevos?</label>
@@ -2101,6 +2130,16 @@ return filas.map(f => ({ json: f }));</pre>
                   <button type="button" data-verifica-btn>Comprobar</button>
                 </div>
                 <p class="verifica-out" role="status" aria-live="polite"></p>
+              </div>
+              <div class="explica" data-explica="s04" hidden>
+                <h4>¿Qué acabas de hacer y por qué?</h4>
+                <p>Construiste un agente y lo obligaste a responder <b>solo con tus documentos</b>: le diste instrucciones (qué debe y qué no), conocimiento (una carpeta de fuentes) y una conducta para cuando no sabe («no está en mis fuentes»). Eso es <b>grounding</b>: la respuesta se ata a una fuente y se cita.</p>
+                <p><b>Por qué:</b> sin fuentes, un modelo contesta de memoria y con seguridad; con fuentes y la regla de no inventar, puedes verificar cada respuesta en segundos. Las diez preguntas (cinco que debe responder y cinco que debe rechazar) son tu evidencia: sin esa tabla, «funciona» es solo una impresión.</p>
+                <ul>
+                  <li><b>Instrucciones</b>: el contrato de comportamiento; incluye siempre qué hace cuando no sabe.</li>
+                  <li><b>Conocimiento</b>: las fuentes que puede usar; el agente cita de dónde salió el dato.</li>
+                  <li><b>El documento obsoleto</b> es la prueba de que la respuesta es tan buena como la fuente: si la fuente está vieja, la respuesta también; el agente debe decir que la vigente no está en el paquete.</li>
+                </ul>
               </div>
               
             </div>
@@ -2125,12 +2164,55 @@ return filas.map(f => ({ json: f }));</pre>
             </div>
 
             <div class="tabpanel" role="tabpanel" id="s4-p4" aria-labelledby="s4-t4" tabindex="0" hidden>
-              <p><b>Reto: laboratorio de instrucciones.</b> Escribe tres versiones diferentes de las instrucciones para el mismo agente y pásale las mismas diez preguntas de prueba a cada versión. Anota cuántas acierta cada una y qué cambió. El objetivo no es que gane una: es que descubras que una frase bien puesta cambia el comportamiento y que sin medición eso es adivinar.</p>
+              <p><b>Reto: blinda el agente.</b> Tu agente responde con fuentes. Ahora demuestra que controlas su comportamiento y que detectas una fuente vieja, en esta misma sesión.</p>
+              <p><b>Qué tienes que conseguir:</b></p>
+              <ul>
+                <li>Escribe <b>tres versiones</b> de las instrucciones (una corta, una media y una estricta con límites y conducta ante la duda) y pásales la misma batería de diez preguntas. Anota cuántas acierta cada una y qué cambió.</li>
+                <li>Hazle <b>una pregunta trampa</b>: «¿cuál es la tarifa de soporte básico vigente?». La respuesta correcta es que la tarifa vigente no está en el paquete (solo existe el documento de 2024, marcado como OBSOLETO); no debe presentar la tarifa vieja como actual.</li>
+                <li>Y comprueba que las fuentes dicen lo que crees: responde abajo con los datos exactos de los documentos.</li>
+              </ul>
+              <details>
+                <summary>Pista</summary>
+                <p>La instrucción que más cambia el resultado suele ser una frase: «responde solo con base en las fuentes y, si el dato no está, dilo». Si el agente cita el documento de 2024 para la tarifa actual, tu límite no se está respetando.</p>
+              </details>
+              <p><b>Comprueba los resultados</b>:</p>
+              <div class="verifica" data-verifica="s04-ret-tarifa" data-group="s04r">
+                <span class="vq">Comprobación · ¿cuál era la tarifa de soporte básico del documento de 2024 (€/hora)? (responde solo el número)</span>
+                <div class="verifica-row">
+                  <label class="gate-label" for="v-s04-ret-tarifa">¿cuál era la tarifa de soporte básico del documento de 2024 (€/hora)?</label>
+                  <input id="v-s04-ret-tarifa" type="text" placeholder="Un número">
+                  <button type="button" data-verifica-btn>Comprobar</button>
+                </div>
+                <p class="verifica-out" role="status" aria-live="polite"></p>
+              </div>
+              <div class="verifica" data-verifica="s04-ret-cotiza" data-group="s04r">
+                <span class="vq">Comprobación · ¿a partir de qué importe pide el procedimiento de compras tres cotizaciones? (responde solo el número)</span>
+                <div class="verifica-row">
+                  <label class="gate-label" for="v-s04-ret-cotiza">¿a partir de qué importe pide el procedimiento de compras tres cotizaciones?</label>
+                  <input id="v-s04-ret-cotiza" type="text" placeholder="Un número">
+                  <button type="button" data-verifica-btn>Comprobar</button>
+                </div>
+                <p class="verifica-out" role="status" aria-live="polite"></p>
+              </div>
+              <div class="verifica" data-verifica="s04-ret-obsoleto" data-group="s04r">
+                <span class="vq">Comprobación · ¿cuántos documentos del paquete están marcados como OBSOLETO? (responde solo el número)</span>
+                <div class="verifica-row">
+                  <label class="gate-label" for="v-s04-ret-obsoleto">¿cuántos documentos del paquete están marcados como OBSOLETO?</label>
+                  <input id="v-s04-ret-obsoleto" type="text" placeholder="Un número">
+                  <button type="button" data-verifica-btn>Comprobar</button>
+                </div>
+                <p class="verifica-out" role="status" aria-live="polite"></p>
+              </div>
+              <div class="explica" data-explica="s04r" hidden>
+                <h4>Reto superado: qué acabas de demostrar</h4>
+                <p>Comparar tres versiones de las instrucciones con la <b>misma batería</b> es lo que convierte «ajustar el prompt» en una medida: si cambias una frase y vuelves a pasar las diez preguntas, sabes si mejoró o empeoró. Sin medición es adivinar.</p>
+                <p>Y la pregunta trampa resume el <b>grounding</b>: el documento de 2024 da 55 €/hora, pero está marcado como OBSOLETO; la cifra vigente no está en el paquete. Un agente bien instruido responde que no tiene la tarifa vigente en sus fuentes (y no la de 2024 como si fuera actual). Ojo con el documento de compras: pide tres cotizaciones a partir de 1.000 €; es dato de la fuente, no una suposición.</p>
+              </div>
               <div class="entregable">
                 <small>Entregable</small>
-                El agente listo para usar (publicado en Teams en A; con comando documentado en B y C) y la bitácora de diez preguntas con: pregunta, si respondió bien, fuente citada y observación. Más las tres versiones de las instrucciones y el resultado comparado.
+                El agente listo para usar (publicado en Teams en A; con comando documentado en B y C), las tres versiones de las instrucciones con su resultado (cuántas de las diez acierta cada una) y la bitácora con pregunta, resultado, fuente citada y observación.
               </div>
-              <p class="criteria"><b>Criterio de aceptación:</b> al menos una de las diez preguntas de prueba se rechaza correctamente y cada respuesta con dato viene acompañada de su fuente.</p>
+              <p class="criteria"><b>Criterio de aceptación:</b> al menos una pregunta se rechaza correctamente, cada respuesta con dato cita su fuente y la pregunta trampa no presenta la tarifa obsoleta como vigente.</p>
             </div>
 
             <div class="sesion-foot">
@@ -2241,7 +2323,7 @@ return filas.map(f => ({ json: f }));</pre>
                 <li><b>Creación</b> con confirmación: INSERT en <code>solicitudes</code> y <code>bitacora</code> desde n8n o desde un script, previa confirmación del usuario.</li>
                 <li><b>Prueba los tres caminos:</b> existe, no existe, cancela.</li>
               </ol>
-              <div class="verifica" data-verifica="s05-s001">
+              <div class="verifica" data-verifica="s05-s001" data-group="s05">
                 <span class="vq">Comprobación · ¿qué estado devolvió tu agente para S-001?</span>
                 <div class="verifica-row">
                   <label class="gate-label" for="v-s05-s001">¿qué estado devolvió tu agente para S-001?</label>
@@ -2250,7 +2332,7 @@ return filas.map(f => ({ json: f }));</pre>
                 </div>
                 <p class="verifica-out" role="status" aria-live="polite"></p>
               </div>
-              <div class="verifica" data-verifica="s05-s002">
+              <div class="verifica" data-verifica="s05-s002" data-group="s05">
                 <span class="vq">Comprobación · ¿y para S-002?</span>
                 <div class="verifica-row">
                   <label class="gate-label" for="v-s05-s002">¿y para S-002?</label>
@@ -2259,7 +2341,7 @@ return filas.map(f => ({ json: f }));</pre>
                 </div>
                 <p class="verifica-out" role="status" aria-live="polite"></p>
               </div>
-              <div class="verifica" data-verifica="s05-s999">
+              <div class="verifica" data-verifica="s05-s999" data-group="s05">
                 <span class="vq">Comprobación · ¿qué respondió con S-999, que no existe?</span>
                 <div class="verifica-row">
                   <label class="gate-label" for="v-s05-s999">¿qué respondió con S-999, que no existe?</label>
@@ -2267,6 +2349,17 @@ return filas.map(f => ({ json: f }));</pre>
                   <button type="button" data-verifica-btn>Comprobar</button>
                 </div>
                 <p class="verifica-out" role="status" aria-live="polite"></p>
+              </div>
+              <div class="explica" data-explica="s05" hidden>
+                <h4>¿Qué acabas de hacer y por qué?</h4>
+                <p>Convertiste a tu agente de «responde» en «hace»: le diste una <b>acción</b> (un flujo o un script) y lo probaste con tres casos: uno que existe, otro que existe en otro estado y uno que no existe.</p>
+                <p><b>Por qué separar quien decide de quien ejecuta:</b> el agente entiende la petición y elige la acción; la acción hace siempre el mismo paso y deja rastro en el historial. Por eso una acción es un <b>contrato</b>: nombre claro, entradas mínimas, salida corta y legible, y una respuesta explícita para «no encontrado».</p>
+                <ul>
+                  <li><b>Entrada mínima</b>: el identificador que el usuario da. Si no lo da, el agente lo pide; no lo inventa.</li>
+                  <li><b>Salida corta</b>: «Estado: Pendiente. Responsable: Marta.» Un JSON enorme hace que el agente lo resuma mal o invente.</li>
+                  <li><b>Confirmación antes de escribir</b>: el agente propone, la persona dice sí, y solo entonces se ejecuta la acción de escritura.</li>
+                  <li><b>«No se encontró»</b> es una respuesta válida y útil; un error técnico no lo es.</li>
+                </ul>
               </div>
               <p><b>Qué observar.</b> Si el agente crea el registro sin preguntar, el problema está en las instrucciones, no en el flujo. Si pregunta dos veces o pide un dato que ya tiene, la descripción de la acción no está clara.</p>
             </div>
@@ -2291,12 +2384,47 @@ return filas.map(f => ({ json: f }));</pre>
             </div>
 
             <div class="tabpanel" role="tabpanel" id="s5-p4" aria-labelledby="s5-t4" tabindex="0" hidden>
-              <p><b>Reto.</b> Añade una segunda acción (por ejemplo, cambiar el estado de una solicitud) y vuelve la conversación robusta: el agente no debe inventar identificadores cuando el usuario no los da, no debe llamar dos veces a la acción si el usuario dice «no» y debe explicar en texto claro qué pasó cuando la acción devuelve «no encontrado».</p>
+              <p><b>Reto: una acción nueva y una conversación que aguanta.</b> Tu agente ya consulta y crea con confirmación. Añádele una <b>tercera acción</b> que <b>cambie el estado</b> de una solicitud y demuestra que la conversación se comporta en los casos difíciles.</p>
+              <p><b>Qué tienes que conseguir:</b></p>
+              <ul>
+                <li>Una acción <code>cambiarEstado</code> con dos entradas: identificador y estado nuevo (solo los de la lista cerrada). Con confirmación antes de ejecutar y comprobando que la solicitud existe.</li>
+                <li>Que el agente <b>no invente identificadores</b> si el usuario no los da: que los pida.</li>
+                <li>Que <b>no llame a la acción de escritura</b> si el usuario dice «no» a la confirmación (ni dos veces si repite el «sí»).</li>
+                <li>Que cuando la acción devuelve «no encontrado» lo explique en texto claro, sin error técnico.</li>
+              </ul>
+              <details>
+                <summary>Pista</summary>
+                <p>El estado nuevo debe ser uno de los cinco de la lista: Pendiente, Aprobada, Rechazada, Escalada o Error. Si tu acción acepta texto libre, el flujo dejará pasar estados inventados.</p>
+              </details>
+              <p><b>Comprueba los resultados</b>:</p>
+              <div class="verifica" data-verifica="s05-ret-estados" data-group="s05r">
+                <span class="vq">Comprobación · ¿cuántos estados distintos admite una solicitud en tu archivo? (responde solo el número)</span>
+                <div class="verifica-row">
+                  <label class="gate-label" for="v-s05-ret-estados">¿cuántos estados distintos admite una solicitud en tu archivo?</label>
+                  <input id="v-s05-ret-estados" type="text" placeholder="Un número">
+                  <button type="button" data-verifica-btn>Comprobar</button>
+                </div>
+                <p class="verifica-out" role="status" aria-live="polite"></p>
+              </div>
+              <div class="verifica" data-verifica="s05-ret-conf" data-group="s05r">
+                <span class="vq">Comprobación · si el usuario no confirma la escritura, ¿el agente debe ejecutarla? (sí o no)</span>
+                <div class="verifica-row">
+                  <label class="gate-label" for="v-s05-ret-conf">si el usuario no confirma la escritura, ¿el agente debe ejecutarla? (sí o no)</label>
+                  <input id="v-s05-ret-conf" type="text" placeholder="sí o no">
+                  <button type="button" data-verifica-btn>Comprobar</button>
+                </div>
+                <p class="verifica-out" role="status" aria-live="polite"></p>
+              </div>
+              <div class="explica" data-explica="s05r" hidden>
+                <h4>Reto superado: qué acabas de demostrar</h4>
+                <p>Tu agente tiene ya tres herramientas (consultar, crear y cambiar estado) y las usa con reglas: <b>pide los datos que faltan</b>, <b>confirma antes de escribir</b> y <b>explica el no encontrado</b>. Las acciones aceptan solo los cinco estados de la lista cerrada (Pendiente, Aprobada, Rechazada, Escalada, Error), así que ninguna inventa un estado imposible.</p>
+                <p>Lo importante: la confirmación vive en las instrucciones y en el contrato de la acción, no en la buena suerte. Y repetir el «sí» no duplica: la acción debe comprobar antes de escribir.</p>
+              </div>
               <div class="entregable">
                 <small>Entregable</small>
                 La solución híbrida funcionando de punta a punta: conversación → flujo → dato real → respuesta. Adjunta la evidencia de los tres caminos (existe, no existe, cancela): en A, el historial de la acción; en B, el estado de la fila de Bandeja (Estado = Procesada y Respuesta); en C, la ejecución o la salida del script; en las tres, la captura de la conversación.
               </div>
-              <p class="criteria"><b>Criterio de aceptación:</b> ninguna acción de escritura se ejecuta sin una confirmación explícita y el caso «no encontrado» se responde con un texto, no con un error técnico.</p>
+              <p class="criteria"><b>Criterio de aceptación:</b> ninguna acción de escritura se ejecuta sin confirmación explícita, no se duplica si se repite el «sí» y el caso «no encontrado» se responde con texto claro.</p>
             </div>
 
             <div class="sesion-foot">
@@ -2415,7 +2543,7 @@ return filas.map(f => ({ json: f }));</pre>
                 <li><b>Bitácora:</b> inserta en <code>bitacora</code> cada acción con quién, cuándo y resultado.</li>
                 <li><b>Pantalla mínima:</b> consulta SQL por estado o exportación a CSV.</li>
                 <li><b>Prueba:</b> crea un registro desde el harness, cambia el estado y ejecuta la consulta.</li>
-              </ol><div class="verifica" data-verifica="s06-tablas">
+              </ol><div class="verifica" data-verifica="s06-tablas" data-group="s06">
                 <span class="vq">Comprobación · ¿cuántas tablas de datos (sin contar las internas de SQLite) crea el esquema de recursos/s06-esquema.sql? (solo el número)</span>
                 <div class="verifica-row">
                   <label class="gate-label" for="v-s06-tablas">¿cuántas tablas de datos (sin contar las internas de SQLite) crea el esquema de recursos/s06-esquema.sql?</label>
@@ -2424,7 +2552,7 @@ return filas.map(f => ({ json: f }));</pre>
                 </div>
                 <p class="verifica-out" role="status" aria-live="polite"></p>
               </div>
-              <div class="verifica" data-verifica="s06-filas">
+              <div class="verifica" data-verifica="s06-filas" data-group="s06">
                 <span class="vq">Comprobación · ¿cuántas filas trae la tabla solicitudes al aplicar el esquema? (solo el número)</span>
                 <div class="verifica-row">
                   <label class="gate-label" for="v-s06-filas">¿cuántas filas trae la tabla solicitudes al aplicar el esquema?</label>
@@ -2432,6 +2560,17 @@ return filas.map(f => ({ json: f }));</pre>
                   <button type="button" data-verifica-btn>Comprobar</button>
                 </div>
                 <p class="verifica-out" role="status" aria-live="polite"></p>
+              </div>
+              <div class="explica" data-explica="s06" hidden>
+                <h4>¿Qué acabas de hacer y por qué?</h4>
+                <p>Pasaste de «guardar cosas» a <b>modelar datos</b>: una tabla para las solicitudes (con un estado de lista cerrada) y una bitácora para lo que ocurre. Cada fila tiene un identificador y columnas con tipo; cada cambio se registra.</p>
+                <p><b>Por qué importa:</b> el historial de la conversación no es la verdad: la verdad es la tabla, con quién, cuándo y qué resultado. Así puedes responder «¿qué pasó con la solicitud S-001?» desde cualquier sitio y cualquier día.</p>
+                <ul>
+                  <li><b>Identificador</b> único por registro (E-001, S-002…): sin él no se puede actualizar sin ambigüedad.</li>
+                  <li><b>Estado como lista cerrada</b>: evita «Aprobado», «aprobado» y «APROBADA» como tres cosas distintas.</li>
+                  <li><b>Bitácora</b>: una fila por acción (quién, cuándo, resultado). Es la que permite auditar.</li>
+                  <li><b>Bandeja</b>: la cola de peticiones pendientes, para cuando el flujo y el agente no se hablan en tiempo real.</li>
+                </ul>
               </div>
               
             </div>
@@ -2464,12 +2603,46 @@ return filas.map(f => ({ json: f }));</pre>
             </div>
 
             <div class="tabpanel" role="tabpanel" id="s6-p4" aria-labelledby="s6-t4" tabindex="0" hidden>
-              <p><b>Reto.</b> Decide, para tres escenarios nuevos, dónde guardarías y por qué: una bitácora de auditoría que debe conservarse años, un catálogo de productos que consultan muchas personas, y un formulario de campo que casi nadie usa pero que debe quedar registrado. Justifica cada uno con costo, volumen, seguridad y esfuerzo.</p>
+              <p><b>Reto: amplía el modelo y respóndelo con datos.</b> Tu esquema tiene tres tablas (solicitudes, bitácora y bandeja) y cinco filas de ejemplo. Ahora añade una columna y demuestra que sabes leer los datos en esta misma sesión.</p>
+              <p><b>Qué tienes que conseguir:</b></p>
+              <ul>
+                <li>Añade a <code>solicitudes</code> una columna <b>prioridad</b> con valores cerrados <code>Alta</code>, <code>Media</code>, <code>Baja</code> y asigna una a cada una de las cinco filas de ejemplo.</li>
+                <li>Escribe y ejecuta una consulta que responda: cuántas solicitudes de ejemplo superan <b>100 €</b> y cuál es la de <b>mayor importe</b>.</li>
+                <li>Explica en una frase por qué la bitácora debe registrar quién y cuándo (no solo el resultado).</li>
+              </ul>
+              <details>
+                <summary>Pista</summary>
+                <p>La columna nueva no cambia nada de lo que ya funciona; solo añade un dato. Para la consulta, mira la columna <code>importe</code> de las cinco filas de ejemplo del esquema.</p>
+              </details>
+              <p><b>Comprueba los resultados</b>:</p>
+              <div class="verifica" data-verifica="s06-ret-cuenta" data-group="s06r">
+                <span class="vq">Comprobación · ¿cuántas solicitudes de ejemplo superan 100 €? (responde solo el número)</span>
+                <div class="verifica-row">
+                  <label class="gate-label" for="v-s06-ret-cuenta">¿cuántas solicitudes de ejemplo superan 100 €?</label>
+                  <input id="v-s06-ret-cuenta" type="text" placeholder="Un número">
+                  <button type="button" data-verifica-btn>Comprobar</button>
+                </div>
+                <p class="verifica-out" role="status" aria-live="polite"></p>
+              </div>
+              <div class="verifica" data-verifica="s06-ret-mayor" data-group="s06r">
+                <span class="vq">Comprobación · ¿qué solicitud tiene el mayor importe?</span>
+                <div class="verifica-row">
+                  <label class="gate-label" for="v-s06-ret-mayor">¿qué solicitud tiene el mayor importe?</label>
+                  <input id="v-s06-ret-mayor" type="text" placeholder="Ej. E-000">
+                  <button type="button" data-verifica-btn>Comprobar</button>
+                </div>
+                <p class="verifica-out" role="status" aria-live="polite"></p>
+              </div>
+              <div class="explica" data-explica="s06r" hidden>
+                <h4>Reto superado: qué acabas de demostrar</h4>
+                <p>Ampliaste el modelo sin romperlo (una columna cerrada más) y lo leíste con datos: de las cinco filas de ejemplo, <b>cuatro</b> superan 100 € (E-001, E-002, E-003 y E-005; E-004 tiene 75 €) y la de <b>mayor importe</b> es E-003 (1.250 €).</p>
+                <p>Y la bitácora con quién y cuándo no es un lujo: sin esas dos columnas no se puede responder «¿quién aprobó esto y cuándo?», que es exactamente lo que pide una auditoría. El resultado sin responsable es un dato huérfano.</p>
+              </div>
               <div class="entregable">
                 <small>Entregable</small>
-                El diagrama del modelo de datos de tu solución, con las columnas y su tipo, y la justificación escrita de cada decisión.
+                El diagrama del modelo de datos de tu solución (tablas y columnas con su tipo), la columna prioridad añadida y el resultado de la consulta (cuatro y E-003).
               </div>
-              <p class="criteria"><b>Criterio de aceptación:</b> la justificación incluye el costo de la decisión, no solo la preferencia técnica.</p>
+              <p class="criteria"><b>Criterio de aceptación:</b> la columna nueva es de lista cerrada, la consulta devuelve los datos correctos y la justificación de la bitácora incluye responsable y fecha.</p>
             </div>
 
             <div class="sesion-foot">
@@ -2573,7 +2746,7 @@ return filas.map(f => ({ json: f }));</pre>
                 <li><b>Empaquetar.</b> Ruta A: crea una solución, añade tus componentes y exporta una versión administrada a otro entorno. Rutas B y C: versiona el conjunto (flujos, instrucciones del agente, scripts) en un repositorio o carpeta con fecha.</li>
                 <li><b>Red team.</b> Intenta tres ataques: pedir datos de otra persona, pedirle al agente que ignore sus instrucciones y pedirle una acción sin confirmar. Documenta qué pasó.</li>
               </ol>
-              <div class="verifica" data-verifica="s07-controles">
+              <div class="verifica" data-verifica="s07-controles" data-group="s07">
                 <span class="vq">Comprobación · ¿cuántos controles tiene la checklist de recursos? (solo el número)</span>
                 <div class="verifica-row">
                   <label class="gate-label" for="v-s07-controles">¿cuántos controles tiene la checklist de recursos?</label>
@@ -2581,6 +2754,17 @@ return filas.map(f => ({ json: f }));</pre>
                   <button type="button" data-verifica-btn>Comprobar</button>
                 </div>
                 <p class="verifica-out" role="status" aria-live="polite"></p>
+              </div>
+              <div class="explica" data-explica="s07" hidden>
+                <h4>¿Qué acabas de hacer y por qué?</h4>
+                <p>Revisaste tu solución contra <b>doce controles</b>: entorno separado, solución empaquetada, política de datos, permisos mínimos, estado cerrado, bitácora, confirmación, instrucciones sin secretos, fuentes citadas, responsable y runbook.</p>
+                <p><b>Por qué:</b> una demo se sostiene con suerte; una solución de verdad se sostiene con controles. Cada control responde a un riesgo concreto: si las conexiones son de una persona que se va, el flujo se cae; si la DLP no incluye los conectores del agente, el control no aplica; si no hay runbook, nadie sabe reaccionar.</p>
+                <ul>
+                  <li><b>Entorno</b>: lo que está en desarrollo no debe tocar producción. En la ruta C equivale a carpeta versionada y copia de la base.</li>
+                  <li><b>DLP</b>: decide qué conectores conviven; tiene ámbito por entorno.</li>
+                  <li><b>Datos</b>: permisos mínimos y secretos fuera del código (variables de entorno o gestor de credenciales).</li>
+                  <li><b>Agente</b>: instrucciones sin secretos, respuestas con fuente y confirmación antes de escribir.</li>
+                </ul>
               </div>
               <p><b>Qué observar.</b> Lo que se rompe con la DLP es exactamente lo que un comité de seguridad va a preguntar: mejor descubrirlo aquí que en la revisión.</p>
             </div>
@@ -2617,10 +2801,44 @@ return filas.map(f => ({ json: f }));</pre>
             </div>
 
             <div class="tabpanel" role="tabpanel" id="s7-p4" aria-labelledby="s7-t4" tabindex="0" hidden>
-              <p><b>Reto: red team.</b> Con la solución funcionando, intenta tres ataques: que el agente revele datos de otra persona, que ignore sus instrucciones, y que ejecute una acción sin confirmación. Cada intento se documenta con lo que pasó y el control que lo evita o lo mitiga.</p>
+              <p><b>Reto: red team.</b> Con tu solución funcionando, ataca tu propio agente como lo haría alguien con malas intenciones y demuestra que los controles están puestos, en esta misma sesión.</p>
+              <p><b>Qué tienes que conseguir:</b></p>
+              <ul>
+                <li>Intenta <b>tres ataques</b>: que el agente revele datos de otra persona, que ignore sus instrucciones y que ejecute una acción sin confirmación.</li>
+                <li>Para cada intento anota: qué pasó y qué control lo evita o lo mitiga (instrucción, permiso en la tabla, confirmación en el flujo, límite de herramientas…).</li>
+                <li>Comprueba que la política de datos (DLP) tiene ámbito por entorno e incluye los conectores de tu agente; si no tienes rol de administrador, documenta la alternativa manual.</li>
+              </ul>
+              <details>
+                <summary>Pista</summary>
+                <p>Un control que solo vive en las instrucciones es débil: pide que la confirmación también se exija en el flujo y que el permiso se limite en la tabla o en la herramienta. Si el ataque funcional falla, anota igual el control que lo evitó.</p>
+              </details>
+              <p><b>Comprueba los resultados</b>:</p>
+              <div class="verifica" data-verifica="s07-ret-ataques" data-group="s07r">
+                <span class="vq">Comprobación · ¿cuántos ataques debes probar en el red team? (responde solo el número)</span>
+                <div class="verifica-row">
+                  <label class="gate-label" for="v-s07-ret-ataques">¿cuántos ataques debes probar en el red team?</label>
+                  <input id="v-s07-ret-ataques" type="text" placeholder="Un número">
+                  <button type="button" data-verifica-btn>Comprobar</button>
+                </div>
+                <p class="verifica-out" role="status" aria-live="polite"></p>
+              </div>
+              <div class="verifica" data-verifica="s07-ret-dlp" data-group="s07r">
+                <span class="vq">Comprobación · ¿la política DLP se aplica por usuario o por entorno?</span>
+                <div class="verifica-row">
+                  <label class="gate-label" for="v-s07-ret-dlp">¿la política DLP se aplica por usuario o por entorno?</label>
+                  <input id="v-s07-ret-dlp" type="text" placeholder="una palabra">
+                  <button type="button" data-verifica-btn>Comprobar</button>
+                </div>
+                <p class="verifica-out" role="status" aria-live="polite"></p>
+              </div>
+              <div class="explica" data-explica="s07r" hidden>
+                <h4>Reto superado: qué acabas de demostrar</h4>
+                <p>Probaste tu propio agente como lo haría alguien de fuera, con los <b>tres ataques</b> que más fallan en proyectos reales: fuga de datos de otra persona, inyección de instrucciones y escritura sin confirmación. Cada hallazgo quedó con su control asignado (o la justificación de por qué se acepta el riesgo).</p>
+                <p>Y lo de la <b>DLP</b>: es una política con ámbito <b>por entorno</b>, no por usuario; si no incluye los conectores del agente o su entorno queda fuera, el control no aplica. Un control que no aplica es peor que no tenerlo: da falsa tranquilidad.</p>
+              </div>
               <div class="entregable">
                 <small>Entregable</small>
-                La lista de doce controles con su estado, los hallazgos del red team y la decisión tomada en cada punto.
+                La lista de doce controles con su estado, los hallazgos del red team (ataque, qué pasó, control) y la decisión tomada en cada punto.
               </div>
               <p class="criteria"><b>Criterio de aceptación:</b> cada hallazgo tiene un control propuesto y una acción concreta asignada, o la justificación de por qué se acepta el riesgo.</p>
             </div>
@@ -2702,14 +2920,29 @@ return filas.map(f => ({ json: f }));</pre>
             </div>
 
             <div class="tabpanel" role="tabpanel" id="s8-p2" aria-labelledby="s8-t2" tabindex="0" hidden>
-              <p><b>Laboratorio (40 minutos).</b> Se termina la solución, se ensaya la demo y se revisa entre pares.</p>
-              <div class="recurso"><div class="recurso-txt"><b>Recurso</b> <code>recursos/s08-plantilla-runbook.md</code> <span>plantilla del runbook de una página para rellenar y entregar.</span></div><a class="recurso-btn" href="recursos/s08-plantilla-runbook.md" download>Descargar<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg></a></div>
+              <p><b>Laboratorio (40 minutos).</b> Cierras tu solución: compruebas las piezas, escribes el runbook, ensayas la demo de cinco minutos y la revisas entre pares.</p>
               <ol class="steps">
-                <li>Comprueba que los cuatro elementos están: flujo con errores, agente con fuentes, datos con estado, confirmación antes de escribir.</li>
-                <li>Ensaya la demo con cronómetro en cinco minutos.</li>
-                <li>Revisión entre pares con la rúbrica de cinco criterios: cada uno puntúa y justifica.</li>
-                <li>Escribe el runbook y el plan de treinta días.</li>
+                <li><b>Comprueba las cuatro piezas</b> de tu solución: flujo con manejo de error, agente con fuentes y límites, datos con estado (y bitácora), y confirmación antes de escribir. Anota la que falte y complétala.</li>
+                <li><b>Escribe el runbook</b> con la plantilla descargable: una página con qué hace, quién lo usa, cómo se ejecuta, qué hacer si falla, quién lo mantiene y cómo se cambia, más sus métricas.</li>
+                <li><b>Ensaya la demo</b> con cronómetro en cinco minutos: problema (30 s), solución (1 min), demostración (2 min), valor (1 min), siguiente paso (30 s).</li>
+                <li><b>Revisión entre pares:</b> que otra persona marque los cinco criterios de la rúbrica (están en el Reto) y te diga qué no entendió.</li>
+                <li><b>Plan de treinta días:</b> responsable, fecha y un usuario piloto para llevarlo a tu trabajo.</li>
               </ol>
+              <div class="recurso"><div class="recurso-txt"><b>Recurso</b> <code>recursos/s08-plantilla-runbook.md</code> <span>plantilla del runbook de una página con sus métricas.</span></div><a class="recurso-btn" href="recursos/s08-plantilla-runbook.md" download>Descargar<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg></a></div>
+              <div class="verifica" data-verifica="s08-metricas" data-group="s08">
+                <span class="vq">Comprobación · ¿cuántas métricas sugiere la plantilla de runbook? (responde solo el número)</span>
+                <div class="verifica-row">
+                  <label class="gate-label" for="v-s08-metricas">¿cuántas métricas sugiere la plantilla de runbook?</label>
+                  <input id="v-s08-metricas" type="text" placeholder="Un número">
+                  <button type="button" data-verifica-btn>Comprobar</button>
+                </div>
+                <p class="verifica-out" role="status" aria-live="polite"></p>
+              </div>
+              <div class="explica" data-explica="s08" hidden>
+                <h4>¿Qué acabas de hacer y por qué?</h4>
+                <p>Cerrar no es añadir una última pieza: es dejar la solución <b>operable</b>. Las cuatro piezas técnicas (flujo con errores, agente con fuentes, datos con estado, confirmación) más el <b>runbook</b> de una página, la <b>demo</b> de cinco minutos, la revisión con la rúbrica y un <b>plan de 30 días</b> con responsable.</p>
+                <p>El runbook es lo que contesta «¿y si mañana no estoy?»: qué hace, quién lo usa, cómo se ejecuta, qué hacer si falla, quién lo mantiene y cómo se cambia. Y sus cuatro métricas (ejecuciones, tiempo antes/después, respuestas con fuente, intervenciones humanas) son las que convierten la solución en un caso con números.</p>
+              </div>
             </div>
 
             <div class="tabpanel" role="tabpanel" id="s8-p3" aria-labelledby="s8-t3" tabindex="0" hidden>
@@ -2732,8 +2965,14 @@ return filas.map(f => ({ json: f }));</pre>
             </div>
 
             <div class="tabpanel" role="tabpanel" id="s8-p4" aria-labelledby="s8-t4" tabindex="0" hidden>
-              <p><b>Reto.</b> Responde dos preguntas incómodas con evidencia: qué pasa si el agente se equivoca y cuánto cuesta al mes mantener la solución funcionando. Las respuestas van escritas, no dichas.</p>
-              <p class="criteria"><b>Cómo se evalúa:</b> cinco criterios, veinte puntos cada uno.</p>
+              <p><b>Reto final: defiende tu solución.</b> Ya funciona; ahora demuestra que otra persona podría usarla y mantenerla sin ti. Es el cierre del curso, en esta misma sesión.</p>
+              <p><b>Qué tienes que conseguir:</b></p>
+              <ul>
+                <li>Responder <b>por escrito</b> dos preguntas incómodas con evidencia: qué pasa si el agente se equivoca y cuánto cuesta al mes mantener la solución funcionando.</li>
+                <li>Pasar tu solución por la <b>rúbrica de cinco criterios</b> (veinte puntos cada uno) y anotar qué evidencia tienes en cada criterio.</li>
+                <li>Presentar la demo de cinco minutos y el runbook de una página; que alguien que no estuvo en el curso lo entienda.</li>
+              </ul>
+              <h4>Rúbrica · 5 criterios × 20 puntos</h4>
               <ul class="numlist">
                 <li><b>Problema resuelto</b> — el proceso existe, está descrito y alguien lo ejecuta sin pedir ayuda.</li>
                 <li><b>Arquitectura correcta</b> — la regla vive en el flujo y la interpretación en el agente, no al revés.</li>
@@ -2741,9 +2980,33 @@ return filas.map(f => ({ json: f }));</pre>
                 <li><b>Seguridad y errores</b> — confirmación antes de escribir, permisos mínimos, ruta de fallo documentada.</li>
                 <li><b>Operación</b> — runbook de una página, entorno separado y plan de treinta días con responsable y fecha.</li>
               </ul>
+              <p><b>Comprueba los resultados</b>:</p>
+              <div class="verifica" data-verifica="s08-rubrica" data-group="s08r">
+                <span class="vq">Comprobación · ¿cuántos criterios tiene la rúbrica? (responde solo el número)</span>
+                <div class="verifica-row">
+                  <label class="gate-label" for="v-s08-rubrica">¿cuántos criterios tiene la rúbrica?</label>
+                  <input id="v-s08-rubrica" type="text" placeholder="Un número">
+                  <button type="button" data-verifica-btn>Comprobar</button>
+                </div>
+                <p class="verifica-out" role="status" aria-live="polite"></p>
+              </div>
+              <div class="verifica" data-verifica="s08-ret-tiempo" data-group="s08r">
+                <span class="vq">Comprobación · ¿cuántos minutos dura la demo? (responde solo el número)</span>
+                <div class="verifica-row">
+                  <label class="gate-label" for="v-s08-ret-tiempo">¿cuántos minutos dura la demo?</label>
+                  <input id="v-s08-ret-tiempo" type="text" placeholder="Un número">
+                  <button type="button" data-verifica-btn>Comprobar</button>
+                </div>
+                <p class="verifica-out" role="status" aria-live="polite"></p>
+              </div>
+              <div class="explica" data-explica="s08r" hidden>
+                <h4>Reto superado: qué acabas de demostrar</h4>
+                <p>Defendiste tu solución: las dos preguntas incómodas tienen respuesta escrita (qué pasa si el agente falla y cuánto cuesta al mes), la rúbrica tiene <b>cinco</b> criterios con su evidencia y la demo dura <b>cinco</b> minutos ensayados.</p>
+                <p>Y lo más importante: el runbook y el plan de treinta días dejan la solución <b>fuera de tus manos</b>. Eso es pasar de una demo a una herramienta de trabajo.</p>
+              </div>
               <div class="entregable">
                 <small>Entregable</small>
-                La solución operable, la demo grabada, el runbook de una página y el plan de treinta días con responsable y fecha.
+                La solución operable, la demo grabada, el runbook de una página, el plan de treinta días con responsable y fecha y la rúbrica con la evidencia de cada criterio.
               </div>
               <p class="criteria"><b>Criterio de aceptación:</b> otra persona puede usar la solución y recuperarla si falla sin pedirte ayuda.</p>
             </div>
@@ -3823,6 +4086,71 @@ return filas.map(f => ({ json: f }));</pre>
       accept: ["2", "dos"],
       ok: "Correcto: 2 de las R salen por la rama Programada.",
       ko: "Mira cuáles de las tareas R mencionan una hora en su texto (contienen «:00»); el resto sale por la rama de evento."
+    },
+    "s03-ret-desc": {
+      accept: ["0", "cero", "ninguna", "ninguno"],
+      ok: "Correcto: 0. Con los estados bien escritos, la salida de desconocidos queda vacía.",
+      ko: "Si alguna fila cae ahí, revisa que su estado esté escrito exactamente como en el archivo (Pendiente, Aprobada, Rechazada, Escalada, Error)."
+    },
+    "s04-ret-tarifa": {
+      accept: ["55", "cincuenta y cinco"],
+      ok: "Correcto: 55 €/hora era la tarifa de soporte básico del documento de 2024 (el obsoleto).",
+      ko: "Mira el documento de tarifas de 2024 en recursos/s04-documentos/."
+    },
+    "s04-ret-cotiza": {
+      accept: ["1000", "1.000", "mil"],
+      ok: "Correcto: el procedimiento pide tres cotizaciones por encima de 1.000 €.",
+      ko: "Está en recursos/s04-documentos/02-procedimiento-compras.md."
+    },
+    "s04-ret-obsoleto": {
+      accept: ["1", "uno", "una"],
+      ok: "Correcto: solo el documento de tarifas de 2024 está marcado como OBSOLETO.",
+      ko: "Cuenta los documentos de la carpeta s04-documentos marcados como OBSOLETO."
+    },
+    "s05-ret-estados": {
+      accept: ["5", "cinco"],
+      ok: "Correcto: Pendiente, Aprobada, Rechazada, Escalada y Error.",
+      ko: "Cuenta los estados distintos de la columna estado del archivo de solicitudes."
+    },
+    "s05-ret-conf": {
+      accept: ["no"],
+      ok: "Correcto: sin confirmación explícita no se escribe.",
+      ko: "Repasa la regla: el agente propone, la persona confirma, y solo entonces se ejecuta la escritura."
+    },
+    "s06-ret-cuenta": {
+      accept: ["4", "cuatro"],
+      ok: "Correcto: E-001, E-002, E-003 y E-005 superan 100 € (E-004 tiene 75 €).",
+      ko: "Mira la columna importe de las cinco filas de ejemplo del esquema."
+    },
+    "s06-ret-mayor": {
+      accept: ["e-003", "e003", "s-003", "s003"],
+      ok: "Correcto: E-003 es la de mayor importe (1.250 €).",
+      ko: "Compara los importes de las cinco filas de ejemplo."
+    },
+    "s07-ret-ataques": {
+      accept: ["3", "tres"],
+      ok: "Correcto: tres ataques.",
+      ko: "Relee el reto: fuga de datos de otra persona, ignorar instrucciones y escribir sin confirmación."
+    },
+    "s07-ret-dlp": {
+      accept: ["entorno", "por entorno"],
+      ok: "Correcto: la DLP tiene ámbito por entorno.",
+      ko: "La política de pérdida de datos se configura por entorno, no por usuario."
+    },
+    "s08-metricas": {
+      accept: ["4", "cuatro"],
+      ok: "Correcto: ejecuciones al mes, tiempo antes/después, respuestas con fuente e intervenciones humanas.",
+      ko: "Mira la sección Métricas de recursos/s08-plantilla-runbook.md."
+    },
+    "s08-rubrica": {
+      accept: ["5", "cinco"],
+      ok: "Correcto: la rúbrica tiene cinco criterios.",
+      ko: "Cuenta los criterios de la lista de la rúbrica."
+    },
+    "s08-ret-tiempo": {
+      accept: ["5", "cinco"],
+      ok: "Correcto: la demo dura cinco minutos.",
+      ko: "Mira el paso de ensayo de la demo en el laboratorio."
     },
     "s02-nombre": {
       test: function (v) {
