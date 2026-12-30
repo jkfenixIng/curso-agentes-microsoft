@@ -9,17 +9,23 @@ son archivos para entregar al estudiante cuando no tenga datos propios.
 | `s02-adjunto-ejemplo.txt` | Sesión 02 · laboratorio | Correo de prueba con un adjunto real que guardar |
 | `s03-solicitudes-ejemplo.csv` | Sesión 03 · laboratorio y reto, sesión 05 · laboratorio | Nueve solicitudes con estados distintos (la novena, S-009, en estado Escalada). En la ruta C hace falta en local; en n8n Cloud las filas van en el código |
 | `s04-documentos/` y `s04-documentos.zip` | Sesión 04 · laboratorio | Seis documentos de ejemplo para el agente; uno está obsoleto a propósito. El zip los entrega de una sola vez |
-| `s06-esquema.sql` | Sesión 06 · laboratorio | Esquema SQLite: solicitudes, bitácora y cola de bandeja |
+| `s06-datos.xlsx` | Sesión 06 · laboratorio y reto | Veinte solicitudes de compra ficticias en la hoja `Solicitudes` (ID, Fecha, Solicitante, Área, Concepto, Importe, Estado) y el significado de cada columna en la hoja `Diccionario` |
+| `s06-plantilla.docx` | Sesión 06 · laboratorio y reto | Plantilla del informe con estilos propios (título, encabezados, encabezado y pie, tabla `TablaInforme`) y marcadores `{{TITULO}}`, `{{SUBTITULO}}`, `{{RESUMEN}}`, `{{TABLA_ESTADO}}`, `{{TABLA_DESTACADAS}}` y `{{CONCLUSIONES}}` que el agente rellena |
+| `s06-skill.zip` y `s06-skill/SKILL.md` | Sesión 06 · laboratorio y reto | Skill `informe-solicitudes`: las reglas para leer el Excel y rellenar la plantilla. No trae datos ni cifras: por eso sirve para cualquier Excel con esas columnas |
+| `s06-esquema.sql` | Sesiones 03 y 05 · ruta C | Esquema SQLite: solicitudes, bitácora y cola de bandeja (ya no es el ejercicio de la sesión 06) |
 | `s07-checklist-12-controles.md` | Sesión 07 · laboratorio | Lista de doce controles para marcar estado y notas |
 | `s08-plantilla-runbook.md` | Sesión 08 · laboratorio | Plantilla del runbook de una página |
 
 ## Cómo usarlos
 
 - **SharePoint / Excel** (rutas A y B): abre el CSV, guarda como `.xlsx` o importa la lista. La primera fila es la cabecera.
-- **SQLite** (ruta C): `python -c "import sqlite3,pathlib;c=sqlite3.connect('datos.db');c.executescript(pathlib.Path('recursos/s06-esquema.sql').read_text(encoding='utf-8'));c.commit()"` (no hace falta instalar el CLI de sqlite3)
+- **SQLite** (ruta C, sesiones 03 y 05): `python -c "import sqlite3,pathlib;c=sqlite3.connect('datos.db');c.executescript(pathlib.Path('recursos/s06-esquema.sql').read_text(encoding='utf-8'));c.commit()"` (no hace falta instalar el CLI de sqlite3)
+- **Sesión 06 (Excel → Word con una skill)**: descarga los tres archivos en la misma carpeta, descomprime `s06-skill.zip` (deja la carpeta `informe-solicitudes/` con su `SKILL.md`) y pide al agente que aplique esa skill al Excel usando la plantilla. El resultado es `informe-solicitudes-<fecha>.docx` en esa misma carpeta. La plantilla funciona en cualquier Word; el Excel en cualquier hoja de cálculo.
 - **n8n** (ruta C): «Email Trigger (IMAP)» o «Local File Trigger» para disparar; «IF» para la condición; «Read/Write Files from Disk» para copiar el adjunto; «Edit Fields (Set)» o «Code» para armar nombres; «SQLite» para estado y cola; el aviso por SMTP, Slack, Telegram o archivo.
 - Los datos son ficticios. No uses información real ni credenciales personales en los laboratorios.
 
+
+Los datos de la sesión 06 son ficticios y no contienen nada real: veinte solicitudes de compra de tres áreas (Tecnología, Operaciones y Financiera) con estado Aprobada, Pendiente o Rechazada. El agente no los conoce de antemano: los lee del Excel al ejecutar la skill.
 
 El esquema `s06-esquema.sql` usa `INSERT OR IGNORE` (se puede aplicar dos veces sin error) y trae cinco filas de ejemplo con ids `E-001` a `E-005` para que no choquen con los ids `S-001`… del CSV (`s03-solicitudes-ejemplo.csv`) al importarlo en la misma base.
 

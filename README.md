@@ -28,7 +28,11 @@ recursos/
   s03-solicitudes-ejemplo.csv   9 solicitudes con estados distintos (incluye una Escalada)
   s04-documentos/          seis documentos (uno marcado como obsoleto)
   s04-documentos.zip       los seis en un zip
-  s06-esquema.sql          esquema SQLite (solicitudes, bitacora, bandeja)
+  s06-datos.xlsx           veinte solicitudes ficticias (hoja Solicitudes + hoja Diccionario)
+  s06-plantilla.docx       plantilla del informe con estilos y marcadores {{…}}
+  s06-skill.zip            skill informe-solicitudes (reglas, sin datos)
+  s06-skill/SKILL.md       el mismo texto de la skill, sin comprimir
+  s06-esquema.sql          esquema SQLite (solicitudes, bitacora, bandeja) para las sesiones 03 y 05
   s07-checklist-12-controles.md
   s08-plantilla-runbook.md
 ```

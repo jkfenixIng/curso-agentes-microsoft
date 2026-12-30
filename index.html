@@ -844,10 +844,10 @@
       <div class="route-panel" role="tabpanel" id="rp-a" aria-labelledby="rt-a" tabindex="0">
         <div class="route-facts">
           <div class="route-fact"><b>Tienes</b><span>Power Automate Premium y Copilot Studio (que provisiona Dataverse). Power Apps va aparte: si no lo tienes, se usa una vista de la lista.</span></div>
-          <div class="route-fact"><b>Te falta</b><span>Nada para las sesiones 1–5; para la 6, Power Apps (opcional) o una vista de SharePoint.</span></div>
+          <div class="route-fact"><b>Te falta</b><span>Nada para las sesiones 1–6: el laboratorio de la 6 se hace en Word con la plantilla y la skill.</span></div>
           <div class="route-fact"><b>El agente</b><span>Copilot Studio, publicado en Teams.</span></div>
           <div class="route-fact"><b>La automatización</b><span>Power Automate Premium con conectores premium y aprobaciones.</span></div>
-          <div class="route-fact"><b>Los datos</b><span>SharePoint y Dataverse; Power Apps para la pantalla de revisión.</span></div>
+          <div class="route-fact"><b>Los datos</b><span>SharePoint y Dataverse; en la sesión 6, un Excel y una plantilla de Word.</span></div>
           <div class="route-fact"><b>Costo</b><span>Dos pruebas de 30 días (Power Automate Premium y Copilot Studio) o las licencias. Copilot Studio consume Copilot Credits por uso: pon un límite de gasto.</span></div>
         </div>
         <ol class="subs">
@@ -856,7 +856,7 @@
           <li><span class="sn">SESIÓN 03</span><span>Aprobaciones con el conector Approvals y recuperación con <b>scope</b> + ejecución posterior.</span></li>
           <li><span class="sn">SESIÓN 04</span><span>El agente se crea en Copilot Studio y se publica en Teams.</span></li>
           <li><span class="sn">SESIÓN 05</span><span>Copilot Studio llama flujos de Power Automate como acciones del agente.</span></li>
-          <li><span class="sn">SESIÓN 06</span><span>Dataverse como almacén principal y Power Apps para la bandeja de revisión.</span></li>
+          <li><span class="sn">SESIÓN 06</span><span>Un Excel de datos ficticios se convierte en un informe Word con la plantilla y la skill; las reglas las aplica Copilot en Word o tu agente de Copilot Studio.</span></li>
           <li><span class="sn">SESIÓN 07</span><span>DLP, entornos, soluciones administradas y auditoría sin restricciones.</span></li>
           <li><span class="sn">SESIÓN 08</span><span>Capstone sin limitaciones de plataforma.</span></li>
         </ol>
@@ -866,7 +866,7 @@
             <li>Activa las pruebas de 30 días de Power Automate Premium y de Copilot Studio.</li>
             <li>Comprueba que puedes entrar a make.powerautomate.com y a copilotstudio.microsoft.com.</li>
             <li>Crea un sitio de SharePoint de pruebas con una lista vacía llamada «Solicitudes».</li>
-            <li>Comprueba que abres <code>make.powerapps.com</code> y que puedes crear una tabla en Dataverse (lo aporta Copilot Studio). Si tu licencia no incluye Power Apps, usa una vista de la lista de SharePoint para la pantalla de la sesión 6.</li>
+            <li>Comprueba que abres <code>make.powerapps.com</code> y que puedes crear una tabla en Dataverse (lo aporta Copilot Studio). Si tu licencia no incluye Power Apps, usa una vista de la lista de SharePoint como pantalla de revisión. Y comprueba que abres y guardas un <code>.docx</code> en Word: la sesión 6 usa plantilla de Word.</li>
           </ul>
         </div>
       </div>
@@ -887,7 +887,7 @@
           <li><span class="sn">SESIÓN 03</span><span>La aprobación se sustituye por una columna <b>Estado</b> en SharePoint y un aviso con el enlace al elemento para cambiarlo a mano. El flujo se dispara cuando se crea o se modifica el elemento; el manejo de errores es idéntico.</span></li>
           <li><span class="sn">SESIÓN 04</span><span>El agente vive en tu harness: instrucciones, herramientas y fuentes locales o vía Graph. No hay publicación en Teams de Copilot Studio; a cambio se gana control total.</span></li>
           <li><span class="sn">SESIÓN 05</span><span><b>Patrón de bandeja:</b> el harness escribe una fila en SharePoint, el flujo «cuando se crea un elemento» se dispara, escribe el resultado en otra columna y el harness lo lee. Sin disparador HTTP, sin licencia premium.</span></li>
-          <li><span class="sn">SESIÓN 06</span><span>Todo en listas de SharePoint; Dataverse se estudia como concepto y se compara con criterio.</span></li>
+          <li><span class="sn">SESIÓN 06</span><span>Excel, plantilla Word y skill: tu harness lee el Excel, aplica las reglas y rellena la plantilla; MCP se estudia como la vía a los datos que no están en un archivo.</span></li>
           <li><span class="sn">SESIÓN 07</span><span>Lo que el plan permite —entornos, permisos, auditoría— más el red team del agente en el harness: inyección de prompt y fugas entre sesiones.</span></li>
           <li><span class="sn">SESIÓN 08</span><span>Capstone igual, con un runbook escrito para una solución que vive en dos mundos.</span></li>
         </ol>
@@ -896,7 +896,7 @@
           <ul class="setup-list">
             <li>Instala y abre tu harness (Gentle Shell, OpenCode, Claude Code o Cursor). Crea una carpeta de trabajo con un <code>instrucciones.md</code>, arráncalo apuntando a esa carpeta y pídele que resuma un archivo: es la prueba de que lee y ejecuta. Anota el comando de arranque.</li>
             <li>Si vas a usar Graph, pide lo mínimo: registra la app en Entra ID (Registros de aplicaciones → Nuevo registro) y usa el permiso de aplicación <code>Sites.Selected</code> concedido solo al sitio de pruebas (lo concede un administrador de SharePoint en el sitio: Permisos → Acceso de la aplicación). Si no te lo conceden, usa permisos <b>delegados</b> con un inicio de sesión interactivo (device code) del usuario del laboratorio. Para correo, prefiere delegado o restringe <code>Mail.Send</code> con una política de acceso de aplicación a un solo buzón. Guarda el secreto en el gestor de credenciales del sistema o en variables de entorno —nunca en el código ni en <code>instrucciones.md</code>— y anótalo para rotarlo.</li>
-            <li>Crea el sitio y la lista de SharePoint de pruebas con estas columnas: identificador, solicitante, descripción, importe, estado (lista cerrada: Pendiente, Aprobada, Rechazada, Escalada, Error), fechas, responsable, comentario y origen. El esquema exacto está en <code>recursos/s06-esquema.sql</code>.</li>
+            <li>Crea el sitio y la lista de SharePoint de pruebas con estas columnas: identificador, solicitante, descripción, importe, estado (lista cerrada: Pendiente, Aprobada, Rechazada, Escalada, Error), fechas, responsable, comentario y origen. El esquema de referencia (y su equivalente SQLite para las sesiones 3 y 5) está en <code>recursos/s06-esquema.sql</code>.</li>
             <li>Deja un flujo de prueba con el disparador «cuando se crea un elemento» funcionando.</li>
           </ul>
           <p class="setup-note">Si faltó algo, los primeros 15 minutos de la sesión 2 están reservados para terminarlo: está previsto en el laboratorio.</p>
@@ -910,7 +910,7 @@
           <div class="route-fact"><b>Te falta</b><span>Tenant, licencias y productos Microsoft. No se pide ninguno.</span></div>
           <div class="route-fact"><b>El agente</b><span>Un harness gratuito: Gentle Shell, OpenCode, Claude Code o Cursor, con herramientas por MCP.</span></div>
           <div class="route-fact"><b>La automatización</b><span>n8n (gratuito, en Docker) o scripts de Python con cron o GitHub Actions.</span></div>
-          <div class="route-fact"><b>Los datos</b><span>SQLite (viene con Python) o Postgres en Docker.</span></div>
+          <div class="route-fact"><b>Los datos</b><span>SQLite (viene con Python) o Postgres en Docker; en la sesión 6, un Excel y una plantilla de Word.</span></div>
           <div class="route-fact"><b>El canal</b><span>Correo SMTP, Slack, Telegram o una línea en un archivo.</span></div>
           <div class="route-fact"><b>Costo</b><span>Cero de licencias. Solo el consumo del modelo que uses y tu computador.</span></div>
         </div>
@@ -920,7 +920,7 @@
           <li><span class="sn">SESIÓN 03</span><span>Decisiones, aprobación y errores en n8n: nodos IF / Switch, tabla de estado con enlaces de decisión y rama de error.</span></li>
           <li><span class="sn">SESIÓN 04</span><span>El agente se construye en el harness: instrucciones, carpeta de documentos como fuente y herramienta de búsqueda o lectura.</span></li>
           <li><span class="sn">SESIÓN 05</span><span>El harness llama a n8n por webhook o a un script y lee la respuesta. Sin webhook: bandeja en SQLite (escribe la petición, el flujo la procesa, escribe la respuesta, el harness la lee).</span></li>
-          <li><span class="sn">SESIÓN 06</span><span>Estado en SQLite: tabla de solicitudes con estado y tabla de bitácora. Sin Dataverse ni SharePoint.</span></li>
+          <li><span class="sn">SESIÓN 06</span><span>Del Excel al informe: el harness (o un script de Python) lee un Excel ficticio, aplica una skill y rellena una plantilla de Word. MCP como puerta a los datos que no están en un archivo.</span></li>
           <li><span class="sn">SESIÓN 07</span><span>Gobernanza en abierto: secretos en variables de entorno, permisos de archivo, límite de gasto del modelo y control de qué herramientas se exponen al harness.</span></li>
           <li><span class="sn">SESIÓN 08</span><span>Mismo capstone, misma rúbrica, otro andamiaje.</span></li>
         </ol>
@@ -928,12 +928,12 @@
           <p class="setup-time"><b>Puesta a punto</b> · 1 a 2 horas, antes de la sesión 1 (todo gratuito)</p>
           <ul class="setup-list">
             <li><b>Elige cómo usar n8n:</b> <b>n8n Cloud</b> (cuenta en n8n.io: no instalas nada y los flujos quedan en la nube) o <b>en tu equipo</b> (Node 20+ con <code>npx n8n</code>, o Docker). En Cloud los nodos de archivos locales («Local File Trigger», «Read/Write Files from Disk») no existen: los datos se cargan en un nodo «Code» o «Set». Los laboratorios de las sesiones 1 a 3 están escritos para funcionar en Cloud.</li>
-            <li><b>Si es en tu equipo:</b> instala Node 20+ (nodejs.org) —o Docker— y Python 3 (python.org); comprueba <code>node -v</code>, <code>python --version</code>.</li>
+            <li><b>Si es en tu equipo:</b> instala Node 20+ (nodejs.org) —o Docker— y Python 3 (python.org); comprueba <code>node -v</code>, <code>python --version</code>. Para la sesión 6, si trabajas por script: <code>pip install openpyxl python-docx</code>.</li>
             <li>Si es en tu equipo: en una carpeta de trabajo (por ejemplo <code>curso/</code>) ejecuta <code>npx n8n</code> y abre http://localhost:5678. Con Docker y datos persistentes: <code>docker run -d --name n8n -p 5678:5678 -v "${PWD}:/work" -v n8n_data:/home/node/.n8n -e N8N_ENCRYPTION_KEY=una-frase-larga n8nio/n8n</code> (con esa opción, en los nodos usa rutas <code>/work/…</code>).</li>
             <li>Instala un harness gratuito (Gentle Shell, OpenCode o Cursor), pídele que resuma un archivo y anota el comando de arranque.</li>
             <li>Elige tu canal de avisos: correo SMTP (Gmail con contraseña de aplicación), Slack, Telegram o archivo.</li>
           </ul>
-          <p class="setup-note">Nota: la base SQLite y el montaje de Docker solo hacen falta en la sesión 6; las sesiones 2 y 6 tienen versión con archivos locales (n8n en tu equipo). Los primeros 25 minutos de la sesión 2 son la verificación de entorno de esta ruta.</p>
+          <p class="setup-note">Nota: la base SQLite solo hace falta en las sesiones 3 y 5, y Docker solo si usas n8n en tu equipo; las sesiones 2 y 6 funcionan con archivos locales. Los primeros 25 minutos de la sesión 2 son la verificación de entorno de esta ruta.</p>
         </div>
       </div>
 
@@ -1092,7 +1092,7 @@
         </div>
         <div class="req">
           <h4>Datos de prueba <span class="pill" data-need="data">Obligatorio</span></h4>
-          <p>Rutas A y B: un sitio de SharePoint con diez o veinte documentos reales no sensibles (o los seis de recursos/s04-documentos/) y una lista con datos ficticios. Ruta C: una carpeta local con esos documentos y una base SQLite con datos ficticios. Nunca datos productivos ni credenciales personales.</p>
+          <p>Rutas A y B: un sitio de SharePoint con diez o veinte documentos reales no sensibles (o los seis de recursos/s04-documentos/) y una lista con datos ficticios. Ruta C: una carpeta local con esos documentos y una base SQLite con datos ficticios. El Excel, la plantilla Word y la skill de la sesión 6 se descargan de la propia sesión. Nunca datos productivos ni credenciales personales.</p>
         </div>
         <div class="req">
           <h4>Harness de agentes <span class="pill" data-need="harness">Opcional</span></h4>
@@ -2483,17 +2483,17 @@ return filas.map(f => ({ json: f }));</pre>
         </article>
 
         <!-- S6 -->
-        <article class="sesion" id="s6" data-track="data" data-title-c="Datos y estado: dónde vive la verdad (SQLite)">
+        <article class="sesion" id="s6" data-track="data" data-title-c="Del dato al documento: Excel → Word con una skill">
           <h3 class="sesion-head">
             <button class="sesion-toggle" aria-expanded="false" aria-controls="s6-body" id="s6-btn">
               <span class="num">06</span>
-              <span class="titulo">Datos y estado: SharePoint, Dataverse y Power Apps</span>
+              <span class="titulo">Del dato al documento: Excel → Word con una skill</span>
               <span class="chip t-data">Datos</span>
               <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
             </button>
           </h3>
           <div class="sesion-body" id="s6-body" role="region" aria-labelledby="s6-btn" hidden>
-            <p class="objetivo"><b>Objetivo.</b> Que elijas con criterio dónde vive la información de tu solución —SharePoint, Dataverse o una base de datos— y que puedas darle a una persona una pantalla mínima para revisar y corregir.</p>
+            <p class="objetivo"><b>Objetivo.</b> Que conviertas un Excel de datos ficticios en un informe Word con estilo, usando una plantilla y una skill dadas, y que entiendas por qué el agente no necesita saber de datos: necesita reglas. Se cierra con una introducción a MCP y a los plugins.</p>
             <div class="tabs" role="tablist" aria-label="Detalle de la sesión 6">
               <button class="tab" role="tab" id="s6-t1" aria-controls="s6-p1" aria-selected="true">Concepto</button>
               <button class="tab" role="tab" id="s6-t2" aria-controls="s6-p2" aria-selected="false" tabindex="-1">Laboratorio</button>
@@ -2502,195 +2502,201 @@ return filas.map(f => ({ json: f }));</pre>
             </div>
 
             <div class="tabpanel" role="tabpanel" id="s6-p1" aria-labelledby="s6-t1" tabindex="0">
-              <div class="route-note" data-route="a"><b>Ruta A.</b> Tabla en Dataverse con seguridad por fila, más una pantalla en Power Apps para revisar y corregir.</div>
-              <div class="route-note" data-route="b"><b>Ruta B.</b> Lista de SharePoint con columnas tipadas y una vista ordenada por estado como pantalla mínima. Power Apps se estudia como concepto.</div>
-              <div class="route-note" data-route="c"><b>Ruta C.</b> SQLite (o Postgres en Docker): tabla de solicitudes y tabla de bitácora; la vista de estado es una consulta SQL o un CSV exportado.</div>
+              <div class="route-note" data-route="a"><b>Ruta A.</b> El agente es Copilot en Word o tu agente de Copilot Studio; la plantilla <code>.docx</code> y la skill se le dan igual, y el Excel puede vivir en SharePoint o en OneDrive.</div>
+              <div class="route-note" data-route="b"><b>Ruta B.</b> Tu harness con acceso a la carpeta de trabajo: descarga los tres archivos, lee el Excel y rellena la plantilla.</div>
+              <div class="route-note" data-route="c"><b>Ruta C.</b> Harness abierto o un script de Python con <code>openpyxl</code> y <code>python-docx</code>: lee el Excel, aplica la skill y escribe el <code>.docx</code>.</div>
 
-              <h4>Documento no es lo mismo que registro</h4>
-              <p>Un documento es texto libre: un PDF, un contrato, un acta. Un registro es una fila con columnas y tipos: estado, fecha, responsable, importe. Las dos cosas viven en lugares distintos. Un agente que «busca en documentos» no equivale a un agente que «consulta una tabla»: la tabla tiene respuestas exactas; los documentos tienen contexto.</p>
+              <h4>Guardar el dato no es usarlo</h4>
+              <p>Un Excel es la forma más común en que llegan los datos: una hoja con cabecera y filas. Mientras nadie lo lee es un archivo. <b>Usar el dato</b> es hacerle preguntas concretas: cuántos hay, cuánto suman, cuáles son los mayores, cuántos superan un umbral, cómo se reparten por estado o por área. El informe es la respuesta a esas preguntas, no una copia de la hoja.</p>
+              <p>Por eso la sesión no insiste en la herramienta de datos sino en el uso: <b>el mismo Excel admite tantas lecturas como preguntas hagas</b>. Y un número sin período, sin unidad o sin fuente no se usa: se desconfía.</p>
 
-              <h4>SharePoint: cuándo es suficiente</h4>
-              <p>Una <b>lista</b> de SharePoint es una tabla. Viene con permisos heredados del sitio, historial de versiones y un formulario gratuito. Es suficiente para casi todo lo que un equipo pequeño necesita, y sobre todo empieza a funcionar en veinte minutos. Sus límites son conocidos: no está pensada para millones de filas, la lógica de seguridad es por ítem y las vistas se vuelven lentas con mucho volumen.</p>
+              <h4>La skill: el procedimiento empaquetado</h4>
+              <p>Una <b>skill</b> es una carpeta con un archivo <code>SKILL.md</code>: un nombre, una línea que dice cuándo se usa y, debajo, los pasos, las reglas y la verificación. El agente la carga cuando la tarea encaja con esa descripción, y la ejecuta con el mismo orden y las mismas reglas cada vez.</p>
+              <p>La diferencia con un prompt pegado en la conversación: el prompt se pierde al cerrar la pestaña; la skill se versiona, se comparte y se invoca siempre igual. Y una skill no es un conector: no da acceso a nada nuevo, solo dice <i>cómo</i> hacer bien algo.</p>
 
-              <h4>Dataverse: cuándo vale la pena</h4>
-              <p>Dataverse es la base de datos de Power Platform. Aporta tipos de datos formales, relaciones entre tablas, creación y modificación auditada, y sobre todo <b>seguridad por fila</b>: quién puede ver qué registro. Se justifica cuando el dato es el producto (no puede quedar mal), cuando la auditoría importa o cuando hay que segmentar lo que ve cada persona. Viene con planes premium y tiene costo.</p>
-
-              <h4>La memoria del agente no es la verdad</h4>
-              <p>El historial de una conversación sirve para no repetir preguntas, no para decidir qué pasó. Si el agente creó una solicitud o aprobó algo, eso queda en una tabla con: identificador, quién lo pidió, cuándo, qué se respondió y qué ocurrió. Esa tabla es la que permite contestar «¿qué pasó con la solicitud 42?» desde cualquier sistema y cualquier día.</p>
+              <h4>El agente es agnóstico al contenido</h4>
+              <p>Este es el punto del ejercicio. La skill <code>informe-solicitudes</code> <b>no trae datos ni cifras</b>: trae reglas. Dice qué columnas espera, cómo suma, cómo formatea, qué estilo de tabla usa y cómo verifica. Los datos los encuentra al ejecutar: los lee del Excel que le den.</p>
+              <p>Por eso <b>el mismo <code>SKILL.md</code> sirve para el Excel de práctica y para la hoja real de la empresa</b>. Cambia el Excel, no cambia la skill; y si cambia la regla (un umbral, el formato, una columna nueva), se cambia la skill una vez y aplica a todos los datos. Que el agente no conozca de antemano el contenido es una ventaja: <b>puede ubicar cualquier dato en la regla que le toca sin saber de qué va</b>. Un agente que solo entiende de estos datos sirve solo para estos datos.</p>
 
               <figure class="diagram">
-                <svg viewBox="0 0 700 200" role="img" aria-label="Dos tablas: Solicitudes con columnas id y estado, y Bitácora con una fila por cada acción.">
-                  <rect class="dg-box dg-blue" x="26" y="22" width="286" height="154" rx="12"/>
-                  <text class="dg-t" x="44" y="48">Solicitudes</text>
-                  <path class="dg-l" d="M26 60h286M158 60v116M26 88h286M26 116h286M26 144h286"/>
-                  <text class="dg-s" x="44" y="80">id</text>
-                  <text class="dg-s" x="176" y="80">estado</text>
-                  <text class="dg-s" x="44" y="108">S-042</text>
-                  <text class="dg-s" x="176" y="108">Aprobada</text>
-                  <text class="dg-s" x="44" y="136">S-043</text>
-                  <text class="dg-s" x="176" y="136">Pendiente</text>
-                  <text class="dg-s" x="44" y="164">S-044</text>
-                  <text class="dg-s" x="176" y="164">Error</text>
-                  <path class="dg-l" d="M312 100h42" marker-end="url(#dg-arrow)"/>
-                  <text class="dg-note" x="333" y="92" text-anchor="middle">1 fila</text>
-                  <text class="dg-note" x="333" y="118" text-anchor="middle">por acción</text>
-                  <rect class="dg-box dg-violet" x="356" y="22" width="318" height="154" rx="12"/>
-                  <text class="dg-t" x="374" y="48">Bitácora</text>
-                  <path class="dg-l" d="M356 60h318M482 60v116M356 88h318M356 116h318M356 144h318"/>
-                  <text class="dg-s" x="374" y="80">acción</text>
-                  <text class="dg-s" x="500" y="80">quién y cuándo</text>
-                  <text class="dg-s" x="374" y="108">Crear solicitud</text>
-                  <text class="dg-s" x="500" y="108">ana · 12/03 09:14</text>
-                  <text class="dg-s" x="374" y="136">Aprobar</text>
-                  <text class="dg-s" x="500" y="136">luis · 12/03 11:02</text>
-                  <text class="dg-s" x="374" y="164">Reintento</text>
-                  <text class="dg-s" x="500" y="164">sistema · 13/03 02:00</text>
+                <svg viewBox="0 0 700 150" role="img" aria-label="De un Excel con datos a una skill con reglas, de ahí a una plantilla Word con estilos y al informe .docx.">
+                  <rect class="dg-box dg-blue" x="10" y="30" width="140" height="80" rx="12"/>
+                  <text class="dg-t" x="80" y="62" text-anchor="middle">Excel</text>
+                  <text class="dg-s" x="80" y="84" text-anchor="middle">filas y columnas</text>
+                  <path class="dg-l" d="M150 70h26" marker-end="url(#dg-arrow)"/>
+                  <rect class="dg-box dg-violet" x="184" y="30" width="170" height="80" rx="12"/>
+                  <text class="dg-t" x="269" y="62" text-anchor="middle">Skill</text>
+                  <text class="dg-s" x="269" y="84" text-anchor="middle">reglas · sin datos</text>
+                  <path class="dg-l" d="M354 70h26" marker-end="url(#dg-arrow)"/>
+                  <rect class="dg-box dg-teal" x="388" y="30" width="160" height="80" rx="12"/>
+                  <text class="dg-t" x="468" y="62" text-anchor="middle">Plantilla</text>
+                  <text class="dg-s" x="468" y="84" text-anchor="middle">estilo y marcadores</text>
+                  <path class="dg-l" d="M548 70h26" marker-end="url(#dg-arrow)"/>
+                  <rect class="dg-box dg-blue" x="582" y="30" width="108" height="80" rx="12"/>
+                  <text class="dg-t" x="636" y="62" text-anchor="middle">Informe</text>
+                  <text class="dg-s" x="636" y="84" text-anchor="middle">.docx</text>
                 </svg>
-                <figcaption>Figura · El estado vive en la tabla; cada acción deja una fila en la bitácora.</figcaption>
+                <figcaption>Figura · El agente no aporta datos: aporta el procedimiento. Los datos vienen del Excel; el estilo, de la plantilla.</figcaption>
               </figure>
 
-              <h4>Diseñar una tabla que aguante</h4>
+              <h4>La plantilla es el contrato visual</h4>
+              <p>El estilo —títulos, encabezado, pie, márgenes, tabla— vive en el archivo <code>.docx</code>, no en la conversación. La plantilla trae marcadores entre dobles llaves (<code>{{TITULO}}</code>, <code>{{TABLA_ESTADO}}</code>…) y un estilo de tabla propio, <code>TablaInforme</code>. El agente sustituye marcadores; no rediseña.</p>
+              <p>Si el agente rediseña, cada ejecución sale distinta y ninguna se puede firmar. Si el diseño está en la plantilla, lo cambia la persona en Word y la skill no se entera.</p>
+
+              <h4>Dónde vive la verdad</h4>
+              <p>El Excel es la fuente; el Word es un derivado que envejece. Si el Excel cambia, el informe se regenera: se vuelve a ejecutar la skill. Nadie corrige el informe a mano «para que cuadre»: eso rompe lo que lo hacía confiable. Y el informe dice de dónde viene: fuente, período y fecha. Sin eso es una opinión con tablas.</p>
+
+              <h4>Introducción a MCP y a los plugins</h4>
+              <p>Un agente solo puede tocar lo que su harness le deja: leer archivos, ejecutar código, llamar servicios. Cuando el dato deja de estar en un archivo local hace falta otra cosa: <b>MCP (Model Context Protocol)</b>, un estándar abierto con el que un harness habla con herramientas y datos externos sin escribir un conector cada vez. Un servidor MCP expone herramientas (tools), recursos y prompts, y el agente las descubre al conectarse: una base de datos, Drive o SharePoint, un repositorio, un CRM.</p>
+              <p>Tres piezas que se confunden siempre:</p>
               <ul>
-                <li><b>Identificador único</b> por registro, y que no sea una fecha ni un nombre.</li>
-                <li><b>Estado como lista cerrada</b> (Pendiente, Aprobada, Rechazada, Escalada, Error), nunca texto libre.</li>
-                <li><b>Fechas reales,</b> no cadenas de texto: si es fecha, se filtra como fecha.</li>
-                <li><b>Trazabilidad:</b> quién cambió el estado y cuándo.</li>
-                <li><b>Sin datos sensibles</b> en columnas que todo el mundo puede ver.</li>
+                <li><b>Skill</b> — conocimiento: <i>cómo</i> hacer bien algo (pasos, reglas, formato). No da acceso a nada nuevo.</li>
+                <li><b>MCP</b> — acceso: conecta al agente con sistemas y datos que antes no alcanzaba.</li>
+                <li><b>Plugin (de Claude)</b> — paquete que agrupa varias piezas (skills, comandos, servidores MCP y hooks) para instalar de una vez.</li>
               </ul>
-
-              <h4>Power Apps: cuando el chat no alcanza</h4>
-              <p>Un formulario y una bandeja se usan cuando hace falta revisar veinte filas, corregir un registro o aprobar en bloque. La conversación es excelente para pedir una cosa; la lista ordenada es excelente para revisar muchas. La solución completa suele tener las dos: chat para pedir, pantalla para gestionar.</p>
-
-              <h4>Costo y licencia</h4>
-              <p>La decisión de dónde guardar no es solo técnica. Dataverse y Power Apps traen costo asociado; SharePoint viene incluido en Microsoft 365. La buena práctica es empezar con lista de SharePoint, y migrar a Dataverse cuando aparezca una de las razones anteriores, no antes.</p>
+              <p>En el laboratorio la skill pone las reglas y la plantilla el formato; el acceso a los datos es la carpeta de trabajo. Conectar un MCP a datos reales es dar una llave: hay que saber qué expone, a quién y con qué permiso. Por eso el laboratorio usa datos ficticios.</p>
             </div>
 
             <div class="tabpanel" role="tabpanel" id="s6-p2" aria-labelledby="s6-t2" tabindex="0" hidden>
-              <p><b>Laboratorio (45 minutos).</b> El resultado esperado es el modelo de datos de tu solución, creado y funcionando con las acciones de la sesión 5.</p>
-              <div class="recurso"><div class="recurso-txt"><b>Recurso</b> <code>recursos/s06-esquema.sql</code> <span>esquema listo de <code>solicitudes</code>, <code>bitacora</code> y <code>bandeja</code>, con cinco filas de ejemplo. En la ruta C se aplica con Python o con sqlite3; en A y B sirve como referencia de columnas.</span></div><a class="recurso-btn" href="recursos/s06-esquema.sql" download>Descargar<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg></a></div>
-                            <ol class="steps" data-route="a">
-                <li><b>Modela</b> la tabla de solicitudes con las columnas de <code>recursos/s06-esquema.sql</code>: Identificador (texto, clave), Solicitante, Descripción, Importe, Estado (lista cerrada), fechas, Responsable, Comentario, Origen y NotificadoEn (fecha). En Dataverse los nombres no llevan acentos ni espacios.</li>
-                <li><b>Crea la tabla</b> en Dataverse.</li>
-                <li><b>Conecta</b> los flujos de la sesión 5 a esa tabla (en la ruta A cambia las acciones de lista de SharePoint por acciones de Dataverse).</li>
-                <li><b>Bitácora:</b> registra cada acción con quién, cuándo y resultado.</li>
-                <li><b>Pantalla mínima</b> en Power Apps (make.powerapps.com → Crear → Aplicación en blanco → conector Dataverse) para listar y corregir.</li>
-                <li><b>Prueba:</b> crea un registro desde la conversación, cambia el estado y comprueba que la pantalla lo refleja.</li>
+              <p><b>Laboratorio (45 minutos).</b> El resultado esperado es un informe <code>.docx</code> con estilo, escrito por el agente a partir de un Excel de datos ficticios, aplicando la skill y la plantilla que te damos.</p>
+              <div class="recurso"><div class="recurso-txt"><b>Recurso</b> <code>recursos/s06-datos.xlsx</code> <span>veinte solicitudes de compra ficticias en la hoja <code>Solicitudes</code> (ID, Fecha, Solicitante, Área, Concepto, Importe, Estado) y el significado de cada columna en la hoja <code>Diccionario</code>.</span></div><a class="recurso-btn" href="recursos/s06-datos.xlsx" download>Descargar<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg></a></div>
+              <div class="recurso"><div class="recurso-txt"><b>Recurso</b> <code>recursos/s06-plantilla.docx</code> <span>plantilla del informe con estilo propio (título, encabezados, encabezado y pie con número de página, tabla <code>TablaInforme</code>) y los marcadores que el agente rellena: <code>{{TITULO}}</code>, <code>{{SUBTITULO}}</code>, <code>{{RESUMEN}}</code>, <code>{{TABLA_ESTADO}}</code>, <code>{{TABLA_DESTACADAS}}</code> y <code>{{CONCLUSIONES}}</code>.</span></div><a class="recurso-btn" href="recursos/s06-plantilla.docx" download>Descargar<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg></a></div>
+              <div class="recurso"><div class="recurso-txt"><b>Recurso</b> <code>recursos/s06-skill.zip</code> <span>la skill <code>informe-solicitudes</code> (dentro: <code>informe-solicitudes/SKILL.md</code>). Trae reglas y verificación; no trae datos. El texto también está en <code>recursos/s06-skill/SKILL.md</code>.</span></div><a class="recurso-btn" href="recursos/s06-skill.zip" download>Descargar<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg></a></div>
+              <p>Los tres archivos van en la <b>misma carpeta de trabajo</b>; descomprime <code>s06-skill.zip</code> allí. Qué lleva cada uno y cómo se usan está en <a href="recursos/README.md" download>recursos/README.md</a>.</p>
+
+              <ol class="steps" data-route="a">
+                <li><b>Prepara</b> una carpeta de trabajo (o una carpeta en SharePoint/OneDrive) con los tres archivos descargados y el zip descomprimido. Abre la plantilla en Word para ver su estilo antes de que nadie la toque.</li>
+                <li><b>Da las reglas al agente:</b> pega el contenido de <code>informe-solicitudes/SKILL.md</code> como instrucciones de tu agente de Copilot Studio (o en el panel de Copilot de Word) y deja el Excel como fuente de datos.</li>
+                <li><b>Pide:</b> «Aplica estas reglas al Excel s06-datos.xlsx y rellena la plantilla s06-plantilla.docx sin cambiar su diseño».</li>
+                <li><b>Revisa</b> el documento: marcadores sustituidos, encabezado y pie intactos, tablas con el estilo <code>TablaInforme</code>.</li>
+                <li><b>Comprueba</b> las cifras contra el Excel: cuántas solicitudes hay y cuántas están en estado Pendiente.</li>
+                <li><b>Guarda</b> el resultado como <code>informe-solicitudes-AAAA-MM-DD.docx</code>.</li>
               </ol>
               <ol class="steps" data-route="b">
-                <li><b>Modela</b> la tabla de solicitudes con las columnas de <code>recursos/s06-esquema.sql</code> (estado como lista cerrada).</li>
-                <li><b>Créala</b> como lista de SharePoint con columnas tipadas.</li>
-                <li><b>Conecta</b> los flujos de la sesión 5 a esa lista.</li>
-                <li><b>Bitácora:</b> una segunda lista con acción, quién, cuándo y resultado.</li>
-                <li><b>Pantalla mínima:</b> una vista ordenada por estado con las columnas clave.</li>
-                <li><b>Prueba:</b> crea un registro desde la conversación, cambia el estado y comprueba la vista.</li>
+                <li><b>Descarga</b> los tres archivos en la carpeta de trabajo de tu harness y descomprime <code>s06-skill.zip</code>.</li>
+                <li><b>Instala la skill:</b> copia la carpeta <code>informe-solicitudes/</code> en la carpeta de skills de tu harness y recarga la sesión; debe aparecer en su lista de skills.</li>
+                <li><b>Pide:</b> «Aplica la skill informe-solicitudes al Excel s06-datos.xlsx con la plantilla s06-plantilla.docx».</li>
+                <li><b>Revisa</b> el <code>.docx</code> generado: marcadores sustituidos, encabezado y pie intactos, tablas con el estilo <code>TablaInforme</code>.</li>
+                <li><b>Comprueba</b> las cifras contra el Excel: cuántas solicitudes hay y cuántas están en estado Pendiente.</li>
+                <li><b>Guarda</b> el archivo generado y anota en una línea qué le pediste al agente.</li>
               </ol>
               <ol class="steps" data-route="c">
-                <li><b>Modela</b> las tablas con las columnas de <code>recursos/s06-esquema.sql</code>: solicitudes (estado como lista cerrada), bitácora y bandeja.</li>
-                <li><b>Créalas</b> con <code>recursos/s06-esquema.sql</code> desde Python: <code>python -c "import sqlite3,pathlib;c=sqlite3.connect('datos.db');c.executescript(pathlib.Path('recursos/s06-esquema.sql').read_text(encoding='utf-8'));c.commit()"</code>.</li>
-                <li><b>Conecta</b> los nodos SQLite de n8n a esas tablas (base <code>/work/datos.db</code>).</li>
-                <li><b>Bitácora:</b> inserta en <code>bitacora</code> cada acción con quién, cuándo y resultado.</li>
-                <li><b>Pantalla mínima:</b> consulta SQL por estado o exportación a CSV.</li>
-                <li><b>Prueba:</b> crea un registro desde el harness, cambia el estado y ejecuta la consulta.</li>
-              </ol><div class="verifica" data-verifica="s06-tablas" data-group="s06">
-                <span class="vq">Comprobación · ¿cuántas tablas de datos (sin contar las internas de SQLite) crea el esquema de recursos/s06-esquema.sql? (solo el número)</span>
+                <li><b>Descarga</b> los tres archivos en la carpeta de trabajo y descomprime <code>s06-skill.zip</code>.</li>
+                <li><b>Instala la skill:</b> copia la carpeta <code>informe-solicitudes/</code> en la carpeta de skills de tu harness y recarga la sesión; debe aparecer en su lista de skills.</li>
+                <li><b>Si trabajas por script</b> y te faltan las librerías: <code>pip install openpyxl python-docx</code>.</li>
+                <li><b>Pide:</b> «Aplica la skill informe-solicitudes al Excel s06-datos.xlsx con la plantilla s06-plantilla.docx». El agente lee el Excel, calcula, sustituye marcadores y escribe el <code>.docx</code> con las reglas de la skill, no con cifras tecleadas.</li>
+                <li><b>Revisa</b> el archivo: marcadores sustituidos, tablas con el estilo <code>TablaInforme</code> y el encabezado y pie de la plantilla.</li>
+                <li><b>Comprueba</b> las cifras contra el Excel: cuántas solicitudes hay y cuántas están en estado Pendiente.</li>
+              </ol>
+              <div class="verifica" data-verifica="s06-total" data-group="s06">
+                <span class="vq">Comprobación · ¿cuántas solicitudes trae el Excel s06-datos.xlsx? (solo el número)</span>
                 <div class="verifica-row">
-                  <label class="gate-label" for="v-s06-tablas">¿cuántas tablas de datos (sin contar las internas de SQLite) crea el esquema de recursos/s06-esquema.sql?</label>
-                  <input id="v-s06-tablas" type="text" placeholder="Un número">
+                  <label class="gate-label" for="v-s06-total">¿cuántas solicitudes trae el Excel s06-datos.xlsx?</label>
+                  <input id="v-s06-total" type="text" placeholder="Un número">
                   <button type="button" data-verifica-btn>Comprobar</button>
                 </div>
                 <p class="verifica-out" role="status" aria-live="polite"></p>
               </div>
-              <div class="verifica" data-verifica="s06-filas" data-group="s06">
-                <span class="vq">Comprobación · ¿cuántas filas trae la tabla solicitudes al aplicar el esquema? (solo el número)</span>
+              <div class="verifica" data-verifica="s06-pendientes" data-group="s06">
+                <span class="vq">Comprobación · ¿cuántas solicitudes están en estado Pendiente? (solo el número)</span>
                 <div class="verifica-row">
-                  <label class="gate-label" for="v-s06-filas">¿cuántas filas trae la tabla solicitudes al aplicar el esquema?</label>
-                  <input id="v-s06-filas" type="text" placeholder="Un número">
+                  <label class="gate-label" for="v-s06-pendientes">¿cuántas solicitudes están en estado Pendiente?</label>
+                  <input id="v-s06-pendientes" type="text" placeholder="Un número">
                   <button type="button" data-verifica-btn>Comprobar</button>
                 </div>
                 <p class="verifica-out" role="status" aria-live="polite"></p>
               </div>
               <div class="explica" data-explica="s06" hidden>
                 <h4>¿Qué acabas de hacer y por qué?</h4>
-                <p>Pasaste de «guardar cosas» a <b>modelar datos</b>: una tabla para las solicitudes (con un estado de lista cerrada) y una bitácora para lo que ocurre. Cada fila tiene un identificador y columnas con tipo; cada cambio se registra.</p>
-                <p><b>Por qué importa:</b> el historial de la conversación no es la verdad: la verdad es la tabla, con quién, cuándo y qué resultado. Así puedes responder «¿qué pasó con la solicitud S-001?» desde cualquier sitio y cualquier día.</p>
+                <p>Convertiste una hoja de cálculo en un <b>documento</b> sin teclear ni una cifra: el agente leyó el Excel, aplicó las reglas de la skill y rellenó la plantilla.</p>
+                <p><b>Por qué importa:</b> el agente no trajo los datos: los leyó de la fuente. La skill puso el criterio (qué sumar, cómo formatear, cómo verificar) y la plantilla puso el estilo (títulos, tabla, encabezado). Cada pieza hace lo suyo.</p>
                 <ul>
-                  <li><b>Identificador</b> único por registro (E-001, S-002…): sin él no se puede actualizar sin ambigüedad.</li>
-                  <li><b>Estado como lista cerrada</b>: evita «Aprobado», «aprobado» y «APROBADA» como tres cosas distintas.</li>
-                  <li><b>Bitácora</b>: una fila por acción (quién, cuándo, resultado). Es la que permite auditar.</li>
-                  <li><b>Bandeja</b>: la cola de peticiones pendientes, para cuando el flujo y el agente no se hablan en tiempo real.</li>
+                  <li><b>El agente es agnóstico al contenido:</b> no sabía qué iba a encontrar en el Excel. Con el mismo <code>SKILL.md</code>, el del mes siguiente o el de otra área se procesa igual.</li>
+                  <li><b>Los números se rastrean:</b> 20 solicitudes y 5 en estado Pendiente salen de las filas de la hoja <code>Solicitudes</code>. Si un número del informe no sale de ahí, está mal.</li>
+                  <li><b>El estilo no se conversa:</b> sale de la plantilla. Sin plantilla, cada ejecución habría quedado distinta.</li>
+                  <li><b>La fuente manda:</b> si el Excel cambia, se vuelve a ejecutar la skill; el Word es un derivado.</li>
                 </ul>
               </div>
-              
             </div>
 
             <div class="tabpanel" role="tabpanel" id="s6-p3" aria-labelledby="s6-t3" tabindex="0" hidden>
               <details data-route="ab">
-                <summary>¿Lista de SharePoint o tabla de Dataverse?</summary>
-                <p>Empieza por SharePoint: es rápido, viene incluido y alcanza para casi todo. Pasa a Dataverse cuando necesites seguridad por fila, auditoría formal, relaciones complejas o cuando el volumen haga lentas las vistas.</p>
+                <summary>¿Y si el Excel está en SharePoint o en OneDrive?</summary>
+                <p>El agente lo lee igual, siempre que tenga acceso al archivo: la skill solo pide un Excel con esas columnas. Lo que no cambia es la regla: los números salen del archivo, no del recuerdo.</p>
               </details>
               <details data-route="c">
-                <summary>¿SQLite o Postgres en la ruta C?</summary>
-                <p>SQLite viene con Python, es un archivo y alcanza para laboratorios y equipos pequeños. Postgres se justifica cuando hay varios usuarios escribiendo a la vez o cuando el volumen crece.</p>
+                <summary>¿Hace falta el harness o basta un script?</summary>
+                <p>Basta un script de Python con <code>openpyxl</code> y <code>python-docx</code>: la skill es el instructivo que el script implementa. El harness añade lo que un script no tiene: pedirlo en lenguaje natural y que el agente elija la skill.</p>
               </details>
               <details>
-                <summary>¿Por qué el estado debe ser una lista cerrada?</summary>
-                <p>Porque un estado escrito a mano produce «Aprobado», «aprobado» y «APROBADA» que no significan lo mismo para un flujo. Con lista cerrada, la comparación es exacta y se puede filtrar con confianza.</p>
+                <summary>¿Por qué el agente no necesita saber de datos?</summary>
+                <p>Porque la skill le da las reglas y el Excel los datos. Un agente que solo entiende de esta hoja sirve para esta hoja; uno que obedece reglas generales sirve para cualquier Excel con las mismas columnas. El agente ubica el dato en la regla; no aporta el dato.</p>
               </details>
               <details>
-                <summary>¿Qué guardo si el agente «se olvida» en la conversación?</summary>
-                <p>Nada que necesites. La memoria de la conversación es temporal. Lo que importa se guarda en una tabla: identificador, quién, cuándo, qué se respondió, qué ocurrió.</p>
+                <summary>¿Skill, MCP o plugin? Se confunden siempre</summary>
+                <p><b>Skill</b>: conocimiento (cómo hacerlo bien: pasos, reglas, formato). <b>MCP</b>: acceso (un estándar para que el agente alcance sistemas y datos: una base, SharePoint, un repositorio). <b>Plugin de Claude</b>: el paquete que agrupa skills, comandos y servidores MCP para instalar de una vez.</p>
               </details>
-              <details data-route="ab">
-                <summary>¿Cuándo necesito una pantalla en Power Apps?</summary>
-                <p>Cuando alguien tiene que revisar muchas filas, corregir o aprobar en bloque. Para pedir una sola cosa, la conversación es más rápida.</p>
+              <details>
+                <summary>¿Qué pasa si el Excel cambia?</summary>
+                <p>Se vuelve a ejecutar la skill: el Excel es la fuente y el Word, un derivado que envejece. La skill no cambia. Corregir el informe a mano rompe la trazabilidad.</p>
               </details>
-              <details data-route="c">
-                <summary>¿Cuándo necesito una pantalla en la ruta C?</summary>
-                <p>Cuando alguien tiene que revisar muchas filas, corregir o aprobar en bloque. Sin Power Apps, una consulta SQL o un CSV exportado cubren la revisión.</p>
+              <details>
+                <summary>¿Puedo cambiar el diseño del informe?</summary>
+                <p>En la plantilla, no en la skill: se cambia el estilo en Word y se vuelve a ejecutar. La skill solo necesita que sigan estando los marcadores que rellena.</p>
+              </details>
+              <details>
+                <summary>¿Qué no se puede inventar?</summary>
+                <p>Ni cifras, ni filas, ni frases que afirmen algo que el Excel no dice. Si falta un dato, se escribe «sin dato» y se avisa. Una cifra inventada en un informe con buen formato es más peligrosa que un error visible: parece correcta.</p>
               </details>
             </div>
 
             <div class="tabpanel" role="tabpanel" id="s6-p4" aria-labelledby="s6-t4" tabindex="0" hidden>
-              <p><b>Reto: amplía el modelo y respóndelo con datos.</b> Tu esquema tiene tres tablas (solicitudes, bitácora y bandeja) y cinco filas de ejemplo. Ahora añade una columna y demuestra que sabes leer los datos en esta misma sesión.</p>
-              <p><b>Qué tienes que conseguir:</b></p>
-              <ul>
-                <li>Añade a <code>solicitudes</code> una columna <b>prioridad</b> con valores cerrados <code>Alta</code>, <code>Media</code>, <code>Baja</code> y asigna una a cada una de las cinco filas de ejemplo.</li>
-                <li>Escribe y ejecuta una consulta que responda: cuántas solicitudes de ejemplo superan <b>100 €</b> y cuál es la de <b>mayor importe</b>.</li>
-                <li>Explica en una frase por qué la bitácora debe registrar quién y cuándo (no solo el resultado).</li>
-              </ul>
+              <p><b>Reto: que el informe sirva para decidir.</b> Ya tienes el informe generado. Ahora vas a enseñarle dos reglas nuevas a la skill y a comprobar que el agente las cumple sin que le digas ninguna cifra.</p>
+              <p><b>Qué tienes que conseguir, paso a paso:</b></p>
+              <ol>
+                <li><b>Abre el archivo de la skill</b> (<code>informe-solicitudes/SKILL.md</code>) y escribe dos reglas nuevas en la lista «Reglas de la skill», igual que las que ya están y sin poner cifras:
+                  <ul>
+                    <li>«Informar cuántas solicitudes superan 500 €.»</li>
+                    <li>«Informar qué área acumula el mayor importe en estado Aprobada.»</li>
+                  </ul>
+                </li>
+                <li><b>Guarda el archivo</b> y pide otra vez al agente: «Vuelve a aplicar la skill informe-solicitudes al Excel s06-datos.xlsx».</li>
+                <li><b>Lee la respuesta del agente</b> (o tu informe) y anota los dos resultados: cuántas solicitudes superan 500 € y qué área tiene el mayor importe aprobado.</li>
+                <li><b>Escribe esos dos resultados</b> en las comprobaciones de aquí abajo y añade una frase con tus palabras: por qué la misma skill serviría el mes siguiente con el Excel de otra área.</li>
+              </ol>
               <details>
                 <summary>Pista</summary>
-                <p>La columna nueva no cambia nada de lo que ya funciona; solo añade un dato. Para la consulta, mira la columna <code>importe</code> de las cinco filas de ejemplo del esquema.</p>
+                <p>Las dos reglas van en el archivo <code>SKILL.md</code>, no en el mensaje: así viajan con la skill y se aplican siempre. Tú escribes solo la regla; la cifra la calcula el agente al leer el Excel (columna <code>Importe</code>, filtrando por <code>Estado</code>).</p>
               </details>
               <p><b>Comprueba los resultados</b>:</p>
-              <div class="verifica" data-verifica="s06-ret-cuenta" data-group="s06r">
-                <span class="vq">Comprobación · ¿cuántas solicitudes de ejemplo superan 100 €? (responde solo el número)</span>
+              <div class="verifica" data-verifica="s06-ret-umbral" data-group="s06r">
+                <span class="vq">Comprobación · ¿cuántas solicitudes superan 500 €? (responde solo el número)</span>
                 <div class="verifica-row">
-                  <label class="gate-label" for="v-s06-ret-cuenta">¿cuántas solicitudes de ejemplo superan 100 €?</label>
-                  <input id="v-s06-ret-cuenta" type="text" placeholder="Un número">
+                  <label class="gate-label" for="v-s06-ret-umbral">¿cuántas solicitudes superan 500 €?</label>
+                  <input id="v-s06-ret-umbral" type="text" placeholder="Un número">
                   <button type="button" data-verifica-btn>Comprobar</button>
                 </div>
                 <p class="verifica-out" role="status" aria-live="polite"></p>
               </div>
-              <div class="verifica" data-verifica="s06-ret-mayor" data-group="s06r">
-                <span class="vq">Comprobación · ¿qué solicitud tiene el mayor importe?</span>
+              <div class="verifica" data-verifica="s06-ret-area" data-group="s06r">
+                <span class="vq">Comprobación · ¿qué área acumula el mayor importe en estado Aprobada?</span>
                 <div class="verifica-row">
-                  <label class="gate-label" for="v-s06-ret-mayor">¿qué solicitud tiene el mayor importe?</label>
-                  <input id="v-s06-ret-mayor" type="text" placeholder="Ej. E-000">
+                  <label class="gate-label" for="v-s06-ret-area">¿qué área acumula el mayor importe en estado Aprobada?</label>
+                  <input id="v-s06-ret-area" type="text" placeholder="Nombre del área">
                   <button type="button" data-verifica-btn>Comprobar</button>
                 </div>
                 <p class="verifica-out" role="status" aria-live="polite"></p>
               </div>
               <div class="explica" data-explica="s06r" hidden>
                 <h4>Reto superado: qué acabas de demostrar</h4>
-                <p>Ampliaste el modelo sin romperlo (una columna cerrada más) y lo leíste con datos: de las cinco filas de ejemplo, <b>cuatro</b> superan 100 € (E-001, E-002, E-003 y E-005; E-004 tiene 75 €) y la de <b>mayor importe</b> es E-003 (1.250 €).</p>
-                <p>Y la bitácora con quién y cuándo no es un lujo: sin esas dos columnas no se puede responder «¿quién aprobó esto y cuándo?», que es exactamente lo que pide una auditoría. El resultado sin responsable es un dato huérfano.</p>
+                <p>Ampliaste la skill, no la conversación: la regla nueva vive en <code>SKILL.md</code> y se aplica cada vez que se ejecute. Las cifras salen del Excel: <b>5</b> solicitudes superan 500 € (E-103, E-105, E-107, E-111 y E-113) y <b>Operaciones</b> es el área con mayor importe aprobado (2.001,00 €, frente a Tecnología 1.406,50 € y Financiera 609,00 €).</p>
+                <p>Y la frase que resume la sesión: la skill no sabe de solicitudes ni de áreas; sabe de reglas. Por eso el mes siguiente, con otro Excel de las mismas columnas, se ejecuta igual sin tocar nada.</p>
               </div>
               <div class="entregable">
                 <small>Entregable</small>
-                El diagrama del modelo de datos de tu solución (tablas y columnas con su tipo), la columna prioridad añadida y el resultado de la consulta (cuatro y E-003).
+                El informe <code>.docx</code> generado con la plantilla, la skill ampliada con las dos reglas nuevas y las dos cifras (5 y Operaciones).
               </div>
-              <p class="criteria"><b>Criterio de aceptación:</b> la columna nueva es de lista cerrada, la consulta devuelve los datos correctos y la justificación de la bitácora incluye responsable y fecha.</p>
+              <p class="criteria"><b>Criterio de aceptación:</b> las cifras del informe se pueden rastrear hasta las filas del Excel, las tablas usan el estilo <code>TablaInforme</code>, el encabezado y el pie de la plantilla siguen intactos y la regla nueva está en <code>SKILL.md</code>, no solo en el mensaje.</p>
             </div>
 
             <div class="sesion-foot">
@@ -3205,7 +3211,7 @@ return filas.map(f => ({ json: f }));</pre>
     s3: "Aprobaciones y errores",
     s4: "El agente",
     s5: "Agente que actúa",
-    s6: "Datos y estado",
+    s6: "Del dato al documento",
     s7: "Gobierno",
     s8: "Capstone"
   };
@@ -4179,15 +4185,15 @@ return filas.map(f => ({ json: f }));</pre>
       ok: "Correcto: sin confirmación explícita no se escribe.",
       ko: "Repasa la regla: el agente propone, la persona confirma, y solo entonces se ejecuta la escritura."
     },
-    "s06-ret-cuenta": {
-      accept: ["4", "cuatro"],
-      ok: "Correcto: E-001, E-002, E-003 y E-005 superan 100 € (E-004 tiene 75 €).",
-      ko: "Mira la columna importe de las cinco filas de ejemplo del esquema."
+    "s06-ret-umbral": {
+      accept: ["5", "cinco"],
+      ok: "Correcto: superan 500 € cinco solicitudes (E-103, E-105, E-107, E-111 y E-113).",
+      ko: "Cuenta en la hoja Solicitudes las que tienen Importe mayor que 500."
     },
-    "s06-ret-mayor": {
-      accept: ["e-003", "e003", "s-003", "s003"],
-      ok: "Correcto: E-003 es la de mayor importe (1.250 €).",
-      ko: "Compara los importes de las cinco filas de ejemplo."
+    "s06-ret-area": {
+      accept: ["operaciones", "area operaciones", "area de operaciones"],
+      ok: "Correcto: Operaciones suma 2.001,00 € aprobados, frente a Tecnología (1.406,50 €) y Financiera (609,00 €).",
+      ko: "Suma el Importe de las filas con Estado Aprobada agrupando por Área."
     },
     "s07-ret-ataques": {
       accept: ["3", "tres"],
@@ -4291,15 +4297,15 @@ return filas.map(f => ({ json: f }));</pre>
       ok: "Correcto: para un identificador que no existe, la respuesta es explícita («no se encontró») y no un error técnico.",
       ko: "S-999 no está en el archivo: la respuesta esperada es un texto claro de «no encontrado»."
     },
-    "s06-tablas": {
-      accept: ["3", "tres"],
-      ok: "Correcto: solicitudes, bitacora y bandeja. SQLite añade su tabla interna sqlite_sequence por los AUTOINCREMENT; esa no se cuenta.",
-      ko: "Cuenta los CREATE TABLE de recursos/s06-esquema.sql: son tres tablas de datos."
+    "s06-total": {
+      accept: ["20", "veinte"],
+      ok: "Correcto: veinte solicitudes en la hoja Solicitudes (sin contar la fila de cabecera).",
+      ko: "Cuenta las filas de datos de la hoja Solicitudes de recursos/s06-datos.xlsx: la primera fila es la cabecera."
     },
-    "s06-filas": {
+    "s06-pendientes": {
       accept: ["5", "cinco"],
-      ok: "Correcto: cinco filas de ejemplo (E-001 a E-005).",
-      ko: "Mira el INSERT INTO solicitudes de recursos/s06-esquema.sql."
+      ok: "Correcto: cinco solicitudes en estado Pendiente (E-103, E-107, E-112, E-113 y E-117).",
+      ko: "Filtra la columna Estado por Pendiente en recursos/s06-datos.xlsx."
     },
     "s07-controles": {
       accept: ["12", "doce"],
